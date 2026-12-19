@@ -58,9 +58,9 @@ export default defineConfig({
       strategies: 'generateSW',
       manifest: {
         name: 'Dekrozo',
-        description: 'Aggregated set of useful tools for developers.',
+        description: 'Learn betting without risk with play money and real odds, plus free online tools.',
         display: 'standalone',
-        lang: 'fr-FR',
+        lang: 'sq',
         start_url: `${baseUrl}?utm_source=pwa&utm_medium=pwa`,
         orientation: 'any',
         theme_color: '#4f8f72',

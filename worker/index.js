@@ -22,6 +22,7 @@ const IP_LIMIT = 10; // codes per IP per hour
 const IP_WINDOW = 60 * 60;
 const SESSION_TTL = 14 * 24 * 60 * 60; // seconds
 const COOKIE = 'dk_session';
+const PUBLIC_FILES = new Set(['/robots.txt', '/og-banner.jpg', '/favicon.ico', '/favicon-16x16.png', '/favicon-32x32.png']);
 const ALLOWED_ORIGINS = ['https://dekrozo.com', 'https://www.dekrozo.com'];
 
 const json = (data, status = 200, headers = {}) =>
@@ -478,6 +479,10 @@ export default {
     if (LEGAL_PAGES.includes(pathname.slice(1))) {
       const lang = pickLang(request, null);
       return new Response(LEGAL(pathname.slice(1), lang), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' } });
+    }
+    // Public files that crawlers and link previews must reach without logging in.
+    if (PUBLIC_FILES.has(pathname)) {
+      return env.ASSETS.fetch(request);
     }
     if (pathname === '/dk-chat.js') {
       return new Response(WIDGET, { headers: { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-cache' } });
