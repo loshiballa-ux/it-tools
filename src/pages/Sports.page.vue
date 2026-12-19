@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useHead } from '@vueuse/head';
 import { useRoute, useRouter } from 'vue-router';
+import DkIcon from '../components/DkIcon.vue';
 import { wantBetsTab } from '../utils/dk-bets';
 import type { MarketOdds } from '../utils/dk-bets';
 
@@ -360,7 +361,7 @@ function pctOf(a: string, b: string) {
   const y = Number.parseFloat(b) || 0;
   return x + y === 0 ? 50 : Math.round(x / (x + y) * 100);
 }
-const kindIcon = (k: string, goal = false) => (goal || k.includes('goal') ? '⚽' : k.includes('yellow') ? '🟨' : k.includes('red') ? '🟥' : k.includes('substitution') ? '🔁' : '•');
+const evKind = (k: string, goal = false) => (goal || k.includes('goal') ? 'goal' : k.includes('yellow') ? 'yellow' : k.includes('red') ? 'red' : k.includes('substitution') ? 'sub' : 'other');
 function closeMatch() {
   if (route.query.m) {
     router.back();
@@ -507,7 +508,7 @@ onBeforeUnmount(() => {
     </div>
 
     <button type="button" class="sp-gt" @click="testGoal">
-      ⚽ {{ T('Provo animacionin e golit', 'Try the goal animation') }}
+      <DkIcon name="football" /> {{ T('Provo animacionin e golit', 'Try the goal animation') }}
     </button>
 
     <div class="sp-tabs">
@@ -526,10 +527,10 @@ onBeforeUnmount(() => {
         {{ T('Tabela', 'Table') }}
       </button>
       <button type="button" :class="{ on: tab === 'bets' }" @click="tab = 'bets'">
-        🎟 {{ T('Kuponët e mi', 'My bets') }}
+        <DkIcon name="ticket" /> {{ T('Kuponët e mi', 'My bets') }}
       </button>
       <button type="button" :class="{ on: tab === 'board' }" @click="tab = 'board'">
-        🏆 {{ T('Renditja', 'Ranking') }}
+        <DkIcon name="trophy" /> {{ T('Renditja', 'Ranking') }}
       </button>
     </div>
 
@@ -590,7 +591,7 @@ onBeforeUnmount(() => {
               <span v-if="m.state === 'in'" class="sp-live">LIVE {{ m.clock }}</span>
               <span v-else-if="m.state === 'pre'">{{ time(m.date) }}</span>
               <span v-else>{{ m.detail || T('Mbaroi', 'Final') }}</span>
-              <span v-if="m.state === 'pre' && isFootball(m)" class="sp-ai">🤖 AI</span>
+              <span v-if="m.state === 'pre' && isFootball(m)" class="sp-ai"><DkIcon name="robot" /> AI</span>
             </div>
             <div class="sp-teams">
               <div class="sp-team" :class="{ win: m.home.winner }">
@@ -702,7 +703,7 @@ onBeforeUnmount(() => {
           </p>
           <div v-if="detailD" class="sp-det">
             <p v-if="detailD.info.venue || detailD.info.referee" class="sp-info">
-              <span v-if="detailD.info.venue">🏟 {{ detailD.info.venue }}<template v-if="detailD.info.city">, {{ detailD.info.city }}</template></span>
+              <span v-if="detailD.info.venue"><DkIcon name="stadium" /> {{ detailD.info.venue }}<template v-if="detailD.info.city">, {{ detailD.info.city }}</template></span>
               <span v-if="detailD.info.referee"> · {{ T('Gjyqtari', 'Referee') }}: {{ detailD.info.referee }}</span>
               <span v-if="detailD.info.attendance"> · {{ detailD.info.attendance.toLocaleString() }} {{ T('shikues', 'fans') }}</span>
             </p>
@@ -721,13 +722,13 @@ onBeforeUnmount(() => {
             <details v-if="cardEvents.length" class="sp-sec" open>
               <summary>{{ T('Kartonat', 'Cards') }} ({{ cardEvents.length }})</summary>
               <div v-for="(e, i) in cardEvents" :key="i" class="sp-ev">
-                <b>{{ e.min }}</b><i>{{ kindIcon(e.kind, e.goal) }}</i><span>{{ e.text }}</span>
+                <b>{{ e.min }}</b><i class="ev" :class="`ev-${evKind(e.kind, e.goal)}`"><DkIcon v-if="evKind(e.kind, e.goal) === 'goal'" name="football" /><DkIcon v-else-if="evKind(e.kind, e.goal) === 'sub'" name="swap" /></i><span>{{ e.text }}</span>
               </div>
             </details>
             <details v-if="detailD.commentary && detailD.commentary.length" class="sp-sec" open>
               <summary>{{ T('Komenti i ndeshjes', 'Match commentary') }}</summary>
               <div v-for="(c, i) in detailD.commentary" :key="i" class="sp-ev" :class="{ goal: c.goal }">
-                <b>{{ c.min }}</b><i>{{ kindIcon(c.kind, c.goal) }}</i><span>{{ c.text }}</span>
+                <b>{{ c.min }}</b><i class="ev" :class="`ev-${evKind(c.kind, c.goal)}`"><DkIcon v-if="evKind(c.kind, c.goal) === 'goal'" name="football" /><DkIcon v-else-if="evKind(c.kind, c.goal) === 'sub'" name="swap" /></i><span>{{ c.text }}</span>
               </div>
             </details>
             <p v-if="!detailD.events.length && !(detailD.commentary && detailD.commentary.length) && detailD.status.state !== 'pre'" class="sp-note">
@@ -736,7 +737,7 @@ onBeforeUnmount(() => {
             <details v-if="detailD.events.length" class="sp-sec" open>
               <summary>{{ T('Ngjarjet e ndeshjes', 'Match events') }}</summary>
               <div v-for="(e, i) in detailD.events" :key="i" class="sp-ev" :class="{ goal: e.goal }">
-                <b>{{ e.min }}</b><i>{{ kindIcon(e.kind, e.goal) }}</i><span>{{ e.text }}</span>
+                <b>{{ e.min }}</b><i class="ev" :class="`ev-${evKind(e.kind, e.goal)}`"><DkIcon v-if="evKind(e.kind, e.goal) === 'goal'" name="football" /><DkIcon v-else-if="evKind(e.kind, e.goal) === 'sub'" name="swap" /></i><span>{{ e.text }}</span>
               </div>
             </details>
             <details v-if="detailD.stats.length" class="sp-sec" open>
@@ -781,10 +782,10 @@ onBeforeUnmount(() => {
             </details>
           </div>
           <p v-if="sel.state !== 'pre'" class="sp-note">
-            {{ sel.state === 'in' ? T('🔴 Ndeshja është në vazhdim: analiza me AI bëhet vetëm para ndeshjes. Shiko rezultatin, ngjarjet dhe statistikat live më sipër.', '🔴 This match is in play: AI analysis is only available before kick-off. See the live score, events and stats above.') : T('Ndeshja ka mbaruar, ndaj nuk ka parashikim. Rezultati final është më sipër.', 'This match is over, so there is no prediction. The final score is shown above.') }}
+            {{ sel.state === 'in' ? T('Ndeshja është në vazhdim: analiza me AI bëhet vetëm para ndeshjes. Shiko rezultatin, ngjarjet dhe statistikat live më sipër.', 'This match is in play: AI analysis is only available before kick-off. See the live score, events and stats above.') : T('Ndeshja ka mbaruar, ndaj nuk ka parashikim. Rezultati final është më sipër.', 'This match is over, so there is no prediction. The final score is shown above.') }}
           </p>
           <button v-if="!pred && sel.state === 'pre'" type="button" class="sp-go" :disabled="predState === 'loading'" @click="runPredict">
-            {{ predState === 'loading' ? T('AI po analizon…', 'AI is analysing…') : T('🤖 Gjenero me AI si do mbarojë', '🤖 Generate with AI how it will end') }}
+            {{ predState === 'loading' ? T('AI po analizon…', 'AI is analysing…') : T('Gjenero me AI si do mbarojë', 'Generate with AI how it will end') }}
           </button>
           <p v-if="predState === 'error'" class="sp-msg sp-err">
             {{ T('Analiza dështoi. Provo përsëri.', 'Analysis failed. Try again.') }}
@@ -850,19 +851,19 @@ onBeforeUnmount(() => {
     <DkSlip />
     <nav class="sp-nav" :aria-label="T('Navigimi i basteve', 'Betting navigation')">
       <button type="button" @click="$router.push('/')">
-        <span>🏠</span>{{ T('Kreu', 'Home') }}
+        <span><DkIcon name="home" size="22" /></span>{{ T('Kreu', 'Home') }}
       </button>
       <button type="button" :class="{ on: tab === 'scores' }" @click="navTo('scores')">
-        <span>⚽</span>{{ T('Sportet', 'Sports') }}
+        <span><DkIcon name="football" size="22" /></span>{{ T('Sportet', 'Sports') }}
       </button>
       <button type="button" class="lv" :class="{ on: tab === 'live' }" @click="navTo('live')">
-        <span>🔴</span>LIVE<i v-if="liveCount > 0">{{ liveCount }}</i>
+        <span><DkIcon name="live" /></span>LIVE<i v-if="liveCount > 0">{{ liveCount }}</i>
       </button>
       <button type="button" :class="{ on: tab === 'bets' }" @click="navTo('bets')">
-        <span>🎟</span>{{ T('Kuponët', 'My bets') }}
+        <span><DkIcon name="ticket" size="22" /></span>{{ T('Kuponët', 'My bets') }}
       </button>
       <button type="button" :class="{ on: tab === 'board' }" @click="navTo('board')">
-        <span>🏆</span>{{ T('Renditja', 'Ranking') }}
+        <span><DkIcon name="trophy" size="22" /></span>{{ T('Renditja', 'Ranking') }}
       </button>
     </nav>
   </div>
@@ -1003,9 +1004,13 @@ onBeforeUnmount(() => {
 .dark .sp-nav { background: rgba(28, 40, 34, 0.96); }
 .sp-nav button { position: relative; flex: 1; max-width: 110px; border: 0; background: transparent; color: #4a5f55; font-size: 11px; font-weight: 800; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; border-radius: 12px; cursor: pointer; }
 .dark .sp-nav button { color: #b9d3c5; }
-.sp-nav button span { font-size: 20px; line-height: 1; filter: grayscale(0.6); }
+.sp-nav button > span { display: grid; place-items: center; height: 24px; font-size: 20px; line-height: 1; }
 .sp-nav button.on { color: #2f8f6a; background: rgba(47, 143, 106, 0.1); }
-.sp-nav button.on span { filter: none; }
 .sp-nav button.lv { color: #c62828; }
+.ev { display: inline-grid; place-items: center; min-width: 18px; font-style: normal; }
+.ev-yellow::before, .ev-red::before { content: ''; width: 9px; height: 12px; border-radius: 1.5px; background: #f2c232; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+.ev-red::before { background: #d6303a; }
+.ev-other::before { content: '•'; }
+.ev-sub { color: #2f8f6a; }
 .sp-nav button i { position: absolute; top: 0; right: 14%; font-style: normal; background: #e53935; color: #fff; font-size: 10px; font-weight: 900; border-radius: 99px; padding: 0 5px; }
 </style>

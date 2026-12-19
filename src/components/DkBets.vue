@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { cashOut, deposit, eur, getJson, pickText, refreshWallet, wallet, walletError } from '../utils/dk-bets';
 import type { Ticket, TicketLeg } from '../utils/dk-bets';
+import DkIcon from './DkIcon.vue';
 
 const { locale } = useI18n();
 const T = (sq: string, en: string) => (locale.value === 'en' ? en : sq);
@@ -101,13 +102,13 @@ onBeforeUnmount(() => clearInterval(timer));
     </p>
     <div v-if="wallet" class="bt-sub">
       <button type="button" :class="{ on: sub === 'tickets' }" @click="sub = 'tickets'">
-        🎟 {{ T('Kuponët', 'Tickets') }}
+        <DkIcon name="ticket" /> {{ T('Kuponët', 'Tickets') }}
       </button>
       <button type="button" :class="{ on: sub === 'stats' }" @click="sub = 'stats'">
-        📊 {{ T('Statistika', 'Stats') }}
+        <DkIcon name="chart" /> {{ T('Statistika', 'Stats') }}
       </button>
       <button type="button" :class="{ on: sub === 'limits' }" @click="sub = 'limits'">
-        🛡 {{ T('Kufijtë', 'Limits') }}
+        <DkIcon name="shield" /> {{ T('Kufijtë', 'Limits') }}
       </button>
     </div>
     <DkStats v-if="wallet && sub === 'stats'" />
@@ -115,7 +116,7 @@ onBeforeUnmount(() => clearInterval(timer));
     <template v-else-if="wallet">
       <div class="bt-card">
         <div class="bt-tag">
-          {{ T('🎮 SIMULIM · para virtuale, pa para të vërteta, kurrë', '🎮 SIMULATION · play money only, never real money') }}
+          <DkIcon name="info" /> {{ T('SIMULIM · para virtuale, pa para të vërteta, kurrë', 'SIMULATION · play money only, never real money') }}
         </div>
         <div class="bt-bal">
           <small>{{ T('Balanca jote', 'Your balance') }}</small>
@@ -177,7 +178,7 @@ onBeforeUnmount(() => clearInterval(timer));
         <div v-if="t.status === 'open'" class="bt-co">
           <template v-if="quotes[t.id]?.value">
             <button type="button" :disabled="coBusy === t.id" @click="doCash(t)">
-              💸 Cash-out {{ eur(quotes[t.id].value || 0) }}
+              <DkIcon name="cash" /> Cash-out {{ eur(quotes[t.id].value || 0) }}
             </button>
             <small>{{ T('Vlerë e llogaritur nga Dekrozo (jo kuotë bookmaker-i), me marzh 5%. Ndryshon me ndeshjen.', 'Value calculated by Dekrozo (not a bookmaker quote), with a 5% margin. It moves with the match.') }}</small>
           </template>

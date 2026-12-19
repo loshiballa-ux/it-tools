@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { eur, getJson, pickText, postJson } from '../utils/dk-bets';
+import DkIcon from './DkIcon.vue';
 
 interface Lesson { sq: string; en: string }
 interface Recent { id: string; status: string; stake: number; payout: number; odds: number; legs: { home: string; away: string; lab: { en: string; sq: string } | null; pick: string; line: number | null; res: string | null }[]; lesson: Lesson[] }
@@ -91,7 +92,7 @@ onMounted(load);
           <div><small>{{ T('Kupona të fituar', 'Tickets won') }}</small><b>{{ stats.hit }}%</b></div>
           <div><small>{{ T('Kuota mesatare', 'Average odds') }}</small><b>{{ stats.avgOdds.toFixed(2) }}</b></div>
           <div><small>{{ T('Fitorja më e madhe', 'Biggest win') }}</small><b>{{ eur(stats.biggest) }}</b></div>
-          <div><small>{{ T('Seri', 'Streak') }}</small><b>{{ stats.streak > 0 ? `🔥 ${stats.streak}` : `❄ ${-stats.streak}` }}</b></div>
+          <div><small>{{ T('Seri', 'Streak') }}</small><b><DkIcon :name="stats.streak > 0 ? 'flame' : 'snowflake'" /> {{ Math.abs(stats.streak) }}</b></div>
         </div>
         <div v-if="path" class="st-c">
           <small>{{ T('Kurba e fitimit (kupon pas kuponi)', 'Profit curve (ticket by ticket)') }}</small>
@@ -130,10 +131,10 @@ onMounted(load);
             </li>
           </ul>
           <button v-if="ai[r.id] === undefined" type="button" class="st-ai" :disabled="aiBusy === r.id" @click="explain(r.id)">
-            🤖 {{ T('Shpjego me AI', 'Explain with AI') }}
+            <DkIcon name="robot" /> {{ T('Shpjego me AI', 'Explain with AI') }}
           </button>
           <p v-else-if="ai[r.id]" class="st-aitx">
-            🤖 {{ ai[r.id] }}
+            <DkIcon name="robot" /> {{ ai[r.id] }}
           </p>
           <p v-else class="st-n">
             {{ T('Shpjegimi me AI nuk është i disponueshëm tani.', 'AI explanation is not available right now.') }}

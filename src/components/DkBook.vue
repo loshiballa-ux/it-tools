@@ -112,7 +112,7 @@ function toggle(id: string) {
     </div>
     <div v-if="state === 'ok'" class="bk-bb">
       <button type="button" :class="{ on: build }" @click="build = !build; picked = []; price = null; bErr = ''">
-        🧩 Bet builder
+        <DkIcon name="puzzle" /> Bet builder
       </button>
       <small>{{ build ? T('Zgjidh 2–6 opsione nga kjo ndeshje (p.sh. fiton shtëpia + mbi 2.5) dhe çmohen së bashku.', 'Pick 2–6 options from this match (e.g. home win + over 2.5) and they are priced together.') : T('Kombino disa tregje të së njëjtës ndeshje në një kuotë.', 'Combine several markets of the same match into one price.') }}</small>
     </div>

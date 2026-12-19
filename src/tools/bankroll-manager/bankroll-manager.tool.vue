@@ -128,7 +128,7 @@ onMounted(async () => {
 <template>
   <div class="lab">
     <div class="hero">
-      <span>🛡️</span>
+      <span><DkIcon name="shield" /> </span>
       <div>
         <h2>{{ T('Trajneri i kapitalit', 'Bankroll coach') }}</h2>
         <p>{{ T('Lexon automatikisht kuponët e tu virtualë dhe të tregon sa rrezik po merr, sa duhet të jetë njësia dhe çfarë ndodh në seri të këqija.', 'Reads your virtual tickets automatically and shows how much risk you take, how big your unit should be and what bad runs look like.') }}</p>
@@ -136,7 +136,7 @@ onMounted(async () => {
     </div>
 
     <div class="card">
-      <h3>💼 {{ T('Gjendja jote', 'Your situation') }}</h3>
+      <h3><DkIcon name="briefcase" /> {{ T('Gjendja jote', 'Your situation') }}</h3>
       <div class="grid3">
         <div class="stat">
           <small>{{ T('Kapitali', 'Bankroll') }}</small><b>{{ money(B) }}</b>
@@ -173,17 +173,17 @@ onMounted(async () => {
     </div>
 
     <div class="card">
-      <h3>🧠 {{ T('Këshilla', 'Advice') }}</h3>
+      <h3><DkIcon name="brain" /> {{ T('Këshilla', 'Advice') }}</h3>
       <p v-for="(a, i) in advice" :key="i" class="tip">
         {{ a }}
       </p>
       <button type="button" class="btn pri" @click="router.push('/sports')">
-        🛡 {{ T('Vendos kufij te Kuponët e mi → Kufijtë', 'Set limits in My bets → Limits') }}
+        <DkIcon name="shield" /> {{ T('Vendos kufij te Kuponët e mi → Kufijtë', 'Set limits in My bets → Limits') }}
       </button>
     </div>
 
     <div class="card">
-      <h3>🎲 {{ T('Simulatori i rrezikut (200 baste × 2000 herë)', 'Risk simulator (200 bets × 2,000 runs)') }}</h3>
+      <h3><DkIcon name="dice" /> {{ T('Simulatori i rrezikut (200 baste × 2000 herë)', 'Risk simulator (200 bets × 2,000 runs)') }}</h3>
       <div class="grid2">
         <label><span class="lbl">{{ T('Kuponë të fituar (%)', 'Tickets won (%)') }}</span><input v-model="hit" class="inp" inputmode="decimal"></label>
         <label><span class="lbl">{{ T('Kuota mesatare', 'Average odds') }}</span><input v-model="odds" class="inp" inputmode="decimal"></label>

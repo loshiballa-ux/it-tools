@@ -65,14 +65,14 @@ async function analyse() {
 
 <template>
   <div class="lab">
-    <DkLabBar icon="📊" :title="T('Analizuesi i ndeshjeve', 'Match analyzer')" :sub="T('Zgjidh një ndeshje: probabilitetet e drejta, modeli, golat e pritur, rezultatet më të mundshme, kuotat e çdo bookmaker-i dhe analiza me AI.', 'Pick a match: fair probabilities, the model, expected goals, likeliest scores, every bookmaker\'s price and an AI analysis.')" />
+    <DkLabBar icon="chart" :title="T('Analizuesi i ndeshjeve', 'Match analyzer')" :sub="T('Zgjidh një ndeshje: probabilitetet e drejta, modeli, golat e pritur, rezultatet më të mundshme, kuotat e çdo bookmaker-i dhe analiza me AI.', 'Pick a match: fair probabilities, the model, expected goals, likeliest scores, every bookmaker\'s price and an AI analysis.')" />
 
     <div class="card">
       <input v-model="q" class="inp" type="search" :placeholder="T('Kërko skuadër ose kampionat…', 'Search team or league…')">
       <div class="ma-list">
         <button v-for="x in options" :key="x.id" type="button" class="ma-o" :class="{ on: sel === x.id }" @click="sel = x.id">
           <b>{{ x.home }} – {{ x.away }}</b>
-          <small>{{ x.league }} · {{ kickoff(x.date, en()) }} · {{ x.books }} bm<template v-if="x.picks.length"> · 💎 {{ x.picks.length }}</template></small>
+          <small>{{ x.league }} · {{ kickoff(x.date, en()) }} · {{ x.books }} bm<template v-if="x.picks.length"> · <DkIcon name="diamond" /> {{ x.picks.length }}</template></small>
         </button>
         <p v-if="lab && !options.length" class="muted">
           {{ T('Asnjë ndeshje.', 'No match.') }}
@@ -94,10 +94,10 @@ async function analyse() {
         </p>
         <div class="row">
           <button type="button" class="btn gold" :disabled="aiBusy" @click="analyse">
-            🤖 {{ aiBusy ? T('AI po analizon…', 'AI is analysing…') : T('Analiza me AI', 'AI analysis') }}
+            <DkIcon name="robot" /> {{ aiBusy ? T('AI po analizon…', 'AI is analysing…') : T('Analiza me AI', 'AI analysis') }}
           </button>
           <button type="button" class="btn pri" @click="router.push(sportsLink(m))">
-            🎟 {{ T('Provo me para virtuale', 'Try with play money') }}
+            <DkIcon name="ticket" /> {{ T('Provo me para virtuale', 'Try with play money') }}
           </button>
         </div>
         <div v-if="ai" class="ai">
@@ -106,7 +106,7 @@ async function analyse() {
       </div>
 
       <div class="card">
-        <h3>🎯 {{ T('Probabilitetet 1 X 2', 'Probabilities 1 X 2') }}</h3>
+        <h3><DkIcon name="target" /> {{ T('Probabilitetet 1 X 2', 'Probabilities 1 X 2') }}</h3>
         <div v-for="t in triple" :key="t.n" class="ma-tr">
           <small>{{ t.n }}</small>
           <div class="ma-st">
@@ -119,7 +119,7 @@ async function analyse() {
       </div>
 
       <div class="card">
-        <h3>💶 {{ T('Kuota e drejtë kundër kuotës më të mirë', 'Fair odds vs best price') }}</h3>
+        <h3><DkIcon name="cash" /> {{ T('Kuota e drejtë kundër kuotës më të mirë', 'Fair odds vs best price') }}</h3>
         <div class="scroll">
           <table class="tbl">
             <tr><th>{{ T('Zgjedhja', 'Selection') }}</th><th>{{ T('Shansi', 'Chance') }}</th><th>{{ T('E drejtë', 'Fair') }}</th><th>{{ T('Më e mira', 'Best') }}</th><th>EV</th></tr>
@@ -135,7 +135,7 @@ async function analyse() {
       </div>
 
       <div class="card">
-        <h3>🔥 {{ T('Rezultati i saktë', 'Correct score') }}</h3>
+        <h3><DkIcon name="flame" /> {{ T('Rezultati i saktë', 'Correct score') }}</h3>
         <div class="ma-hm">
           <span />
           <span v-for="j in 6" :key="`h${j}`" class="ma-ax">{{ j - 1 }}</span>
@@ -148,7 +148,7 @@ async function analyse() {
           {{ T('Rreshtat: golat e', 'Rows: goals of') }} {{ m.home }} · {{ T('kolonat', 'columns') }}: {{ m.away }} · {{ T('Më të mundshmet', 'Likeliest') }}: <b v-for="t in tops" :key="t.s">{{ t.s }} ({{ pct(t.p, 0) }}) </b>
         </p>
         <h3 style="margin-top: 12px">
-          ⚽ {{ T('Gola gjithsej', 'Total goals') }}
+          <DkIcon name="football" /> {{ T('Gola gjithsej', 'Total goals') }}
         </h3>
         <div class="ma-gd">
           <div v-for="(p, i) in dist" :key="i">
@@ -159,7 +159,7 @@ async function analyse() {
       </div>
 
       <div class="card">
-        <h3>🏦 {{ T('Kuotat e çdo bookmaker-i', 'Every bookmaker\'s price') }}</h3>
+        <h3><DkIcon name="bank" /> {{ T('Kuotat e çdo bookmaker-i', 'Every bookmaker\'s price') }}</h3>
         <div class="scroll">
           <table class="tbl">
             <tr>

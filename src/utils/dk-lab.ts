@@ -50,7 +50,7 @@ export async function runScan(force = false) {
     labState.value = 'err';
   }
 }
-export const matchOf = (id?: string) => lab.value?.matches.find(m => m.id === id) || null;
+export const matchOf = (id?: string) => lab.value?.matches?.find(m => m.id === id) || null;
 
 export async function askAi(id: string | null, en: boolean): Promise<{ text: string | null; reason?: string }> {
   try {

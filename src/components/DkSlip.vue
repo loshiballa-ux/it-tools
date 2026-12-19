@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
 import { clearSlip, deposit, eur, pickText, placeBet, refreshWallet, removeLeg, slip, slipOpen, totalOdds, wallet, wantBetsTab } from '../utils/dk-bets';
+import DkIcon from './DkIcon.vue';
 
 const { locale } = useI18n();
 const T = (sq: string, en: string) => (locale.value === 'en' ? en : sq);
@@ -44,7 +45,7 @@ async function place() {
   if (r.ok) {
     placed.value = true;
     msgErr.value = false;
-    msg.value = T('✅ Kuponi u vendos! Do ta shlyejmë automatikisht kur mbarojnë ndeshjet.', '✅ Ticket placed! It will be settled automatically when the matches finish.');
+    msg.value = T('Kuponi u vendos! Do ta shlyejmë automatikisht kur mbarojnë ndeshjet.', 'Ticket placed! It will be settled automatically when the matches finish.');
     return;
   }
   msgErr.value = true;
@@ -77,19 +78,19 @@ onMounted(() => {
 <template>
   <div v-if="slip.length || slipOpen">
     <button v-if="!slipOpen" type="button" class="sl-fab" @click="slipOpen = true">
-      🎟 {{ T('Kuponi', 'Bet slip') }} <b>{{ slip.length }}</b> · {{ totalOdds.toFixed(2) }}
+      <DkIcon name="ticket" /> {{ T('Kuponi', 'Bet slip') }} <b>{{ slip.length }}</b> · {{ totalOdds.toFixed(2) }}
     </button>
     <div v-else class="sl-back" @click.self="slipOpen = false">
       <div class="sl-sheet" role="dialog" aria-modal="true">
         <div class="sl-head">
-          <b>🎟 {{ placed ? T('Kuponi u vendos', 'Ticket placed') : kind }}</b>
+          <b><DkIcon name="ticket" /> {{ placed ? T('Kuponi u vendos', 'Ticket placed') : kind }}</b>
           <span class="sl-bal">{{ eur(bal) }}</span>
           <button type="button" class="sl-x" :aria-label="T('Mbyll', 'Close')" @click="slipOpen = false">
             ✕
           </button>
         </div>
         <p class="sl-sim">
-          {{ T('🎮 Simulim me para virtuale. Asnjë para e vërtetë.', '🎮 Simulation with play money. No real money.') }}
+          <DkIcon name="info" /> {{ T('Simulim me para virtuale. Asnjë para e vërtetë.', 'Simulation with play money. No real money.') }}
         </p>
         <template v-if="!placed">
           <div v-for="l in slip" :key="l.id" class="sl-leg">

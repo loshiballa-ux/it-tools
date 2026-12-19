@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import DkIcon from './DkIcon.vue';
 
 interface Side { name: string; score: string; logo?: string }
 interface LiveM { id: string; date: string; state: string; clock: string; detail: string; league?: string; lid?: string; country?: string; sport?: string; sets?: string; home: Side; away: Side; [k: string]: unknown }
@@ -17,10 +18,10 @@ const q = ref('');
 let timer: ReturnType<typeof setInterval>;
 
 const SPORTS: [string, string, string, string][] = [
-  ['all', '🔴', 'Të gjitha', 'All'], ['football', '⚽', 'Futboll', 'Football'], ['basketball', '🏀', 'Basketboll', 'Basketball'],
-  ['tennis', '🎾', 'Tenis', 'Tennis'], ['hockey', '🏒', 'Hokej', 'Hockey'], ['american-football', '🏈', 'NFL', 'NFL'],
+  ['all', 'live', 'Të gjitha', 'All'], ['football', 'football', 'Futboll', 'Football'], ['basketball', 'basketball', 'Basketboll', 'Basketball'],
+  ['tennis', 'tennis', 'Tenis', 'Tennis'], ['hockey', 'hockey', 'Hokej', 'Hockey'], ['american-football', 'american-football', 'NFL', 'NFL'],
 ];
-const icon = (s?: string) => (SPORTS.find(x => x[0] === s)?.[1] || '⚽');
+const icon = (s?: string) => (SPORTS.find(x => x[0] === s)?.[1] || 'football');
 async function load() {
   try {
     const r = await fetch('/api/live?all=1');
@@ -79,7 +80,7 @@ onBeforeUnmount(() => clearInterval(timer));
     </div>
     <div class="lv-chips">
       <button v-for="s in SPORTS.filter(x => x[0] === 'all' || counts[x[0]])" :key="s[0]" type="button" :class="{ on: sport === s[0] }" @click="sport = s[0]">
-        {{ s[1] }} {{ locale === 'en' ? s[3] : s[2] }} <span>{{ s[0] === 'all' ? list.length : counts[s[0]] }}</span>
+        <DkIcon :name="s[1]" /> {{ locale === 'en' ? s[3] : s[2] }} <span>{{ s[0] === 'all' ? list.length : counts[s[0]] }}</span>
       </button>
     </div>
     <input v-model="q" class="lv-q" type="search" :placeholder="T('Kërko skuadër, lojtar ose kampionat…', 'Search team, player or league…')">
@@ -96,7 +97,7 @@ onBeforeUnmount(() => clearInterval(timer));
       {{ T('Asnjë ndeshje nuk po luhet tani. Shiko te Rezultate se çfarë fillon së shpejti.', 'No match is being played right now. Check Scores for what starts soon.') }}
     </p>
     <div v-for="g in groups" :key="g.key" class="lv-g">
-      <h4>{{ icon(g.sport) }} {{ g.name }} <span>{{ g.list.length }}</span></h4>
+      <h4><DkIcon :name="icon(g.sport)" /> {{ g.name }} <span>{{ g.list.length }}</span></h4>
       <div v-for="m in g.list" :key="`${m.lid}-${m.id}`" class="lv-m" :class="{ click: canOpen(m) }" role="button" :tabindex="canOpen(m) ? 0 : -1" @click="canOpen(m) && emit('open', m)" @keydown.enter="canOpen(m) && emit('open', m)">
         <span class="lv-min">{{ minute(m) }}</span>
         <div class="lv-t">

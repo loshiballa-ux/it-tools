@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import type { MarketOdds } from '../utils/dk-bets';
+import DkIcon from './DkIcon.vue';
 import { useToolStore } from '@/tools/tools.store';
 import { type Entry, stats } from '@/tools/bet-journal/journal.service';
 
@@ -119,9 +120,9 @@ function step(d: number) {
 }
 const modeLabel = computed(() => {
   const n = liveTotal.value || lives.value.length;
-  return mode.value === 'live' ? `🔴 LIVE · ${n}` : mode.value === 'upcoming' ? T('Së shpejti', 'Starting soon') : mode.value === 'recent' ? T('Të fundit', 'Latest results') : T('Rezultate', 'Scores');
+  return mode.value === 'live' ? `LIVE · ${n}` : mode.value === 'upcoming' ? T('Së shpejti', 'Starting soon') : mode.value === 'recent' ? T('Të fundit', 'Latest results') : T('Rezultate', 'Scores');
 });
-const sportIcon = (m: LiveM) => (m.sport === 'basketball' ? '🏀' : m.sport === 'tennis' ? '🎾' : m.sport === 'hockey' ? '🏒' : m.sport === 'american-football' ? '🏈' : '⚽');
+const sportIcon = (m: LiveM) => (['basketball', 'tennis', 'hockey', 'american-football'].includes(m.sport || '') ? m.sport as string : 'football');
 function slideLabel(m: LiveM) {
   if (m.state === 'in') {
     return `LIVE · ${m.detail || m.clock || ''}`.trim();
@@ -146,7 +147,7 @@ const spark = computed(() => {
   return c.map((v, i) => `${i === 0 ? 'M' : 'L'}${(2 + i * (116 / (c.length - 1))).toFixed(1)} ${(32 - (hi === lo ? 14 : ((v - lo) / (hi - lo)) * 28)).toFixed(1)}`).join(' ');
 });
 
-const faces = ['📒', '🎯', '⚽', '📈', '🖼️', '{ }'];
+const faces = ['notebook', 'target', 'football', 'trend', 'photo', 'braces'];
 </script>
 
 <template>
@@ -166,18 +167,18 @@ const faces = ['📒', '🎯', '⚽', '📈', '🖼️', '{ }'];
       </p>
       <div class="hero3-cta">
         <button class="h3-btn h3-main" @click="go('/sports?tab=live')">
-          🔴 {{ T('LIVE tani', 'LIVE now') }}<template v-if="mode === 'live' && (liveTotal || lives.length)">
+          <DkIcon name="live" /> {{ T('LIVE tani', 'LIVE now') }}<template v-if="mode === 'live' && (liveTotal || lives.length)">
             ({{ liveTotal || lives.length }})
           </template>
         </button>
         <button class="h3-btn" @click="go('/sports')">
-          ⚽ {{ T('Sportet & kuponë', 'Sports & tickets') }}
+          <DkIcon name="football" /> {{ T('Sportet & kuponë', 'Sports & tickets') }}
         </button>
         <button class="h3-btn" @click="go('/value-bet-calculator')">
-          💎 Value AI
+          <DkIcon name="diamond" /> Value AI
         </button>
         <button class="h3-btn h3-ghost" @click="go('/sports?tab=bets')">
-          🎟 {{ T('Kuponët e mi', 'My bets') }}
+          <DkIcon name="ticket" /> {{ T('Kuponët e mi', 'My bets') }}
         </button>
       </div>
       <ul class="hero3-trust">
@@ -193,7 +194,7 @@ const faces = ['📒', '🎯', '⚽', '📈', '🖼️', '{ }'];
         <div class="h3-floor" />
         <div class="h3-cube">
           <div v-for="(f, i) in faces" :key="i" class="h3-face" :class="`f${i}`">
-            {{ f }}
+            <DkIcon :name="f" size="1em" />
           </div>
         </div>
         <div class="c2 h3-card" @click="go('/bet-journal')">
@@ -215,7 +216,7 @@ const faces = ['📒', '🎯', '⚽', '📈', '🖼️', '{ }'];
       </div>
       <div class="h3-card c1">
         <div class="lv-head">
-          <small :class="{ live: mode === 'live' }">{{ modeLabel }}</small>
+          <small :class="{ live: mode === 'live' }"><DkIcon v-if="mode === 'live'" name="live" /> {{ modeLabel }}</small>
           <span v-if="lives.length > 1" class="lv-nav">
             <button type="button" :aria-label="T('Para', 'Previous')" @click="step(-1)">‹</button>
             <small class="lv-hint">{{ idx + 1 }}/{{ lives.length }}</small>
@@ -223,11 +224,11 @@ const faces = ['📒', '🎯', '⚽', '📈', '🖼️', '{ }'];
           </span>
         </div>
         <button v-if="mode === 'live'" type="button" class="lv-all" @click="router.push('/sports?tab=live')">
-          🔴 {{ T('Shiko të gjitha ndeshjet LIVE', 'See every LIVE match') }} ({{ liveTotal || lives.length }}) →
+          <DkIcon name="live" /> {{ T('Shiko të gjitha ndeshjet LIVE', 'See every LIVE match') }} ({{ liveTotal || lives.length }}) →
         </button>
         <div v-if="lives.length" ref="track" class="lv-track" @scroll.passive="onScroll">
           <div v-for="m in lives" :key="`${m.lid}-${m.id}`" class="lv-slide" @click="openM(m)">
-            <small :class="{ live: m.state === 'in' }">{{ sportIcon(m) }} {{ slideLabel(m) }}</small>
+            <small :class="{ live: m.state === 'in' }"><DkIcon :name="sportIcon(m)" /> {{ slideLabel(m) }}</small>
             <b>{{ m.home.name }} <u v-if="m.state !== 'pre'">{{ m.home.score }}</u></b>
             <b>{{ m.away.name }} <u v-if="m.state !== 'pre'">{{ m.away.score }}</u></b>
             <small v-if="m.sets" class="lg">{{ m.sets }}</small>

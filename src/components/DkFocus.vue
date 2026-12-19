@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
+import DkIcon from './DkIcon.vue';
 import { type Entry, stats } from '@/tools/bet-journal/journal.service';
 
 const router = useRouter();
@@ -28,12 +29,12 @@ const s = computed(() => stats(entries.value, bankroll.value));
 const money = (n: number) => `${n > 0 ? '+' : ''}${n.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}`;
 
 const cards = computed(() => [
-  { to: '/bet-journal', icon: '📒', t: T('Ditar basteve & tradeve', 'Bet & trade journal'), d: T('Fitimi, ROI dhe grafik kapitali', 'Profit, ROI and a bankroll chart') },
-  { to: '/value-bet-calculator', icon: '🎯', t: T('Vlerë basti', 'Value bet'), d: T('EV, odds të drejta, marzhi', 'EV, fair odds, margin') },
-  { to: '/arbitrage-calculator', icon: '⚖️', t: T('Arbitrazh', 'Arbitrage'), d: T('Fitim i sigurt nga odds', 'Sure profit from odds') },
-  { to: '/kelly-criterion', icon: '📐', t: T('Kriteri i Kelly', 'Kelly criterion'), d: T('Sa të vësh nga kapitali', 'How much of your bankroll') },
-  { to: '/bankroll-manager', icon: '💼', t: T('Menaxher kapitali', 'Bankroll manager'), d: T('Njësia dhe humbjet radhazi', 'Unit size and losing streaks') },
-  { to: '/position-size-calculator', icon: '📈', t: T('Madhësia e pozicionit', 'Position size'), d: T('Rrezik, stop dhe levë', 'Risk, stop and leverage') },
+  { to: '/bet-journal', icon: 'notebook', t: T('Ditar basteve & tradeve', 'Bet & trade journal'), d: T('Fitimi, ROI dhe grafik kapitali', 'Profit, ROI and a bankroll chart') },
+  { to: '/value-bet-calculator', icon: 'target', t: T('Vlerë basti', 'Value bet'), d: T('EV, odds të drejta, marzhi', 'EV, fair odds, margin') },
+  { to: '/arbitrage-calculator', icon: 'scale', t: T('Arbitrazh', 'Arbitrage'), d: T('Fitim i sigurt nga odds', 'Sure profit from odds') },
+  { to: '/kelly-criterion', icon: 'math', t: T('Kriteri i Kelly', 'Kelly criterion'), d: T('Sa të vësh nga kapitali', 'How much of your bankroll') },
+  { to: '/bankroll-manager', icon: 'briefcase', t: T('Menaxher kapitali', 'Bankroll manager'), d: T('Njësia dhe humbjet radhazi', 'Unit size and losing streaks') },
+  { to: '/position-size-calculator', icon: 'trend', t: T('Madhësia e pozicionit', 'Position size'), d: T('Rrezik, stop dhe levë', 'Risk, stop and leverage') },
 ]);
 </script>
 
@@ -45,7 +46,7 @@ const cards = computed(() => [
     </div>
 
     <button type="button" class="fc-live" @click="router.push('/sports')">
-      <span class="fc-live-ic">⚽</span>
+      <span class="fc-live-ic"><DkIcon name="football" size="1em" /></span>
       <span class="fc-live-tx">
         <b>{{ T('Rezultate & Lajme', 'Scores & News') }}</b>
         <small>{{ T('Ndeshje të drejtpërdrejta, tabela dhe lajme nga ligat kryesore', 'Live matches, tables and news from the main leagues') }}</small>
@@ -55,7 +56,7 @@ const cards = computed(() => [
 
     <div class="fc-grid">
       <button v-for="c in cards" :key="c.to" type="button" class="fc-card" @click="router.push(c.to)">
-        <span class="fc-ic">{{ c.icon }}</span>
+        <span class="fc-ic"><DkIcon :name="c.icon" size="1em" /></span>
         <b>{{ c.t }}</b>
         <small>{{ c.d }}</small>
       </button>

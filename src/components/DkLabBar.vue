@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue';
 import { lab, labDays, labState, runScan } from '../utils/dk-lab';
+import DkIcon from './DkIcon.vue';
 
 const props = defineProps<{ title: string; sub: string; icon?: string }>();
 const { locale } = useI18n();
@@ -24,7 +25,7 @@ onMounted(() => {
 <template>
   <div class="lb">
     <div class="lb-h">
-      <span class="lb-i">{{ props.icon || '🔬' }}</span>
+      <span class="lb-i"><DkIcon :name="props.icon || 'flask'" size="1em" /></span>
       <div>
         <h2>{{ props.title }}</h2>
         <p>{{ props.sub }}</p>
@@ -38,7 +39,7 @@ onMounted(() => {
       </div>
       <button type="button" class="lb-go" :disabled="labState === 'load'" @click="runScan(true)">
         <span v-if="labState === 'load'" class="lb-spin" />
-        {{ labState === 'load' ? T('Duke skanuar…', 'Scanning…') : T('🔎 Skano ndeshjet tani', '🔎 Scan matches now') }}
+        {{ labState === 'load' ? T('Duke skanuar…', 'Scanning…') : T('Skano ndeshjet tani', 'Scan matches now') }}
       </button>
     </div>
     <p v-if="labState === 'err'" class="err lb-m">
