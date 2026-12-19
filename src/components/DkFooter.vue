@@ -43,6 +43,7 @@ const cols = computed<{ t: string; links: FLink[] }[]>(() => [
       { sq: 'Pagesat e drejta', en: 'Fair payouts', to: '/payouts', ext: true },
       { sq: 'Procedura e ankesave', en: 'Complaints procedure', to: '/complaints', ext: true },
       { sq: 'Rregullat e basteve', en: 'Betting rules', to: '/rules', ext: true },
+      { sq: 'Cilësimet e cookies', en: 'Cookie settings', to: '#cookies', ext: true },
     ],
   },
   {
@@ -65,7 +66,8 @@ const year = new Date().getFullYear();
         <h4>{{ c.t }}</h4>
         <div class="dkf-links">
           <template v-for="l in c.links" :key="l.to">
-            <a v-if="l.ext" :href="l.to">{{ T(l.sq, l.en) }}</a>
+            <a v-if="l.to === '#cookies'" href="#" data-cookie-settings>{{ T(l.sq, l.en) }}</a>
+            <a v-else-if="l.ext" :href="l.to">{{ T(l.sq, l.en) }}</a>
             <RouterLink v-else :to="l.to">
               {{ T(l.sq, l.en) }}
             </RouterLink>

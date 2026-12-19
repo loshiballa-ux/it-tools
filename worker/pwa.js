@@ -111,6 +111,7 @@ Object.assign(PAGES, {
     blocks: [
       B('Çfarë përdorim', 'What we use', 'Vetëm cookies të nevojshme: dk_session (të mban të kyçur, HttpOnly, 14 ditë) dhe dk_lang (gjuha që zgjodhe). Kuponi i papërfunduar dhe disa preferenca ruhen në pajisjen tënde (localStorage).', 'Only necessary cookies: dk_session (keeps you signed in, HttpOnly, 14 days) and dk_lang (your language). An unfinished slip and a few preferences are stored on your device (localStorage).'),
       B('Çfarë nuk përdorim', 'What we do not use', 'Nuk përdorim cookies reklamash ose gjurmues të palëve të treta.', 'We do not use advertising cookies or third-party trackers.'),
+      B('Zgjedhja jote', 'Your choice', 'Herën e parë të pyesim me një njoftim. Zgjedhja ruhet në cookie-n dk_consent (1 vit). Mund ta ndryshosh kur të duash nga lidhja "Cilësimet e cookies" në fund të çdo faqeje. Kategoritë jo të domosdoshme (preferencat, analitika) nuk ndizen kurrë pa lejen tënde.', 'The first time we ask with a notice. Your choice is stored in the dk_consent cookie (1 year). You can change it any time from the "Cookie settings" link at the bottom of every page. Non-essential categories (preferences, analytics) are never switched on without your permission.'),
       B('Si t\'i fshish', 'How to remove them', 'Dil nga llogaria ose fshi të dhënat e faqes te cilësimet e shfletuesit.', 'Sign out, or clear the site data in your browser settings.'),
     ],
   },
@@ -174,5 +175,5 @@ h2{font-size:19px;margin:26px 0 6px}
 p{margin:0;color:#46574d}
 .lang a{font-weight:800;color:#25322b;margin-left:8px}
 footer{margin-top:40px;color:#64746a;font-size:13px}
-</style></head><body><div class="w"><div class="top"><a class="logo" href="/">DEKROZO</a><div class="lang"><a href="/${page}?lang=sq" onclick="document.cookie='dk_lang=sq;path=/;max-age=31536000';location.href='/${page}'">SQ</a><a href="/${page}?lang=en" onclick="document.cookie='dk_lang=en;path=/;max-age=31536000';location.href='/${page}'">EN</a></div></div><nav>${links}</nav><h1>${esc(p.title[en])}</h1>${body}<footer>${L('Përditësuar: dhjetor 2026. Kontakt: support@dekrozo.com', 'Updated: December 2026. Contact: support@dekrozo.com')}</footer></div></body></html>`;
+</style></head><body><div class="w"><div class="top"><a class="logo" href="/">DEKROZO</a><div class="lang"><a href="/${page}?lang=sq" onclick="document.cookie='dk_lang=sq;path=/;max-age=31536000';location.href='/${page}'">SQ</a><a href="/${page}?lang=en" onclick="document.cookie='dk_lang=en;path=/;max-age=31536000';location.href='/${page}'">EN</a></div></div><nav>${links}</nav><h1>${esc(p.title[en])}</h1>${body}<footer>${L('Përditësuar: dhjetor 2026. Kontakt: support@dekrozo.com', 'Updated: December 2026. Contact: support@dekrozo.com')}</footer></div><script src="/dk-cookies.js" defer></script></body></html>`;
 }

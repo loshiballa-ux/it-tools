@@ -9,6 +9,7 @@ import { handleBets, handleBook, handleCombo, settleAll } from './bets.js';
 import { LEGAL, LEGAL_PAGES, MANIFEST, ICON192, ICON512, APPLE_ICON } from './pwa.js';
 import { handleLive, handleMatch, handlePredict, handleSports } from './sports.js';
 import WIDGET from './chatwidget.js';
+import COOKIES from './cookies.js';
 import { handleLab } from './lab.js';
 import { handleMarkets } from './markets.js';
 import { afterVerify, handleAccount, sessionOk } from './account.js';
@@ -483,6 +484,9 @@ export default {
     // Public files that crawlers and link previews must reach without logging in.
     if (PUBLIC_FILES.has(pathname)) {
       return env.ASSETS.fetch(request);
+    }
+    if (pathname === '/dk-cookies.js') {
+      return new Response(COOKIES, { headers: { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-cache' } });
     }
     if (pathname === '/dk-chat.js') {
       return new Response(WIDGET, { headers: { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-cache' } });
