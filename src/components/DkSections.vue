@@ -1,10 +1,8 @@
 <script setup lang="ts">
 import { computed, reactive } from 'vue';
-import { useRouter } from 'vue-router';
 import { useToolStore } from '@/tools/tools.store';
 import { artFor } from '@/utils/dk-art';
 
-const router = useRouter();
 const toolStore = useToolStore();
 const { locale } = useI18n();
 const T = (sq: string, en: string) => (locale.value === 'en' ? en : sq);
@@ -28,8 +26,8 @@ const open = reactive<Record<string, boolean>>({});
 const sections = computed(() => {
   const names = toolStore.toolsByCategory.map(c => c.name);
   const sorted = [...names].sort((a, b) => {
-    const ia = ORDER.indexOf(a) < 0 ? 99 : ORDER.indexOf(a);
-    const ib = ORDER.indexOf(b) < 0 ? 99 : ORDER.indexOf(b);
+    const ia = !ORDER.includes(a) ? 99 : ORDER.indexOf(a);
+    const ib = !ORDER.includes(b) ? 99 : ORDER.indexOf(b);
     return ia - ib;
   });
   return sorted.map((name) => {

@@ -33,9 +33,9 @@ const ERR: Record<string, [string, string]> = {
   network: ['Nuk ka lidhje. Provo përsëri.', 'No connection. Try again.'],
 };
 const errText = (e?: string) => (e && ERR[e] ? T(ERR[e][0], ERR[e][1]) : T('Ndodhi një gabim. Provo përsëri.', 'Something went wrong. Try again.'));
-const say = (k: string, t: string, ok = true) => {
+function say(k: string, t: string, ok = true) {
   msg.value = { ...msg.value, [k]: { t, ok } };
-};
+}
 const since = computed(() => (me.value ? new Date(me.value.created).toLocaleDateString(locale.value === 'en' ? 'en-GB' : 'sq-AL', { day: 'numeric', month: 'long', year: 'numeric' }) : ''));
 const strength = computed(() => {
   const p = nxt.value;

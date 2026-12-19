@@ -171,6 +171,7 @@ const demargin = computed(() => {
 </template>
 
 <style scoped src="../../utils/dk-lab.css"></style>
+
 <style scoped>
 .vb-m { font-size: 17px; font-weight: 900; margin: 4px 0 8px; }
 .vb-p { margin-bottom: 8px; }

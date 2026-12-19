@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { harmonies, normalizeHex, readableTextColor } from './palette.service';
 import DkTool from '@/components/DkTool.vue';
 import DkCopy from '@/components/DkCopy.vue';
 import { dkCopy } from '@/utils/dk-copy';
-import { harmonies, normalizeHex, readableTextColor } from './palette.service';
 
 const picked = ref('#4f8f72');
 const typed = ref('#4f8f72');

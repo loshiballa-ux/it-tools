@@ -47,7 +47,7 @@ async function convertOne(file: File): Promise<Item> {
       ctx.fillRect(0, 0, w, h);
     }
     ctx.drawImage(img, 0, 0, w, h);
-    const blob: Blob | null = await new Promise<Blob | null>(res => canvas.toBlob(res, format.value, Number(quality.value) / 100));
+    const blob: Blob | null = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, format.value, Number(quality.value) / 100));
     if (!blob) {
       throw new Error('fail');
     }

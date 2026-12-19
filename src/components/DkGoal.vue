@@ -81,14 +81,16 @@ async function poll() {
 }
 
 function demo() {
-  queue.push({ key: `demo${Date.now()}`, id: '0', lid: 'premier', league: 'Premier League', minute: "67'", side: 'home', home: { name: 'Man City', score: '2' }, away: { name: 'Liverpool', score: '1' }, hs: 2, as: 1, scorer: 'E. Haaland', demo: true });
+  queue.push({ key: `demo${Date.now()}`, id: '0', lid: 'premier', league: 'Premier League', minute: '67\'', side: 'home', home: { name: 'Man City', score: '2' }, away: { name: 'Liverpool', score: '1' }, hs: 2, as: 1, scorer: 'E. Haaland', demo: true });
   next();
 }
 // the flag is read once at start-up (the router may drop the query afterwards) and the Scores page has a button for it
 const wantDemo = typeof location !== 'undefined' && /goaltest/i.test(location.href);
 onMounted(() => {
   void poll();
-  poller = setInterval(() => void poll(), 30000);
+  poller = setInterval(() => {
+    void poll();
+  }, 30000);
   window.addEventListener('dk-goaltest', demo);
   if (wantDemo) {
     setTimeout(demo, 1200);
@@ -107,7 +109,9 @@ onBeforeUnmount(() => {
     <div v-if="cur" :key="run" class="gl" role="status" aria-live="polite">
       <div class="gl-card">
         <div class="gl-lg">
-          {{ cur.league }}<template v-if="cur.demo"> · DEMO</template>
+          {{ cur.league }}<template v-if="cur.demo">
+            · DEMO
+          </template>
         </div>
         <svg class="gl-scene" viewBox="0 -24 320 194" aria-hidden="true">
           <defs>
@@ -152,7 +156,7 @@ onBeforeUnmount(() => {
             <path d="M0-4L4-1L2.5 3.5H-2.5L-4-1Z" fill="#33423a" />
           </g>
         </svg>
-        <i v-for="n in 14" :key="n" class="gl-p" :style="{ '--x': `${Math.round(Math.cos(n * 0.449) * (150 + (n % 4) * 36))}px`, '--y': `${Math.round(Math.sin(n * 0.449) * (110 + (n % 3) * 30))}px`, '--c': ['#ffd54a', '#fff', '#8dffb8', '#ff7a59'][n % 4], animationDelay: `${1.0 + (n % 3) * 0.03}s` }" />
+        <i v-for="n in 14" :key="n" class="gl-p" :style="{ '--x': `${Math.round(Math.cos(n * 0.449) * (150 + (n % 4) * 36))}px`, '--y': `${Math.round(Math.sin(n * 0.449) * (110 + (n % 3) * 30))}px`, '--c': ['#ffd54a', '#fff', '#8dffb8', '#ff7a59'][n % 4], 'animationDelay': `${1.0 + (n % 3) * 0.03}s` }" />
         <div class="gl-txt">
           {{ T('GOL!', 'GOAL!') }}
         </div>

@@ -7,41 +7,53 @@ const { locale } = useI18n();
 const T = (sq: string, en: string) => (locale.value === 'en' ? en : sq);
 interface FLink { sq: string; en: string; to: string; ext?: boolean }
 const cols = computed<{ t: string; links: FLink[] }[]>(() => [
-  { t: T('Sportet & rezultatet', 'Sports & results'), links: [
-    { sq: 'Rezultate live', en: 'Live scores', to: '/sports?tab=live' },
-    { sq: 'Rezultate', en: 'Results', to: '/sports' },
-    { sq: 'Kuponët e mi', en: 'My bets', to: '/sports?tab=bets' },
-    { sq: 'Renditja', en: 'Ranking', to: '/sports?tab=board' },
-    { sq: 'Tregjet e parashikimit', en: 'Prediction markets', to: '/markets' },
-    { sq: 'Kazinoja virtuale', en: 'Virtual casino', to: '/casino' },
-  ] },
-  { t: T('Laboratori', 'The lab'), links: [
-    { sq: 'Gjetësi i value bets', en: 'Value bet finder', to: '/value-bet-calculator' },
-    { sq: 'Analizuesi i ndeshjeve', en: 'Match analyzer', to: '/match-analyzer' },
-    { sq: 'Skaneri i arbitrazhit', en: 'Arbitrage scanner', to: '/arbitrage-calculator' },
-    { sq: 'Stake i zgjuar', en: 'Smart stake', to: '/kelly-criterion' },
-    { sq: 'Trajneri i kapitalit', en: 'Bankroll coach', to: '/bankroll-manager' },
-  ] },
-  { t: T('Ndihmë', 'Help'), links: [
-    { sq: 'Depozitat', en: 'Deposits', to: '/deposits', ext: true },
-    { sq: 'Tërheqjet', en: 'Withdrawals', to: '/withdrawals', ext: true },
-    { sq: 'Na kontakto', en: 'Contact us', to: '/contact', ext: true },
-    { sq: 'Pyetje të shpeshta', en: 'FAQ', to: '/help', ext: true },
-    { sq: 'Kushtet e përdorimit', en: 'Terms and conditions', to: '/terms', ext: true },
-    { sq: 'Lojë e përgjegjshme', en: 'Responsible gambling', to: '/responsible', ext: true },
-    { sq: 'Probleme teknike', en: 'Technical issues', to: '/technical', ext: true },
-    { sq: 'Politika e privatësisë', en: 'Privacy policy', to: '/privacy', ext: true },
-    { sq: 'Politika e cookies', en: 'Cookie policy', to: '/cookies', ext: true },
-    { sq: 'Pagesat e drejta', en: 'Fair payouts', to: '/payouts', ext: true },
-    { sq: 'Procedura e ankesave', en: 'Complaints procedure', to: '/complaints', ext: true },
-    { sq: 'Rregullat e basteve', en: 'Betting rules', to: '/rules', ext: true },
-  ] },
-  { t: 'Dekrozo', links: [
-    { sq: 'Kush jemi', en: 'Who we are', to: '/company/who' },
-    { sq: 'Çfarë bëjmë', en: 'What we do', to: '/company/what' },
-    { sq: 'Burimet e të dhënave', en: 'Data sources', to: '/sources', ext: true },
-    { sq: 'Kontakti', en: 'Contact', to: '/company/contact' },
-  ] },
+  {
+    t: T('Sportet & rezultatet', 'Sports & results'),
+    links: [
+      { sq: 'Rezultate live', en: 'Live scores', to: '/sports?tab=live' },
+      { sq: 'Rezultate', en: 'Results', to: '/sports' },
+      { sq: 'Kuponët e mi', en: 'My bets', to: '/sports?tab=bets' },
+      { sq: 'Renditja', en: 'Ranking', to: '/sports?tab=board' },
+      { sq: 'Tregjet e parashikimit', en: 'Prediction markets', to: '/markets' },
+      { sq: 'Kazinoja virtuale', en: 'Virtual casino', to: '/casino' },
+    ],
+  },
+  {
+    t: T('Laboratori', 'The lab'),
+    links: [
+      { sq: 'Gjetësi i value bets', en: 'Value bet finder', to: '/value-bet-calculator' },
+      { sq: 'Analizuesi i ndeshjeve', en: 'Match analyzer', to: '/match-analyzer' },
+      { sq: 'Skaneri i arbitrazhit', en: 'Arbitrage scanner', to: '/arbitrage-calculator' },
+      { sq: 'Stake i zgjuar', en: 'Smart stake', to: '/kelly-criterion' },
+      { sq: 'Trajneri i kapitalit', en: 'Bankroll coach', to: '/bankroll-manager' },
+    ],
+  },
+  {
+    t: T('Ndihmë', 'Help'),
+    links: [
+      { sq: 'Depozitat', en: 'Deposits', to: '/deposits', ext: true },
+      { sq: 'Tërheqjet', en: 'Withdrawals', to: '/withdrawals', ext: true },
+      { sq: 'Na kontakto', en: 'Contact us', to: '/contact', ext: true },
+      { sq: 'Pyetje të shpeshta', en: 'FAQ', to: '/help', ext: true },
+      { sq: 'Kushtet e përdorimit', en: 'Terms and conditions', to: '/terms', ext: true },
+      { sq: 'Lojë e përgjegjshme', en: 'Responsible gambling', to: '/responsible', ext: true },
+      { sq: 'Probleme teknike', en: 'Technical issues', to: '/technical', ext: true },
+      { sq: 'Politika e privatësisë', en: 'Privacy policy', to: '/privacy', ext: true },
+      { sq: 'Politika e cookies', en: 'Cookie policy', to: '/cookies', ext: true },
+      { sq: 'Pagesat e drejta', en: 'Fair payouts', to: '/payouts', ext: true },
+      { sq: 'Procedura e ankesave', en: 'Complaints procedure', to: '/complaints', ext: true },
+      { sq: 'Rregullat e basteve', en: 'Betting rules', to: '/rules', ext: true },
+    ],
+  },
+  {
+    t: 'Dekrozo',
+    links: [
+      { sq: 'Kush jemi', en: 'Who we are', to: '/company/who' },
+      { sq: 'Çfarë bëjmë', en: 'What we do', to: '/company/what' },
+      { sq: 'Burimet e të dhënave', en: 'Data sources', to: '/sources', ext: true },
+      { sq: 'Kontakti', en: 'Contact', to: '/company/contact' },
+    ],
+  },
 ]);
 const year = new Date().getFullYear();
 </script>

@@ -41,7 +41,7 @@ onMounted(() => {
         {{ labState === 'load' ? T('Duke skanuar…', 'Scanning…') : T('🔎 Skano ndeshjet tani', '🔎 Scan matches now') }}
       </button>
     </div>
-    <p v-if="labState === 'err'" class="lb-m err">
+    <p v-if="labState === 'err'" class="err lb-m">
       {{ T('Skanimi nuk u krye. Provo përsëri pas pak.', 'The scan failed. Try again in a moment.') }}
     </p>
     <p v-else-if="lab" class="lb-m">

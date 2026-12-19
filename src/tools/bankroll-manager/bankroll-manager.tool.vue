@@ -138,14 +138,26 @@ onMounted(async () => {
     <div class="card">
       <h3>💼 {{ T('Gjendja jote', 'Your situation') }}</h3>
       <div class="grid3">
-        <div class="stat"><small>{{ T('Kapitali', 'Bankroll') }}</small><b>{{ money(B) }}</b></div>
-        <div class="stat"><small>{{ T('Njësia e sugjeruar', 'Suggested unit') }}</small><b>{{ money(B * unit) }}</b></div>
-        <div class="stat"><small>{{ T('Stake mesatar', 'Average stake') }}</small><b>{{ avgStake ? money(avgStake) : '—' }}</b></div>
+        <div class="stat">
+          <small>{{ T('Kapitali', 'Bankroll') }}</small><b>{{ money(B) }}</b>
+        </div>
+        <div class="stat">
+          <small>{{ T('Njësia e sugjeruar', 'Suggested unit') }}</small><b>{{ money(B * unit) }}</b>
+        </div>
+        <div class="stat">
+          <small>{{ T('Stake mesatar', 'Average stake') }}</small><b>{{ avgStake ? money(avgStake) : '—' }}</b>
+        </div>
       </div>
       <div v-if="st" class="grid3" style="margin-top: 8px">
-        <div class="stat"><small>{{ T('Fitim/humbje', 'Profit / loss') }}</small><b :class="st.net >= 0 ? 'up' : 'dn'">{{ money(st.net / 100) }}</b></div>
-        <div class="stat"><small>{{ T('Rënia më e madhe', 'Biggest drawdown') }}</small><b class="dn">{{ money(dd.worst) }}</b></div>
-        <div class="stat"><small>{{ T('Humbje radhazi (max)', 'Losses in a row (max)') }}</small><b>{{ dd.longest }}</b></div>
+        <div class="stat">
+          <small>{{ T('Fitim/humbje', 'Profit / loss') }}</small><b :class="st.net >= 0 ? 'up' : 'dn'">{{ money(st.net / 100) }}</b>
+        </div>
+        <div class="stat">
+          <small>{{ T('Rënia më e madhe', 'Biggest drawdown') }}</small><b class="dn">{{ money(dd.worst) }}</b>
+        </div>
+        <div class="stat">
+          <small>{{ T('Humbje radhazi (max)', 'Losses in a row (max)') }}</small><b>{{ dd.longest }}</b>
+        </div>
       </div>
       <p v-else-if="loaded" class="muted">
         {{ T('Ende pa kupona të mbyllur. Shkruaj vlerat vetë më poshtë, ose luaj disa kupona virtualë te Scores.', 'No closed tickets yet. Type the numbers below, or play a few virtual tickets in Scores.') }}
@@ -183,10 +195,18 @@ onMounted(async () => {
         ▶ {{ T('Simulo', 'Simulate') }}
       </button>
       <div v-if="sim" class="grid2" style="margin-top: 10px">
-        <div class="stat"><small>{{ T('Shansi të përgjysmohesh', 'Chance to be halved') }}</small><b :class="sim.halve > 0.25 ? 'dn' : ''">{{ pct(sim.halve, 0) }}</b></div>
-        <div class="stat"><small>{{ T('Shansi të humbasësh gati gjithçka', 'Chance to lose almost all') }}</small><b :class="sim.ruin > 0.05 ? 'dn' : ''">{{ pct(sim.ruin, 1) }}</b></div>
-        <div class="stat"><small>{{ T('Kapitali tipik në fund', 'Typical bankroll at the end') }}</small><b>{{ money(B * sim.med) }}</b></div>
-        <div class="stat"><small>{{ T('Seria tipike e humbjeve', 'Typical losing run') }}</small><b>{{ sim.streak }}</b></div>
+        <div class="stat">
+          <small>{{ T('Shansi të përgjysmohesh', 'Chance to be halved') }}</small><b :class="sim.halve > 0.25 ? 'dn' : ''">{{ pct(sim.halve, 0) }}</b>
+        </div>
+        <div class="stat">
+          <small>{{ T('Shansi të humbasësh gati gjithçka', 'Chance to lose almost all') }}</small><b :class="sim.ruin > 0.05 ? 'dn' : ''">{{ pct(sim.ruin, 1) }}</b>
+        </div>
+        <div class="stat">
+          <small>{{ T('Kapitali tipik në fund', 'Typical bankroll at the end') }}</small><b>{{ money(B * sim.med) }}</b>
+        </div>
+        <div class="stat">
+          <small>{{ T('Seria tipike e humbjeve', 'Typical losing run') }}</small><b>{{ sim.streak }}</b>
+        </div>
       </div>
       <p v-if="sim" class="muted">
         {{ T(`Në 200 baste: ${pct(sim.p5, 0)} shans për 5+ humbje radhazi, ${pct(sim.p8, 0)} për 8+, ${pct(sim.p10, 0)} për 10+. Planifiko njësinë që t'i përballosh pa panik.`, `In 200 bets: ${pct(sim.p5, 0)} chance of 5+ losses in a row, ${pct(sim.p8, 0)} of 8+, ${pct(sim.p10, 0)} of 10+. Size your unit so you can ride them out calmly.`) }}
@@ -199,6 +219,7 @@ onMounted(async () => {
 </template>
 
 <style scoped src="../../utils/dk-lab.css"></style>
+
 <style scoped>
 .hero { display: flex; gap: 12px; align-items: center; border-radius: 22px; padding: 16px; margin-bottom: 14px; color: #fff; background: radial-gradient(120% 140% at 0% 0%, #4d7a63 0%, #2f4a3c 55%, #1d2f26 100%); }
 .hero span { font-size: 34px; }

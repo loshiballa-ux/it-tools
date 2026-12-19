@@ -29,22 +29,28 @@ export const walletError = ref(false);
 export const wantBoardTab = ref(0); // incremented to ask the Scores page to open the Ranking tab
 export const wantBetsTab = ref(0); // incremented to ask the Scores page to open the My bets tab
 
-const save = () => {
+function save() {
   try {
     localStorage.setItem(KEY, JSON.stringify(slip.value));
   }
   catch {}
-};
+}
 
 export const eur = (cents: number) => `€${(cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 // Price and line of one selection, or null when that market does not exist for the match.
 export function legOf(o: MarketOdds, p: BetPick): { odds: number; line: number | null } | null {
-  const r = p === '1' ? (o.h ? { odds: o.h, line: null } : null)
-    : p === 'X' ? (o.d ? { odds: o.d, line: null } : null)
-      : p === '2' ? (o.a ? { odds: o.a, line: null } : null)
-        : p === 'O' ? (o.ou ? { odds: o.ou.o, line: o.ou.line } : null)
-          : p === 'U' ? (o.ou ? { odds: o.ou.u, line: o.ou.line } : null)
-            : p === 'H' ? (o.hc ? { odds: o.hc.h, line: o.hc.line } : null)
+  const r = p === '1'
+    ? (o.h ? { odds: o.h, line: null } : null)
+    : p === 'X'
+      ? (o.d ? { odds: o.d, line: null } : null)
+      : p === '2'
+        ? (o.a ? { odds: o.a, line: null } : null)
+        : p === 'O'
+          ? (o.ou ? { odds: o.ou.o, line: o.ou.line } : null)
+          : p === 'U'
+            ? (o.ou ? { odds: o.ou.u, line: o.ou.line } : null)
+            : p === 'H'
+              ? (o.hc ? { odds: o.hc.h, line: o.hc.line } : null)
               : (o.hc ? { odds: o.hc.a, line: -o.hc.line } : null);
   return r;
 }

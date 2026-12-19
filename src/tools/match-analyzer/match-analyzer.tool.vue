@@ -25,11 +25,13 @@ watch(sel, (v) => {
   void router.replace({ query: v ? { id: v } : {} });
 });
 const KEYS = ['1', 'X', '2', 'O', 'U', 'BTTS_Y', 'BTTS_N'];
-const rows = computed(() => (m.value ? KEYS.filter(k => m.value!.dk[k]).map((k) => {
-  const p = m.value!.dk[k];
-  const b = m.value!.best[k];
-  return { k, p, fair: 1 / p, best: b?.odds || 0, bm: b?.bm || '', ev: b ? p * b.odds - 1 : null };
-}) : []));
+const rows = computed(() => (m.value
+  ? KEYS.filter(k => m.value!.dk[k]).map((k) => {
+    const p = m.value!.dk[k];
+    const b = m.value!.best[k];
+    return { k, p, fair: 1 / p, best: b?.odds || 0, bm: b?.bm || '', ev: b ? p * b.odds - 1 : null };
+  })
+  : []));
 const heat = computed(() => (m.value ? scoreGrid(m.value.xg.h, m.value.xg.a, 5) : []));
 const heatMax = computed(() => Math.max(0.0001, ...heat.value.flat()));
 const tops = computed(() => {
@@ -124,7 +126,9 @@ async function analyse() {
             <tr v-for="r in rows" :key="r.k">
               <td>{{ keyLabel(r.k, m, en()) }}</td><td>{{ pct(r.p, 0) }}</td><td>{{ r.fair.toFixed(2) }}</td>
               <td>{{ r.best ? r.best.toFixed(2) : '—' }} <small class="muted">{{ r.bm }}</small></td>
-              <td :class="r.ev === null ? '' : r.ev > 0.02 ? 'best' : r.ev < 0 ? 'dn' : ''">{{ r.ev === null ? '—' : `${r.ev > 0 ? '+' : ''}${(r.ev * 100).toFixed(1)}%` }}</td>
+              <td :class="r.ev === null ? '' : r.ev > 0.02 ? 'best' : r.ev < 0 ? 'dn' : ''">
+                {{ r.ev === null ? '—' : `${r.ev > 0 ? '+' : ''}${(r.ev * 100).toFixed(1)}%` }}
+              </td>
             </tr>
           </table>
         </div>
@@ -158,10 +162,16 @@ async function analyse() {
         <h3>🏦 {{ T('Kuotat e çdo bookmaker-i', 'Every bookmaker\'s price') }}</h3>
         <div class="scroll">
           <table class="tbl">
-            <tr><th>Bookmaker</th><th v-for="k in KEYS" :key="k">{{ shortKey(k) }}</th></tr>
+            <tr>
+              <th>Bookmaker</th><th v-for="k in KEYS" :key="k">
+                {{ shortKey(k) }}
+              </th>
+            </tr>
             <tr v-for="b in m.table" :key="b.name">
               <td>{{ b.name }}</td>
-              <td v-for="k in KEYS" :key="k" :class="{ best: b.o[k] && m.best[k] && b.o[k] === m.best[k].odds && m.books > 1 }">{{ b.o[k] ? b.o[k].toFixed(2) : '—' }}</td>
+              <td v-for="k in KEYS" :key="k" :class="{ best: b.o[k] && m.best[k] && b.o[k] === m.best[k].odds && m.books > 1 }">
+                {{ b.o[k] ? b.o[k].toFixed(2) : '—' }}
+              </td>
             </tr>
           </table>
         </div>
@@ -180,6 +190,7 @@ async function analyse() {
 </template>
 
 <style scoped src="../../utils/dk-lab.css"></style>
+
 <style scoped>
 .ma-list { display: grid; gap: 6px; margin-top: 8px; max-height: 260px; overflow-y: auto; }
 .ma-o { text-align: left; border: 1.5px solid rgba(134, 187, 160, 0.5); border-radius: 12px; padding: 8px 10px; background: transparent; color: inherit; cursor: pointer; }

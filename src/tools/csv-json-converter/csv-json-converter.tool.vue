@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { csvToJson, detectDelimiter, jsonToCsv } from './csv.service';
 import DkTool from '@/components/DkTool.vue';
 import DkCopy from '@/components/DkCopy.vue';
-import { csvToJson, detectDelimiter, jsonToCsv } from './csv.service';
 
 const { locale } = useI18n();
 const T = (sq: string, en: string) => (locale.value === 'en' ? en : sq);

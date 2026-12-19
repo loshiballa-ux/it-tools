@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import DkLabBar from '../../components/DkLabBar.vue';
 import type { LabMarket } from '../../utils/dk-lab';
-import { kickoff, lab, MARKET_NAME, matchOf, money, pct, shortKey } from '../../utils/dk-lab';
+import { MARKET_NAME, kickoff, lab, matchOf, money, pct, shortKey } from '../../utils/dk-lab';
 
 const { locale } = useI18n();
 const en = () => locale.value === 'en';
@@ -48,7 +48,7 @@ const calc = computed(() => {
         {{ T('Asnjë surebet tani. Janë të rralla dhe zgjasin pak minuta. Më poshtë janë tregjet më afër arbitrazhit: sa më afër 100%, aq më i vogël marzhi.', 'No sure-bet right now. They are rare and last minutes. Below are the markets closest to arbitrage: the nearer to 100%, the smaller the margin.') }}
       </p>
       <div v-for="k in lab.arbs" :key="`${k.id}${k.market}`" class="ar" :class="{ sel: picked === `${k.id}${k.market}` }" @click="useMarket(k)">
-        <div class="row sp">
+        <div class="sp row">
           <b>{{ matchOf(k.id)?.home }} – {{ matchOf(k.id)?.away }}</b>
           <span class="badge good">+{{ k.profit.toFixed(2) }}%</span>
         </div>
@@ -115,7 +115,9 @@ const calc = computed(() => {
           <tr><th>{{ T('Rezultati', 'Outcome') }}</th><th>{{ T('Vër', 'Stake') }}</th><th>{{ T('Kthen', 'Returns') }}</th><th>{{ T('Fitimi', 'Profit') }}</th></tr>
           <tr v-for="(l, i) in legs" :key="i">
             <td>{{ l.name }} <small class="muted">{{ l.bm }}</small></td><td><b>{{ money(calc.stakes[i]) }}</b></td><td>{{ money(calc.returns[i]) }}</td>
-            <td :class="calc.returns[i] - calc.spent >= 0 ? 'up' : 'dn'">{{ money(calc.returns[i] - calc.spent) }}</td>
+            <td :class="calc.returns[i] - calc.spent >= 0 ? 'up' : 'dn'">
+              {{ money(calc.returns[i] - calc.spent) }}
+            </td>
           </tr>
         </table>
         <p class="muted">
@@ -130,6 +132,7 @@ const calc = computed(() => {
 </template>
 
 <style scoped src="../../utils/dk-lab.css"></style>
+
 <style scoped>
 .ar { padding: 10px; border-radius: 14px; margin-top: 8px; cursor: pointer; background: rgba(134, 187, 160, 0.12); border: 1.5px solid transparent; }
 .ar.sel { border-color: #2f8f6a; }

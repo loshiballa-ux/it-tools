@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import DkTool from '@/components/DkTool.vue';
 import { WHEEL_COLORS, parseNames, randomIndex } from './wheel.service';
+import DkTool from '@/components/DkTool.vue';
 
 const text = ref('Arben\nBlerta\nDrita\nEndri\nFlori\nGenta');
 const removeWinner = ref(false);

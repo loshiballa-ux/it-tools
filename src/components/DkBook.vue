@@ -100,9 +100,9 @@ async function load() {
 onMounted(load);
 watch(() => props.m.id, load);
 const title = (x: BookMarket) => (en() ? x.t.en : x.t.sq);
-const toggle = (id: string) => {
+function toggle(id: string) {
   openId.value = openId.value === id ? '' : id;
-};
+}
 </script>
 
 <template>

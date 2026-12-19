@@ -24,16 +24,36 @@ interface Odds { provider: string; decimal: { home: number; draw: number; away: 
 interface Comm { min: string; text: string; kind: string; goal: boolean }
 interface Detail {
   commentary?: Comm[]
-  home: Side | null; away: Side | null; status: { state: string; detail: string; clock: string }
-  stats: StatRow[]; form: { home: FormItem[]; away: FormItem[] }; events: Ev[]; lineups: { home: Lineup | null; away: Lineup | null }
-  h2h: H2H[]; h2hText?: string; odds?: Odds | null; info: { venue: string; city: string; attendance: number | null; referee: string }
+  home: Side | null
+  away: Side | null
+  status: { state: string; detail: string; clock: string }
+  stats: StatRow[]
+  form: { home: FormItem[]; away: FormItem[] }
+  events: Ev[]
+  lineups: { home: Lineup | null; away: Lineup | null }
+  h2h: H2H[]
+  h2hText?: string
+  odds?: Odds | null
+  info: { venue: string; city: string; attendance: number | null; referee: string }
   has: { commentary?: boolean; stats: boolean; form: boolean; events: boolean; lineups: boolean; h2h: boolean; odds?: boolean }
 }
 interface Pred {
-  home: string; away: string; probs: { home: number; draw: number; away: number }; score: string; xg: { home: number; away: number }
-  top: { s: string; p: number }[]; facts: string[]; data: { table: boolean; goals: boolean; form: boolean; h2h: boolean; lineups: boolean; odds?: boolean }; market?: Odds | null
-  confidence: 'low' | 'medium' | 'high'; summary: string; factors: string[]; form: { home: FormItem[]; away: FormItem[] }; h2h: FormItem[]
-  table: { home: TableBrief | null; away: TableBrief | null }; ai: string
+  home: string
+  away: string
+  probs: { home: number; draw: number; away: number }
+  score: string
+  xg: { home: number; away: number }
+  top: { s: string; p: number }[]
+  facts: string[]
+  data: { table: boolean; goals: boolean; form: boolean; h2h: boolean; lineups: boolean; odds?: boolean }
+  market?: Odds | null
+  confidence: 'low' | 'medium' | 'high'
+  summary: string
+  factors: string[]
+  form: { home: FormItem[]; away: FormItem[] }
+  h2h: FormItem[]
+  table: { home: TableBrief | null; away: TableBrief | null }
+  ai: string
 }
 
 // id, name, country (football unless sport is set)
@@ -92,6 +112,7 @@ const league = ref(qMatch && ALL.some(l => l[0] === qLeague) ? qLeague : (saved 
 const pendingMatch = ref(qMatch);
 const tab = ref<'live' | 'scores' | 'news' | 'table' | 'bets' | 'board'>(['live', 'bets', 'board', 'news', 'table'].includes(String(route.query.tab)) ? route.query.tab as 'live' | 'bets' | 'board' | 'news' | 'table' : 'scores');
 const liveCount = ref(-1);
+const sel = ref<Match | null>(null);
 function onHub(v: { tab: string; league?: string }) {
   sel.value = null;
   if (v.league) {
@@ -100,11 +121,11 @@ function onHub(v: { tab: string; league?: string }) {
   tab.value = v.tab as typeof tab.value;
   showContent();
 }
-const navTo = (v: typeof tab.value) => {
+function navTo(v: typeof tab.value) {
   sel.value = null;
   tab.value = v;
   showContent();
-};
+}
 // bring the chosen section into view (the hub above it is tall on phones)
 function showContent() {
   setTimeout(() => {
@@ -190,14 +211,14 @@ async function load(silent = false) {
   }
 }
 
-const dayKeyOf = (iso: string) => {
+function dayKeyOf(iso: string) {
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? '' : `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-};
-const dayLabelOf = (iso: string) => {
+}
+function dayLabelOf(iso: string) {
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString(locale.value === 'en' ? 'en-GB' : 'sq-AL', { weekday: 'long', day: 'numeric', month: 'long' });
-};
+}
 const ORDER = { in: 0, pre: 1, post: 2 } as const;
 
 const shown = computed(() => {
@@ -239,17 +260,16 @@ function pickDate(e: Event) {
   }
 }
 const inputDate = computed(() => `${day.value.getFullYear()}-${String(day.value.getMonth() + 1).padStart(2, '0')}-${String(day.value.getDate()).padStart(2, '0')}`);
-const time = (iso: string) => {
+function time(iso: string) {
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? '' : d.toLocaleTimeString(locale.value === 'en' ? 'en-GB' : 'sq-AL', { hour: '2-digit', minute: '2-digit' });
-};
-const ago = (iso: string) => {
+}
+function ago(iso: string) {
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString(locale.value === 'en' ? 'en-GB' : 'sq-AL', { day: 'numeric', month: 'short' });
-};
+}
 
 // ---- AI outlook ----
-const sel = ref<Match | null>(null);
 const pred = ref<Pred | null>(null);
 const predState = ref<'idle' | 'loading' | 'error' | 'limit' | 'started'>('idle');
 
@@ -286,13 +306,13 @@ async function loadDetail(m: Match, silent = false) {
 // live match open on screen: refresh score, events, cards and commentary every 20 s
 let detailTimer: ReturnType<typeof setInterval> | undefined;
 const isLiveNow = (m: Match | null) => !!m && (detailD.value?.status.state === 'in' || (m.state === 'in' && detailD.value?.status.state !== 'post'));
-const scoreOf = (side: 'home' | 'away') => {
+function scoreOf(side: 'home' | 'away') {
   const m = sel.value;
   if (!m) {
     return '';
   }
   return detailD.value?.[side]?.score ?? m[side].score;
-};
+}
 const cardEvents = computed(() => (detailD.value?.events || []).filter(e => e.kind.includes('card')));
 function openMatch(m: Match) {
   if (route.query.m !== m.id) {
@@ -335,11 +355,11 @@ async function openPending() {
   catch {}
 }
 const statLabel = (k: string) => ({ possession: T('Posedimi %', 'Possession %'), shots: T('Gjuajtje', 'Shots'), shotsOnTarget: T('Në objektiv', 'On target'), corners: T('Këndore', 'Corners'), fouls: T('Faulle', 'Fouls'), yellow: T('Karton i verdhë', 'Yellow cards'), red: T('Karton i kuq', 'Red cards'), saves: T('Shpëtime', 'Saves') } as Record<string, string>)[k] || k;
-const pctOf = (a: string, b: string) => {
+function pctOf(a: string, b: string) {
   const x = Number.parseFloat(a) || 0;
   const y = Number.parseFloat(b) || 0;
   return x + y === 0 ? 50 : Math.round(x / (x + y) * 100);
-};
+}
 const kindIcon = (k: string, goal = false) => (goal || k.includes('goal') ? '⚽' : k.includes('yellow') ? '🟨' : k.includes('red') ? '🟥' : k.includes('substitution') ? '🔁' : '•');
 function closeMatch() {
   if (route.query.m) {
@@ -608,7 +628,9 @@ onBeforeUnmount(() => {
         <img v-if="a.image" :src="a.image" alt="" loading="lazy">
         <div>
           <b>{{ a.title }}</b>
-          <p v-if="a.desc">{{ a.desc }}</p>
+          <p v-if="a.desc">
+            {{ a.desc }}
+          </p>
           <small><span v-if="a.source" class="sp-src">{{ a.source }}</span>{{ ago(a.published) }}</small>
         </div>
       </component>
@@ -662,7 +684,9 @@ onBeforeUnmount(() => {
 
         <DkOdds v-if="sel.odds && sel.state !== 'post'" :m="sel" full names :ro="sel.state !== 'pre'" />
         <p v-if="sel.odds && sel.state === 'pre'" class="sp-note">
-          {{ T('Kuota evropiane (dhjetore)', 'European (decimal) odds') }}<template v-if="sel.odds.p"> · {{ sel.odds.p }}</template> · {{ T('Prek një kuotë për ta shtuar në kupon (para virtuale).', 'Tap an odd to add it to your slip (play money).') }}
+          {{ T('Kuota evropiane (dhjetore)', 'European (decimal) odds') }}<template v-if="sel.odds.p">
+            · {{ sel.odds.p }}
+          </template> · {{ T('Prek një kuotë për ta shtuar në kupon (para virtuale).', 'Tap an odd to add it to your slip (play money).') }}
         </p>
         <p v-else-if="sel.odds && sel.state === 'in'" class="sp-note">
           {{ T('Këto janë kuotat para ndeshjes. Ndeshja ka filluar, ndaj bastet mbyllen.', 'These are the pre-match odds. The match has started, so betting is closed.') }}
@@ -750,7 +774,9 @@ onBeforeUnmount(() => {
                 <b>{{ detailD.h2hText }}</b>
               </p>
               <div v-for="(r, n) in detailD.h2h" :key="n" class="sp-h2h">
-                {{ ago(r.date) }} · {{ r.score }}<template v-if="r.comp"> · {{ r.comp }}</template>
+                {{ ago(r.date) }} · {{ r.score }}<template v-if="r.comp">
+                  · {{ r.comp }}
+                </template>
               </div>
             </details>
           </div>

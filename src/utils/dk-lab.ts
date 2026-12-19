@@ -5,9 +5,23 @@ export interface LabPick { key: string; odds: number; bm: string; p: number; ev:
 export interface LabLeg { key: string; odds: number; bm: string; share: number }
 export interface LabMarket { market: string; sum: number; arb: boolean; profit: number; legs: LabLeg[]; id?: string }
 export interface LabMatch {
-  id: string; lid: string; league: string; date: string; home: string; away: string; books: number; bookNames: string[];
-  table: { name: string; o: Record<string, number> }[]; fair: Record<string, number>; model: { lh: number; la: number; p: Record<string, number> } | null;
-  dk: Record<string, number>; xg: { h: number; a: number }; best: Record<string, { odds: number; bm: string }>; picks: LabPick[]; markets: LabMarket[]; conf: 'low' | 'medium' | 'high';
+  id: string
+  lid: string
+  league: string
+  date: string
+  home: string
+  away: string
+  books: number
+  bookNames: string[]
+  table: { name: string; o: Record<string, number> }[]
+  fair: Record<string, number>
+  model: { lh: number; la: number; p: Record<string, number> } | null
+  dk: Record<string, number>
+  xg: { h: number; a: number }
+  best: Record<string, { odds: number; bm: string }>
+  picks: LabPick[]
+  markets: LabMarket[]
+  conf: 'low' | 'medium' | 'high'
 }
 export interface LabScan { matches: LabMatch[]; value: LabPick[]; arbs: LabMarket[]; near: LabMarket[]; budget: { key: boolean; used: number; cap: number }; multi: number; at: number }
 
@@ -53,13 +67,13 @@ export function keyLabel(k: string, m: { home: string; away: string } | null, en
   const h = m?.home || (en ? 'Home' : 'Shtëpia');
   const a = m?.away || (en ? 'Away' : 'Mysafiri');
   const L: Record<string, [string, string]> = {
-    '1': [`${h} fiton`, `${h} to win`],
-    'X': ['Barazim', 'Draw'],
-    '2': [`${a} fiton`, `${a} to win`],
-    'O': ['Mbi 2.5 gola', 'Over 2.5 goals'],
-    'U': ['Nën 2.5 gola', 'Under 2.5 goals'],
-    'BTTS_Y': ['Të dyja shënojnë: Po', 'Both teams score: Yes'],
-    'BTTS_N': ['Të dyja shënojnë: Jo', 'Both teams score: No'],
+    1: [`${h} fiton`, `${h} to win`],
+    X: ['Barazim', 'Draw'],
+    2: [`${a} fiton`, `${a} to win`],
+    O: ['Mbi 2.5 gola', 'Over 2.5 goals'],
+    U: ['Nën 2.5 gola', 'Under 2.5 goals'],
+    BTTS_Y: ['Të dyja shënojnë: Po', 'Both teams score: Yes'],
+    BTTS_N: ['Të dyja shënojnë: Jo', 'Both teams score: No'],
   };
   return L[k] ? (en ? L[k][1] : L[k][0]) : k;
 }
@@ -101,7 +115,7 @@ export function rng(seed = 42) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-export const quantile = (arr: number[], q: number) => {
+export function quantile(arr: number[], q: number) {
   const s = [...arr].sort((x, y) => x - y);
   return s[Math.min(s.length - 1, Math.max(0, Math.floor(q * (s.length - 1))))];
-};
+}

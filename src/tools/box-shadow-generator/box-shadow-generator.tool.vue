@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { buildShadow } from './shadow.service';
 import DkTool from '@/components/DkTool.vue';
 import DkCopy from '@/components/DkCopy.vue';
-import { buildShadow } from './shadow.service';
 
 const x = ref(0);
 const y = ref(12);

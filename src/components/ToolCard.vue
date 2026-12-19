@@ -2,12 +2,10 @@
 import { useThemeVars } from 'naive-ui';
 import FavoriteButton from './FavoriteButton.vue';
 import type { Tool } from '@/tools/tools.types';
-import { categoryColor } from '@/utils/category-color';
 
 const props = defineProps<{ tool: Tool & { category: string } }>();
 const { tool } = toRefs(props);
 const theme = useThemeVars();
-const color = computed(() => categoryColor(tool.value.category));
 </script>
 
 <template>

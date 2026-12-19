@@ -145,9 +145,15 @@ onMounted(() => {
         <label><span class="lbl">{{ T('Shansi i vërtetë (%)', 'True chance (%)') }}</span><input v-model="mp" class="inp" inputmode="decimal"></label>
       </div>
       <div v-if="man" class="grid3" style="margin-top: 10px">
-        <div class="stat"><small>EV</small><b :class="man.ev >= 0 ? 'up' : 'dn'">{{ (man.ev * 100).toFixed(1) }}%</b></div>
-        <div class="stat"><small>{{ T('Kelly i plotë', 'Full Kelly') }}</small><b>{{ pct(man.full) }}</b></div>
-        <div class="stat"><small>{{ T('Vër', 'Stake') }}</small><b>{{ money(B * man.f) }}</b></div>
+        <div class="stat">
+          <small>EV</small><b :class="man.ev >= 0 ? 'up' : 'dn'">{{ (man.ev * 100).toFixed(1) }}%</b>
+        </div>
+        <div class="stat">
+          <small>{{ T('Kelly i plotë', 'Full Kelly') }}</small><b>{{ pct(man.full) }}</b>
+        </div>
+        <div class="stat">
+          <small>{{ T('Vër', 'Stake') }}</small><b>{{ money(B * man.f) }}</b>
+        </div>
       </div>
       <p v-if="man && man.ev <= 0" class="muted">
         {{ T('Pa avantazh: Kelly thotë mos vër asgjë.', 'No edge: Kelly says stake nothing.') }}
@@ -179,7 +185,9 @@ onMounted(() => {
             <tr v-for="(s, i) in sim" :key="s.f">
               <td><i class="dot" :style="{ background: COL[i] }" /> {{ en() ? FR[i][2] : FR[i][1] }}</td>
               <td>{{ money(B * s.med) }}</td><td>{{ money(B * s.p10) }}</td><td>{{ money(B * s.p90) }}</td>
-              <td :class="s.halve > 0.3 ? 'dn' : ''">{{ pct(s.halve, 0) }}</td>
+              <td :class="s.halve > 0.3 ? 'dn' : ''">
+                {{ pct(s.halve, 0) }}
+              </td>
             </tr>
           </table>
         </div>
@@ -195,6 +203,7 @@ onMounted(() => {
 </template>
 
 <style scoped src="../../utils/dk-lab.css"></style>
+
 <style scoped>
 .ks-c { width: 100%; height: 130px; display: block; margin: 10px 0; }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }

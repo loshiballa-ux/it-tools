@@ -32,6 +32,7 @@ whenever(isModalOpen, () => {
   inputRef.value?.focus();
   commandPaletteStore.loadMatches();
 });
+const selectedOptionIndex = ref(0);
 watch(searchPrompt, () => {
   selectedOptionIndex.value = 0;
 });
@@ -48,8 +49,6 @@ function close() {
   isModalOpen.value = false;
   searchPrompt.value = '';
 }
-
-const selectedOptionIndex = ref(0);
 
 function handleKeydown(event: KeyboardEvent) {
   const { key } = event;
@@ -143,7 +142,7 @@ function activateOption(option: PaletteOption) {
         {{ en ? 'Matches could not be loaded right now.' : 'Ndeshjet nuk u ngarkuan tani.' }}
       </p>
       <div v-for="(options, category) in filteredSearchResult" :key="category">
-        <div ml-3 mt-3 text-sm font-bold text-primary op-60>
+        <div ml-3 mt-3 text-sm text-primary font-bold op-60>
           {{ catLabel(String(category)) }}
         </div>
         <command-palette-option v-for="option in options" :key="option.name" :option="option" :selected="selectedOptionIndex === getOptionIndex(option)" @activated="activateOption" />

@@ -17,8 +17,14 @@ const ai = ref<Record<string, string | null>>({});
 const aiBusy = ref('');
 
 const MK: Record<string, [string, string]> = {
-  '1x2': ['Rezultati 1X2', 'Match result 1X2'], goals: ['Gola (total)', 'Goals (totals)'], handicap: ['Handikap', 'Handicap'], chance: ['Shansa e dyfishtë', 'Double chance / DNB'],
-  btts: ['Të dyja shënojnë', 'Both teams to score'], score: ['Rezultati i saktë', 'Correct score'], other: ['Të tjera', 'Other'], combo: ['Bet builder', 'Bet builder'],
+  '1x2': ['Rezultati 1X2', 'Match result 1X2'],
+  'goals': ['Gola (total)', 'Goals (totals)'],
+  'handicap': ['Handikap', 'Handicap'],
+  'chance': ['Shansa e dyfishtë', 'Double chance / DNB'],
+  'btts': ['Të dyja shënojnë', 'Both teams to score'],
+  'score': ['Rezultati i saktë', 'Correct score'],
+  'other': ['Të tjera', 'Other'],
+  'combo': ['Bet builder', 'Bet builder'],
 };
 const mkName = (k: string) => (MK[k] ? (en() ? MK[k][1] : MK[k][0]) : k);
 const TYPE: Record<string, [string, string]> = { single: ['Single (1 ndeshje)', 'Singles (1 match)'], small: ['Multi 2–3', 'Multi 2–3'], long: ['Multi 4+', 'Multi 4+'] };

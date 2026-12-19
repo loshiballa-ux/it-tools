@@ -28,18 +28,25 @@ const histState = ref<'idle' | 'load' | 'err'>('idle');
 let timer: ReturnType<typeof setInterval>;
 
 const CATS: Record<string, [string, string, string]> = {
-  sport: ['⚽', 'Sport', 'Sports'], politics: ['🏛', 'Politikë', 'Politics'], economy: ['📈', 'Ekonomi', 'Economy'], crypto: ['₿', 'Kripto', 'Crypto'],
-  tech: ['🚀', 'Teknologji', 'Tech & science'], culture: ['🎬', 'Kulturë', 'Culture'], world: ['🌍', 'Botë', 'World'], weather: ['🌦', 'Moti', 'Weather'], other: ['✨', 'Të tjera', 'Other'],
+  sport: ['⚽', 'Sport', 'Sports'],
+  politics: ['🏛', 'Politikë', 'Politics'],
+  economy: ['📈', 'Ekonomi', 'Economy'],
+  crypto: ['₿', 'Kripto', 'Crypto'],
+  tech: ['🚀', 'Teknologji', 'Tech & science'],
+  culture: ['🎬', 'Kulturë', 'Culture'],
+  world: ['🌍', 'Botë', 'World'],
+  weather: ['🌦', 'Moti', 'Weather'],
+  other: ['✨', 'Të tjera', 'Other'],
 };
 const catName = (c: string) => (CATS[c] ? `${CATS[c][0]} ${en() ? CATS[c][2] : CATS[c][1]}` : c);
 const outName = (n: string) => (n === 'Yes' ? T('Po', 'Yes') : n === 'No' ? T('Jo', 'No') : n);
 const pct = (p: number) => `${p < 0.01 ? (p * 100).toFixed(1) : Math.round(p * 100)}%`;
 const odds = (p: number) => (p > 0.005 ? (1 / p).toFixed(2) : '—');
-const vol = (m: Mk) => {
+function vol(m: Mk) {
   const v = m.vol24;
   const s = v >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : v >= 1e3 ? `${(v / 1e3).toFixed(1)}k` : String(v);
   return m.unit === 'usd' ? `$${s}` : `${s} ${T('kontrata', 'contracts')}`;
-};
+}
 const when = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString(en() ? 'en-GB' : 'sq-AL', { day: 'numeric', month: 'short', year: new Date(iso).getFullYear() !== new Date().getFullYear() ? 'numeric' : undefined }) : '—');
 const clock = (ms: number) => new Date(ms).toLocaleTimeString(en() ? 'en-GB' : 'sq-AL', { hour: '2-digit', minute: '2-digit' });
 const srcName = (s: string) => (s === 'kalshi' ? 'Kalshi' : 'Polymarket');
@@ -73,8 +80,10 @@ const shown = computed(() => {
   const now = Date.now();
   const f = list.value.filter(m => (src.value === 'all' || m.src === src.value) && (cat.value === 'all' || m.cat === cat.value)
     && (!s || `${m.title} ${m.outcomes.map(o => o.name).join(' ')} ${m.tags.join(' ')}`.toLowerCase().includes(s)));
-  const by = sort.value === 'move' ? (a: Mk, b: Mk) => Math.abs(b.change || 0) - Math.abs(a.change || 0)
-    : sort.value === 'end' ? (a: Mk, b: Mk) => (Date.parse(a.end || '') || 9e15) - (Date.parse(b.end || '') || 9e15)
+  const by = sort.value === 'move'
+    ? (a: Mk, b: Mk) => Math.abs(b.change || 0) - Math.abs(a.change || 0)
+    : sort.value === 'end'
+      ? (a: Mk, b: Mk) => (Date.parse(a.end || '') || 9e15) - (Date.parse(b.end || '') || 9e15)
       : (a: Mk, b: Mk) => (b.unit === 'usd' ? b.vol24 : b.vol24 * 0.5) - (a.unit === 'usd' ? a.vol24 : a.vol24 * 0.5);
   return f.filter(m => sort.value !== 'end' || !m.end || Date.parse(m.end) > now).sort(by);
 });
@@ -108,9 +117,9 @@ const chart = computed(() => {
   const d = `M${p.map(x => `${X(x[0]).toFixed(1)},${Y(x[1]).toFixed(1)}`).join(' L')}`;
   return { d, area: `${d} L300,112 L0,112 Z`, lo, hi, first: p[0][1], last: p[p.length - 1][1] };
 });
-const close = () => {
+function close() {
   sel.value = null;
-};
+}
 watch([src, cat, sort, q], () => {
   limit.value = 30;
 });
@@ -226,7 +235,9 @@ onBeforeUnmount(() => clearInterval(timer));
           <tr><th>{{ T('Rezultati', 'Outcome') }}</th><th>{{ T('Shansi', 'Chance') }}</th><th>{{ T('Si kuotë', 'As odds') }}</th><th>24h</th></tr>
           <tr v-for="o in sel.outcomes" :key="o.name">
             <td>{{ outName(o.name) }}</td><td><b>{{ pct(o.p) }}</b></td><td>{{ odds(o.p) }}</td>
-            <td :class="(o.ch ?? 0) > 0 ? 'up' : (o.ch ?? 0) < 0 ? 'dn' : ''">{{ o.ch && Math.abs(o.ch) >= 0.005 ? `${o.ch > 0 ? '+' : ''}${Math.round(o.ch * 100)}pp` : '—' }}</td>
+            <td :class="(o.ch ?? 0) > 0 ? 'up' : (o.ch ?? 0) < 0 ? 'dn' : ''">
+              {{ o.ch && Math.abs(o.ch) >= 0.005 ? `${o.ch > 0 ? '+' : ''}${Math.round(o.ch * 100)}pp` : '—' }}
+            </td>
           </tr>
         </table>
         <p v-if="sel.more" class="pm-n">
@@ -234,7 +245,9 @@ onBeforeUnmount(() => clearInterval(timer));
         </p>
         <div class="pm-kv">
           <div><small>{{ T('Vëllimi 24h', '24h volume') }}</small><b>{{ vol(sel) }}</b></div>
-          <div v-if="sel.unit === 'usd'"><small>{{ T('Vëllimi total', 'Total volume') }}</small><b>${{ (sel.vol / 1e6).toFixed(2) }}M</b></div>
+          <div v-if="sel.unit === 'usd'">
+            <small>{{ T('Vëllimi total', 'Total volume') }}</small><b>${{ (sel.vol / 1e6).toFixed(2) }}M</b>
+          </div>
         </div>
         <details v-if="sel.desc" class="pm-d">
           <summary>{{ T('Rregullat e tregut (anglisht)', 'Market rules') }}</summary>

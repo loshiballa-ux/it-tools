@@ -142,13 +142,13 @@ async function act(action: 'suspend' | 'ban' | 'unban', days = 0) {
   await openUser(sel.value.user.email);
   await loadOv();
 }
-const ago = (ms: number) => {
+function ago(ms: number) {
   if (!ms) {
     return '—';
   }
   const s = Math.max(0, Math.round((Date.now() - ms) / 1000));
   return s < 60 ? T(`${s}s më parë`, `${s}s ago`) : s < 3600 ? T(`${Math.round(s / 60)} min më parë`, `${Math.round(s / 60)} min ago`) : s < 86400 ? T(`${Math.round(s / 3600)} orë më parë`, `${Math.round(s / 3600)} h ago`) : T(`${Math.round(s / 86400)} ditë më parë`, `${Math.round(s / 86400)} d ago`);
-};
+}
 const dt = (ms: number) => (ms ? new Date(ms).toLocaleString(en() ? 'en-GB' : 'sq-AL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—');
 const money = (c: number) => `${c < 0 ? '−' : ''}${eur(Math.abs(c))}`;
 const ST: Record<string, [string, string]> = { open: ['NË LOJË', 'OPEN'], won: ['FITUAR', 'WON'], lost: ['HUMBUR', 'LOST'], void: ['ANULUAR', 'VOID'], cashed: ['CASH-OUT', 'CASHED'] };
@@ -194,10 +194,14 @@ onBeforeUnmount(() => clearInterval(timer));
       </div>
       <div v-if="ov" class="ad-cards">
         <div><small>{{ T('Klientë', 'Customers') }}</small><b>{{ ov.users.total }}</b><em>+{{ ov.users.new24h }} {{ T('sot', '24h') }} · +{{ ov.users.new7d }} {{ T('javë', '7d') }}</em></div>
-        <div class="on"><small>{{ T('Online tani', 'Online now') }}</small><b>{{ ov.users.online }}</b><em>{{ ov.users.active15m }} / 15 min · {{ ov.users.active24h }} / 24h</em></div>
+        <div class="on">
+          <small>{{ T('Online tani', 'Online now') }}</small><b>{{ ov.users.online }}</b><em>{{ ov.users.active15m }} / 15 min · {{ ov.users.active24h }} / 24h</em>
+        </div>
         <div><small>{{ T('Kuponë', 'Tickets') }}</small><b>{{ ov.tickets.total }}</b><em>{{ ov.tickets.open }} {{ T('në lojë', 'open') }} · {{ ov.tickets.last24h }} / 24h</em></div>
         <div><small>{{ T('Në lojë (virtuale)', 'Staked (virtual)') }}</small><b>{{ eur(ov.tickets.staked) }}</b><em>{{ T('Lojtarët neto', 'Players net') }} {{ money(ov.tickets.playersNet) }}</em></div>
-        <div class="bad"><small>{{ T('Pezulluar / Banuar', 'Suspended / Banned') }}</small><b>{{ ov.users.suspended }} / {{ ov.users.banned }}</b></div>
+        <div class="bad">
+          <small>{{ T('Pezulluar / Banuar', 'Suspended / Banned') }}</small><b>{{ ov.users.suspended }} / {{ ov.users.banned }}</b>
+        </div>
       </div>
 
       <div class="ad-tabs">
@@ -221,7 +225,7 @@ onBeforeUnmount(() => clearInterval(timer));
           ← {{ T('Kthehu', 'Back') }}
         </button>
         <h2>
-          {{ full(sel.user) }} <span v-if="sel.seen?.online" class="pill on">● online</span>
+          {{ full(sel.user) }} <span v-if="sel.seen?.online" class="on pill">● online</span>
           <span v-if="sel.status.status === 'banned'" class="pill bad">BAN</span>
           <span v-else-if="sel.status.status === 'suspended' && (!sel.status.until || sel.status.until > Date.now())" class="pill warn">{{ T('PEZULLUAR', 'SUSPENDED') }}</span>
         </h2>
@@ -301,7 +305,9 @@ onBeforeUnmount(() => clearInterval(timer));
             <span class="pill" :class="t.status">{{ stText(t.status) }}</span>
           </div>
           <div v-for="(l, i) in t.legs" :key="i" class="ad-l">
-            {{ mark(l.res) }} {{ l.home }} – {{ l.away }}<template v-if="l.score"> ({{ l.score }})</template>: <b>{{ legText(l) }}</b> @ {{ l.odds.toFixed(2) }}
+            {{ mark(l.res) }} {{ l.home }} – {{ l.away }}<template v-if="l.score">
+              ({{ l.score }})
+            </template>: <b>{{ legText(l) }}</b> @ {{ l.odds.toFixed(2) }}
           </div>
           <div class="ad-tf">
             <span>{{ dt(t.created) }}</span><span>{{ T('Stake', 'Stake') }} {{ eur(t.stake) }}</span>
@@ -409,7 +415,9 @@ onBeforeUnmount(() => clearInterval(timer));
             <b>{{ t.name || t.email }}</b><span class="pill" :class="t.status">{{ stText(t.status) }}</span>
           </div>
           <div v-for="(l, i) in t.legs" :key="i" class="ad-l">
-            {{ mark(l.res) }} {{ l.home }} – {{ l.away }}<template v-if="l.score"> ({{ l.score }})</template>: <b>{{ legText(l) }}</b> @ {{ l.odds.toFixed(2) }}
+            {{ mark(l.res) }} {{ l.home }} – {{ l.away }}<template v-if="l.score">
+              ({{ l.score }})
+            </template>: <b>{{ legText(l) }}</b> @ {{ l.odds.toFixed(2) }}
           </div>
           <div class="ad-tf">
             <span>{{ dt(t.created) }}</span><span>{{ eur(t.stake) }} × {{ t.odds.toFixed(2) }}</span>

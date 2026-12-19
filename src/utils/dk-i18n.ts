@@ -2,8 +2,8 @@
 // Titles and descriptions of tools use vue-i18n (locales/*.yml); this covers everything else
 // (labels, placeholders, buttons, messages) in both directions: English -> Albanian and Albanian -> English.
 import { watch } from 'vue';
-import { i18n } from '@/plugins/i18n.plugin';
 import { EN2SQ, SQ2EN } from './dk-dict';
+import { i18n } from '@/plugins/i18n.plugin';
 
 type Lang = 'sq' | 'en';
 interface Rule { re: RegExp; to: string }
@@ -30,7 +30,7 @@ const tables: Record<Lang, Table> = { sq: compile(EN2SQ), en: compile(SQ2EN) };
 export function translateText(text: string, lang: Lang): string {
   const lead = text.match(/^\s*/)![0];
   const trail = text.match(/\s*$/)![0];
-  const core = text.trim().replace(/[\s ]+/g, ' ');
+  const core = text.trim().replace(/[\s\u00A0]+/g, ' ');
   if (!core) {
     return text;
   }

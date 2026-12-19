@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { type GradientStop, type GradientType, buildGradient, randomHex } from './gradient.service';
 import DkTool from '@/components/DkTool.vue';
 import DkCopy from '@/components/DkCopy.vue';
-import { type GradientStop, type GradientType, buildGradient, randomHex } from './gradient.service';
 
 const type = ref<GradientType>('linear');
 const angle = ref(135);

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import DkTool from '@/components/DkTool.vue';
 import { compound } from './compound.service';
+import DkTool from '@/components/DkTool.vue';
 
 const principal = ref(5000);
 const monthly = ref(200);

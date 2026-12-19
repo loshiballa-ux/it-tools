@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import DkTool from '@/components/DkTool.vue';
 import { positionSize } from './risk.service';
+import DkTool from '@/components/DkTool.vue';
 
 const account = ref(10000);
 const riskPercent = ref(1);

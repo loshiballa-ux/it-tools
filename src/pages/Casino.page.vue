@@ -32,9 +32,10 @@ const ERR: Record<string, [string, string]> = {
   hand_open: ['Ke një dorë blackjack të hapur.', 'You have an open blackjack hand.'],
   invalid_input: ['Kontrollo bastin.', 'Check your bet.'],
 };
-const fail = (e?: string) => {
+const hand = ref<Hand | null>(null);
+function fail(e?: string) {
   err.value = e && ERR[e] ? T(ERR[e][0], ERR[e][1]) : T('Ndodhi një gabim. Provo përsëri.', 'Something went wrong. Try again.');
-};
+}
 async function call(path: string, body?: unknown) {
   err.value = '';
   try {
@@ -177,7 +178,6 @@ async function throwDice() {
 }
 
 // ---------------- blackjack
-const hand = ref<Hand | null>(null);
 const bStake = ref(500);
 const isRed = (c: string) => /[♥♦]/.test(c);
 async function bj(act: 'deal' | 'hit' | 'stand' | 'double') {
@@ -252,7 +252,9 @@ onBeforeUnmount(() => clearInterval(tick));
     <!-- ROULETTE -->
     <section v-if="game === 'roulette'" class="cz-table">
       <div class="rw-wrap">
-        <div class="rw-ptr">▼</div>
+        <div class="rw-ptr">
+          ▼
+        </div>
         <div class="rw" :style="{ background: wheelBg, transform: `rotate(${rot}deg)` }">
           <div class="rw-in">
             <b v-if="lastN !== null && !busy" :class="colorOf(lastN)">{{ lastN }}</b>

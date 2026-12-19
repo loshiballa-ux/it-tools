@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { jsonToTypescript } from './jsonts.service';
 import DkTool from '@/components/DkTool.vue';
 import DkCopy from '@/components/DkCopy.vue';
-import { jsonToTypescript } from './jsonts.service';
 
 const input = ref('{\n  "id": 1,\n  "name": "Dekrozo",\n  "tags": ["tools", "dev"],\n  "owner": { "email": "me@dekrozo.com", "admin": true },\n  "items": [{ "sku": "a1", "price": 9.9 }, { "sku": "b2", "price": 4, "note": null }]\n}');
 const rootName = ref('Root');

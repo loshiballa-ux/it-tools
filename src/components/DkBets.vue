@@ -166,7 +166,9 @@ onBeforeUnmount(() => clearInterval(timer));
           <i>{{ mark(l) }}</i>
           <div>
             <div class="bt-m">
-              {{ l.home }} – {{ l.away }}<template v-if="l.score"> · <b>{{ l.score }}</b></template>
+              {{ l.home }} – {{ l.away }}<template v-if="l.score">
+                · <b>{{ l.score }}</b>
+              </template>
             </div>
             <small>{{ l.league }} · {{ when(l.date) }} · {{ T('Zgjedhja', 'Pick') }}: <b>{{ ['1', 'X', '2'].includes(l.pick) ? `${l.pick} · ` : '' }}{{ pickLabel(l) }}</b></small>
           </div>

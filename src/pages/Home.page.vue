@@ -52,7 +52,7 @@ const faq = computed(() => [
 </script>
 
 <template>
-  <div class="pt-10px dk-home">
+  <div class="dk-home pt-10px">
     <div class="grid-wrapper">
       <DkHero />
 

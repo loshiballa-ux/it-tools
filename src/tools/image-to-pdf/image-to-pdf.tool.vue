@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, ref } from 'vue';
-import DkTool from '@/components/DkTool.vue';
 import { type PdfPage, buildPdf } from './pdf.service';
+import DkTool from '@/components/DkTool.vue';
 
 const { locale } = useI18n();
 const T = (sq: string, en: string) => (locale.value === 'en' ? en : sq);
@@ -73,7 +73,7 @@ async function make() {
       ctx.fillStyle = '#fff';
       ctx.fillRect(0, 0, w, h);
       ctx.drawImage(img, 0, 0, w, h);
-      const blob: Blob | null = await new Promise<Blob | null>(res => canvas.toBlob(res, 'image/jpeg', 0.9));
+      const blob: Blob | null = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.9));
       if (!blob) {
         throw new Error(item.name);
       }

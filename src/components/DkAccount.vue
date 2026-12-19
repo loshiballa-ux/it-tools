@@ -12,11 +12,11 @@ function go(p: string) {
   open.value = false;
   void router.push(p);
 }
-const outside = (e: Event) => {
+function outside(e: Event) {
   if (open.value && root.value && !root.value.contains(e.target as Node)) {
     open.value = false;
   }
-};
+}
 onMounted(() => {
   void loadMe();
   document.addEventListener('pointerdown', outside);

@@ -11,15 +11,17 @@ const more = ref(false);
 const o = computed(() => props.m.odds || null);
 const sgn = (n: number) => (n > 0 ? `+${n}` : String(n));
 interface Chip { pick: BetPick; label: string; odds: number }
-const chip = (pick: BetPick, label: string): Chip | null => {
+function chip(pick: BetPick, label: string): Chip | null {
   const l = o.value ? legOf(o.value, pick) : null;
   return l ? { pick, label, odds: l.odds } : null;
-};
-const main = computed(() => (o.value ? [
-  chip('1', props.names ? props.m.home.name : '1'),
-  chip('X', props.names ? T('Barazim', 'Draw') : 'X'),
-  chip('2', props.names ? props.m.away.name : '2'),
-].filter(Boolean) as Chip[] : []));
+}
+const main = computed(() => (o.value
+  ? [
+      chip('1', props.names ? props.m.home.name : '1'),
+      chip('X', props.names ? T('Barazim', 'Draw') : 'X'),
+      chip('2', props.names ? props.m.away.name : '2'),
+    ].filter(Boolean) as Chip[]
+  : []));
 const ou = computed(() => {
   const x = o.value?.ou;
   return x ? [chip('O', `${T('Mbi', 'Over')} ${x.line}`), chip('U', `${T('Nën', 'Under')} ${x.line}`)].filter(Boolean) as Chip[] : [];

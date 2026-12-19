@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { type OddsFormat, describeOdds, overround, parseDecimalList, parseOdds, payout } from './odds.service';
 import DkTool from '@/components/DkTool.vue';
 import DkCopy from '@/components/DkCopy.vue';
-import { type OddsFormat, describeOdds, overround, parseDecimalList, parseOdds, payout } from './odds.service';
 
 const format = ref<OddsFormat>('decimal');
 const value = ref('2.50');

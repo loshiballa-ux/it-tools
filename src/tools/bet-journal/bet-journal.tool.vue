@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useStorage } from '@vueuse/core';
-import DkTool from '@/components/DkTool.vue';
 import { type Entry, type EntryKind, type EntryResult, profitOf, stats, toCsv } from './journal.service';
+import DkTool from '@/components/DkTool.vue';
 
 const { locale } = useI18n();
 const T = (sq: string, en: string) => (locale.value === 'en' ? en : sq);

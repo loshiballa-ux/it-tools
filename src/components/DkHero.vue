@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
+import type { MarketOdds } from '../utils/dk-bets';
 import { useToolStore } from '@/tools/tools.store';
 import { type Entry, stats } from '@/tools/bet-journal/journal.service';
-import type { MarketOdds } from '../utils/dk-bets';
 
 const router = useRouter();
 const toolStore = useToolStore();
@@ -37,6 +37,9 @@ function loop() {
   raf = requestAnimationFrame(loop);
 }
 
+const entries = ref<Entry[]>([]);
+const bankroll = ref(1000);
+let feedTimer: ReturnType<typeof setInterval> | undefined;
 onMounted(() => {
   window.addEventListener('pointermove', onMove, { passive: true });
   raf = requestAnimationFrame(loop);
@@ -70,9 +73,6 @@ function openM(m: LiveM) {
   const d = new Date(m.date);
   const key = Number.isNaN(d.getTime()) ? '' : `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
   router.push({ path: '/sports', query: { league: m.lid, match: m.id, ...(key ? { date: key } : {}) } });
-}
-function toTools() {
-  document.getElementById('dk-sections')?.scrollIntoView({ behavior: 'smooth' });
 }
 // ---- real data only: everything that is live right now (swipe through it) + the user's own journal ----
 interface HSide { name: string; score: string; logo?: string }
@@ -134,8 +134,6 @@ function slideLabel(m: LiveM) {
   return T('Përfundoi', 'Full time');
 }
 
-const entries = ref<Entry[]>([]);
-const bankroll = ref(1000);
 const js = computed(() => stats(entries.value, bankroll.value));
 const money = (n: number) => `${n > 0 ? '+' : ''}${n.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 })}`;
 const spark = computed(() => {
@@ -147,7 +145,6 @@ const spark = computed(() => {
   const hi = Math.max(...c);
   return c.map((v, i) => `${i === 0 ? 'M' : 'L'}${(2 + i * (116 / (c.length - 1))).toFixed(1)} ${(32 - (hi === lo ? 14 : ((v - lo) / (hi - lo)) * 28)).toFixed(1)}`).join(' ');
 });
-let feedTimer: ReturnType<typeof setInterval> | undefined;
 
 const faces = ['📒', '🎯', '⚽', '📈', '🖼️', '{ }'];
 </script>
@@ -199,7 +196,7 @@ const faces = ['📒', '🎯', '⚽', '📈', '🖼️', '{ }'];
             {{ f }}
           </div>
         </div>
-        <div class="h3-card c2" @click="go('/bet-journal')">
+        <div class="c2 h3-card" @click="go('/bet-journal')">
           <small>{{ T('Ditari im', 'My journal') }}</small>
           <b v-if="entries.length" :class="js.profit >= 0 ? 'g' : 'r'">{{ money(js.profit) }}</b>
           <b v-else class="g">{{ T('Fillo këtu', 'Start here') }}</b>
@@ -214,7 +211,7 @@ const faces = ['📒', '🎯', '⚽', '📈', '🖼️', '{ }'];
         <div class="h3-code">
           <span /><span /><span /><span /><span />
         </div>
-        <i class="h3-orb o1" /><i class="h3-orb o2" /><i class="h3-orb o3" />
+        <i class="o1 h3-orb" /><i class="h3-orb o2" /><i class="h3-orb o3" />
       </div>
       <div class="h3-card c1">
         <div class="lv-head">
