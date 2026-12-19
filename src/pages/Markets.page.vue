@@ -2,6 +2,7 @@
 // Prediction markets (Polymarket + Kalshi): what the crowd prices, read-only, with the source and time.
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useHead } from '@vueuse/head';
+import DkIcon from '../components/DkIcon.vue';
 
 interface Out { name: string; p: number; h: string; ch?: number | null }
 interface Mk { src: 'polymarket' | 'kalshi'; id: string; title: string; desc: string; cat: string; tags: string[]; image: string; outcomes: Out[]; more: number; multi: boolean; vol24: number; vol: number; liq: number; unit: 'usd' | 'contracts'; end: string | null; change: number | null; hist: string; url: string }
@@ -28,17 +29,17 @@ const histState = ref<'idle' | 'load' | 'err'>('idle');
 let timer: ReturnType<typeof setInterval>;
 
 const CATS: Record<string, [string, string, string]> = {
-  sport: ['⚽', 'Sport', 'Sports'],
-  politics: ['🏛', 'Politikë', 'Politics'],
-  economy: ['📈', 'Ekonomi', 'Economy'],
-  crypto: ['₿', 'Kripto', 'Crypto'],
-  tech: ['🚀', 'Teknologji', 'Tech & science'],
-  culture: ['🎬', 'Kulturë', 'Culture'],
-  world: ['🌍', 'Botë', 'World'],
-  weather: ['🌦', 'Moti', 'Weather'],
-  other: ['✨', 'Të tjera', 'Other'],
+  sport: ['football', 'Sport', 'Sports'],
+  politics: ['bank', 'Politikë', 'Politics'],
+  economy: ['trend', 'Ekonomi', 'Economy'],
+  crypto: ['bitcoin', 'Kripto', 'Crypto'],
+  tech: ['rocket', 'Teknologji', 'Tech & science'],
+  culture: ['movie', 'Kulturë', 'Culture'],
+  world: ['world', 'Botë', 'World'],
+  weather: ['weather', 'Moti', 'Weather'],
+  other: ['sparkles', 'Të tjera', 'Other'],
 };
-const catName = (c: string) => (CATS[c] ? `${CATS[c][0]} ${en() ? CATS[c][2] : CATS[c][1]}` : c);
+const catName = (c: string) => (CATS[c] ? (en() ? CATS[c][2] : CATS[c][1]) : c);
 const outName = (n: string) => (n === 'Yes' ? T('Po', 'Yes') : n === 'No' ? T('Jo', 'No') : n);
 const pct = (p: number) => `${p < 0.01 ? (p * 100).toFixed(1) : Math.round(p * 100)}%`;
 const odds = (p: number) => (p > 0.005 ? (1 / p).toFixed(2) : '—');
@@ -137,7 +138,7 @@ onBeforeUnmount(() => clearInterval(timer));
 <template>
   <div class="pm" data-no-translate>
     <section class="pm-hero">
-      <span class="pm-orb">🔮</span>
+      <span class="pm-orb"><DkIcon name="crystal" size="1em" /></span>
       <h1>{{ T('Tregjet e parashikimit', 'Prediction markets') }}</h1>
       <p>{{ T('Çfarë mendon bota se do të ndodhë, me çmimet live nga Polymarket dhe Kalshi. Çdo çmim është probabilitet: $0.42 = 42% shans, që në kuotë do të ishte 2.38.', 'What the world thinks will happen, with live prices from Polymarket and Kalshi. Every price is a probability: $0.42 = a 42% chance, which as odds would be 2.38.') }}</p>
       <small v-if="state === 'ok'">{{ list.length }} {{ T('tregje', 'markets') }} · Polymarket {{ sources.polymarket ?? '—' }} · Kalshi {{ sources.kalshi ?? '—' }} · {{ T('lexuar', 'read at') }} {{ clock(at) }}</small>
@@ -152,7 +153,7 @@ onBeforeUnmount(() => clearInterval(timer));
       </button>
       <span class="pm-sep" />
       <button v-for="s in (['vol', 'move', 'end'] as const)" :key="s" type="button" :class="{ on: sort === s }" @click="sort = s">
-        {{ s === 'vol' ? T('🔥 Më aktive', '🔥 Most active') : s === 'move' ? T('📊 Lëvizjet 24h', '📊 24h movers') : T('⏳ Mbyllen së shpejti', '⏳ Closing soon') }}
+        <DkIcon :name="s === 'vol' ? 'flame' : s === 'move' ? 'chart' : 'hourglass'" /> {{ s === 'vol' ? T('Më aktive', 'Most active') : s === 'move' ? T('Lëvizjet 24h', '24h movers') : T('Mbyllen së shpejti', 'Closing soon') }}
       </button>
     </div>
     <div class="pm-chips">
@@ -160,7 +161,7 @@ onBeforeUnmount(() => clearInterval(timer));
         {{ T('Të gjitha kategoritë', 'All categories') }}
       </button>
       <button v-for="c in catList" :key="c" type="button" :class="{ on: cat === c }" @click="cat = c">
-        {{ catName(c) }} <span>{{ counts[c] }}</span>
+        <DkIcon v-if="CATS[c]" :name="CATS[c][0]" /> {{ catName(c) }} <span>{{ counts[c] }}</span>
       </button>
     </div>
 
@@ -174,7 +175,7 @@ onBeforeUnmount(() => clearInterval(timer));
       </button>
     </p>
     <p v-if="state === 'ok' && why" class="pm-n">
-      ⚠️ {{ T('Një burim nuk u përgjigj', 'One source did not answer') }}: {{ why }}
+      <DkIcon name="alert" /> {{ T('Një burim nuk u përgjigj', 'One source did not answer') }}: {{ why }}
     </p>
     <p v-if="state === 'ok' && !shown.length" class="pm-n">
       {{ T('Asnjë treg me këto filtra.', 'No market with these filters.') }}
@@ -184,7 +185,7 @@ onBeforeUnmount(() => clearInterval(timer));
       <article v-for="m in shown.slice(0, limit)" :key="m.id" class="pm-c" role="button" tabindex="0" @click="open(m)" @keydown.enter="open(m)">
         <div class="pm-ch">
           <img v-if="m.image" :src="m.image" alt="" loading="lazy">
-          <span v-else class="pm-ic">{{ CATS[m.cat]?.[0] || '✨' }}</span>
+          <span v-else class="pm-ic"><DkIcon :name="CATS[m.cat]?.[0] || 'sparkles'" /></span>
           <b>{{ m.title }}</b>
         </div>
         <div v-for="o in m.outcomes.slice(0, m.multi ? 3 : 2)" :key="o.name" class="pm-o">
@@ -200,7 +201,7 @@ onBeforeUnmount(() => clearInterval(timer));
           <span class="pm-src" :class="m.src">{{ srcName(m.src) }}</span>
           <span v-if="m.change && Math.abs(m.change) >= 0.005" :class="m.change > 0 ? 'up' : 'dn'">{{ m.change > 0 ? '▲' : '▼' }} {{ Math.abs(Math.round(m.change * 100)) }}pp</span>
           <span>{{ vol(m) }}</span>
-          <span>⏳ {{ when(m.end) }}</span>
+          <span><DkIcon name="hourglass" /> {{ when(m.end) }}</span>
         </div>
       </article>
     </div>
@@ -254,7 +255,7 @@ onBeforeUnmount(() => clearInterval(timer));
           <p>{{ sel.desc }}</p>
         </details>
         <div class="pm-learn">
-          💡 {{ T('Si ta lexosh: nëse e beson më shumë se çmimi, tregu të duket "i lirë"; nëse më pak, "i shtrenjtë". Kjo është e njëjta ide si value bets në sport: avantazh afatgjatë, jo siguri.', 'How to read it: if you believe it more than the price, the market looks "cheap"; if less, "expensive". It is the same idea as value bets in sport: a long-run edge, not certainty.') }}
+          <DkIcon name="bulb" /> {{ T('Si ta lexosh: nëse e beson më shumë se çmimi, tregu të duket "i lirë"; nëse më pak, "i shtrenjtë". Kjo është e njëjta ide si value bets në sport: avantazh afatgjatë, jo siguri.', 'How to read it: if you believe it more than the price, the market looks "cheap"; if less, "expensive". It is the same idea as value bets in sport: a long-run edge, not certainty.') }}
         </div>
         <p class="pm-n">
           {{ T('Burimi', 'Source') }}: <a :href="sel.url" target="_blank" rel="noopener nofollow">{{ srcName(sel.src) }} ↗</a> · {{ T('lexuar', 'read at') }} {{ clock(at) }}. {{ T('Vetëm për informim; Dekrozo nuk pranon baste me para reale.', 'For information only; Dekrozo takes no real-money bets.') }}

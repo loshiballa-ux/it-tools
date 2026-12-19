@@ -91,6 +91,7 @@ declare module '@vue/runtime-core' {
     DkFooter: typeof import('./src/components/DkFooter.vue')['default']
     DkGoal: typeof import('./src/components/DkGoal.vue')['default']
     DkHero: typeof import('./src/components/DkHero.vue')['default']
+    DkIcon: typeof import('./src/components/DkIcon.vue')['default']
     DkLabBar: typeof import('./src/components/DkLabBar.vue')['default']
     DkLimits: typeof import('./src/components/DkLimits.vue')['default']
     DkLive: typeof import('./src/components/DkLive.vue')['default']

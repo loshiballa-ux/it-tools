@@ -54,10 +54,10 @@ const demargin = computed(() => {
 
 <template>
   <div class="lab">
-    <DkLabBar icon="💎" :title="T('Gjetësi i value bets', 'Value bet finder')" :sub="T('Krahason çmimin më të mirë të çdo bookmaker-i me probabilitetin e drejtë (pa marzh) dhe modelin e Dekrozo. Shfaq vetëm aty ku çmimi është mbi vlerën e drejtë.', 'Compares every bookmaker\'s best price with the fair (margin-free) probability and the Dekrozo model. Shows only where the price is above fair value.')">
+    <DkLabBar icon="diamond" :title="T('Gjetësi i value bets', 'Value bet finder')" :sub="T('Krahason çmimin më të mirë të çdo bookmaker-i me probabilitetin e drejtë (pa marzh) dhe modelin e Dekrozo. Shfaq vetëm aty ku çmimi është mbi vlerën e drejtë.', 'Compares every bookmaker\'s best price with the fair (margin-free) probability and the Dekrozo model. Shows only where the price is above fair value.')">
       <div class="row" style="margin-top: 10px">
         <button type="button" class="btn gold" :disabled="briefBusy || !lab" @click="daily">
-          🤖 {{ briefBusy ? T('AI po shkruan…', 'AI is writing…') : T('Raporti i ditës nga AI', 'AI daily briefing') }}
+          <DkIcon name="robot" /> {{ briefBusy ? T('AI po shkruan…', 'AI is writing…') : T('Raporti i ditës nga AI', 'AI daily briefing') }}
         </button>
       </div>
       <div v-if="brief" class="ai">
@@ -132,13 +132,13 @@ const demargin = computed(() => {
         </p>
         <div class="row">
           <button type="button" class="btn pri" @click="router.push(`/match-analyzer?id=${p.id}`)">
-            📊 {{ T('Analizo', 'Analyse') }}
+            <DkIcon name="chart" /> {{ T('Analizo', 'Analyse') }}
           </button>
           <button type="button" class="btn" @click="router.push(sportsLink(matchOf(p.id)!))">
-            🎟 {{ T('Provo me para virtuale', 'Try with play money') }}
+            <DkIcon name="ticket" /> {{ T('Provo me para virtuale', 'Try with play money') }}
           </button>
           <button type="button" class="btn" :disabled="aiBusy === p.id" @click="explain(p.id!)">
-            🤖 {{ aiBusy === p.id ? '…' : T('Pse?', 'Why?') }}
+            <DkIcon name="robot" /> {{ aiBusy === p.id ? '…' : T('Pse?', 'Why?') }}
           </button>
         </div>
         <div v-if="ai[p.id!]" class="ai">
@@ -148,7 +148,7 @@ const demargin = computed(() => {
     </div>
 
     <details class="card">
-      <summary>🧮 {{ T('Llogaritës manual', 'Manual calculator') }}</summary>
+      <summary><DkIcon name="math" /> {{ T('Llogaritës manual', 'Manual calculator') }}</summary>
       <div class="grid2" style="margin-top: 10px">
         <label><span class="lbl">{{ T('Kuota', 'Odds') }}</span><input v-model="mOdds" class="inp" inputmode="decimal"></label>
         <label><span class="lbl">{{ T('Shansi yt (%)', 'Your chance (%)') }}</span><input v-model="mProb" class="inp" inputmode="decimal"></label>

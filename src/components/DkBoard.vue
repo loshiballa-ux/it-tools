@@ -17,7 +17,7 @@ async function load() {
   data.value = d;
   state.value = d ? 'ok' : 'err';
 }
-const medal = (r: number) => (r === 1 ? '🥇' : r === 2 ? '🥈' : r === 3 ? '🥉' : String(r));
+const medal = (r: number) => String(r);
 watch(period, load);
 onMounted(load);
 </script>
@@ -37,7 +37,7 @@ onMounted(load);
     </p>
     <template v-else-if="data">
       <div v-for="r in data.top" :key="r.rank + r.name" class="bd-r" :class="{ me: r.me }">
-        <i>{{ medal(r.rank) }}</i>
+        <i :class="{ 'md md1': r.rank === 1, 'md md2': r.rank === 2, 'md md3': r.rank === 3 }">{{ medal(r.rank) }}</i>
         <div>
           <b>{{ r.name }}<template v-if="r.me"> · {{ T('ti', 'you') }}</template></b>
           <small>{{ r.n }} {{ T('kupona', 'tickets') }} · ROI {{ r.roi }}% · {{ r.hit }}% {{ T('fituar', 'won') }}</small>
@@ -68,6 +68,10 @@ onMounted(load);
 .dark .bd-r { background: #2a3a32; }
 .bd-r.me { border-color: #e0b84a; background: #fff6dd; color: #3a2d06; }
 .bd-r i { font-style: normal; font-weight: 900; width: 28px; text-align: center; }
+.bd-r i.md { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 12px; color: #fff; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.15); }
+.bd-r i.md1 { background: linear-gradient(145deg, #f6d77a, #c99a2e); color: #3d2a00; }
+.bd-r i.md2 { background: linear-gradient(145deg, #e3e7ea, #9aa4ab); color: #22292e; }
+.bd-r i.md3 { background: linear-gradient(145deg, #e6a774, #a5602f); }
 .bd-r > div { flex: 1; min-width: 0; }
 .bd-r small { display: block; opacity: 0.7; font-size: 11px; }
 .bd-r span { font-weight: 900; }

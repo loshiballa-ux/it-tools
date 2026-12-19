@@ -5,6 +5,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import type { MatchLike } from '../utils/dk-bets';
 import { inSlip, legOf, slipOpen, toggleLeg } from '../utils/dk-bets';
+import DkIcon from './DkIcon.vue';
 
 const props = defineProps<{ league: string; tab: string; liveCount: number }>();
 const emit = defineEmits<{ (e: 'go', v: { tab: string; league?: string }): void }>();
@@ -14,16 +15,16 @@ const T = (sq: string, en: string) => (locale.value === 'en' ? en : sq);
 const en = () => locale.value === 'en';
 
 const TILES = [
-  { k: 'football', i: '⚽', sq: 'Futboll', en: 'Football', go: { tab: 'scores', league: 'all' } },
-  { k: 'live', i: '🔴', sq: 'LIVE', en: 'LIVE', go: { tab: 'live' } },
-  { k: 'nba', i: '🏀', sq: 'Basketboll', en: 'Basketball', go: { tab: 'scores', league: 'nba' } },
-  { k: 'nhl', i: '🏒', sq: 'Hokej', en: 'Ice hockey', go: { tab: 'scores', league: 'nhl' } },
-  { k: 'nfl', i: '🏈', sq: 'NFL', en: 'NFL', go: { tab: 'scores', league: 'nfl' } },
-  { k: 'cz', i: '🎰', sq: 'Kazino', en: 'Casino', to: '/casino' },
-  { k: 'pm', i: '🔮', sq: 'Parashikime', en: 'Predictions', to: '/markets' },
-  { k: 'lab', i: '💎', sq: 'Value AI', en: 'Value AI', to: '/value-bet-calculator' },
-  { k: 'an', i: '📊', sq: 'Analizues', en: 'Analyzer', to: '/match-analyzer' },
-  { k: 'bets', i: '🎟', sq: 'Kuponët', en: 'My bets', go: { tab: 'bets' } },
+  { k: 'football', i: 'football', sq: 'Futboll', en: 'Football', go: { tab: 'scores', league: 'all' } },
+  { k: 'live', i: 'live', sq: 'LIVE', en: 'LIVE', go: { tab: 'live' } },
+  { k: 'nba', i: 'basketball', sq: 'Basketboll', en: 'Basketball', go: { tab: 'scores', league: 'nba' } },
+  { k: 'nhl', i: 'hockey', sq: 'Hokej', en: 'Ice hockey', go: { tab: 'scores', league: 'nhl' } },
+  { k: 'nfl', i: 'american-football', sq: 'NFL', en: 'NFL', go: { tab: 'scores', league: 'nfl' } },
+  { k: 'cz', i: 'casino', sq: 'Kazino', en: 'Casino', to: '/casino' },
+  { k: 'pm', i: 'crystal', sq: 'Parashikime', en: 'Predictions', to: '/markets' },
+  { k: 'lab', i: 'diamond', sq: 'Value AI', en: 'Value AI', to: '/value-bet-calculator' },
+  { k: 'an', i: 'chart', sq: 'Analizues', en: 'Analyzer', to: '/match-analyzer' },
+  { k: 'bets', i: 'ticket', sq: 'Kuponët', en: 'My bets', go: { tab: 'bets' } },
 ];
 const tileOn = (t: typeof TILES[number]) => (t.k === 'live' ? props.tab === 'live' : t.k === 'bets' ? props.tab === 'bets' : t.go && props.tab === 'scores' && t.go.league === props.league);
 function tap(t: typeof TILES[number]) {
@@ -39,7 +40,7 @@ const BANNERS = computed(() => [
   { c: 'b1', k: T('Mëso falas', 'Learn for free'), h: T('€10,000 virtuale për të mësuar bastet', '€10,000 in play money to learn betting'), b: T('Kuota reale, zero rrezik', 'Real odds, zero risk'), act: () => emit('go', { tab: 'bets' }) },
   { c: 'b2', k: 'AI', h: T('Gjetësi i value bets', 'Value bet finder'), b: T('Skanon çdo ndeshje për ty', 'Scans every match for you'), act: () => router.push('/value-bet-calculator') },
   { c: 'b3', k: 'LIVE', h: props.liveCount > 0 ? T(`${props.liveCount} ndeshje po luhen tani`, `${props.liveCount} matches on now`) : T('Ndeshjet live', 'Live matches'), b: T('Rezultate çdo 20 sekonda', 'Scores every 20 seconds'), act: () => emit('go', { tab: 'live' }) },
-  { c: 'b4', k: '🏆', h: T('Renditja e javës', 'Weekly ranking'), b: T('Kush fitoi më shumë para virtuale?', 'Who won the most play money?'), act: () => emit('go', { tab: 'board' }) },
+  { c: 'b4', k: T('Renditja', 'Ranking'), h: T('Renditja e javës', 'Weekly ranking'), b: T('Kush fitoi më shumë para virtuale?', 'Who won the most play money?'), act: () => emit('go', { tab: 'board' }) },
 ]);
 
 // ---- ready-made tickets from today's and tomorrow's real prices
@@ -98,7 +99,7 @@ onMounted(async () => {
   <div class="hub">
     <div class="hub-tiles">
       <button v-for="t in TILES" :key="t.k" type="button" class="hub-t" :class="{ on: tileOn(t), live: t.k === 'live' }" @click="tap(t)">
-        <span class="hub-i">{{ t.i }}</span>
+        <span class="hub-i"><DkIcon :name="t.i" size="1em" /></span>
         <b>{{ en() ? t.en : t.sq }}</b>
         <small v-if="t.k === 'live' && liveCount > 0" class="hub-n">{{ liveCount }}</small>
       </button>
@@ -112,7 +113,7 @@ onMounted(async () => {
     </div>
     <template v-if="accas.length">
       <div class="hub-h">
-        <h3>🎟 {{ T('Kuponë të gatshëm', 'Ready-made tickets') }}</h3>
+        <h3><DkIcon name="ticket" /> {{ T('Kuponë të gatshëm', 'Ready-made tickets') }}</h3>
         <small>{{ T('nga kuotat reale të sotme', 'from today\'s real prices') }}</small>
       </div>
       <div class="hub-acc">

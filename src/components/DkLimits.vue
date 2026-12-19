@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { eur, getJson, postJson } from '../utils/dk-bets';
 import type { Prefs } from '../utils/dk-bets';
+import DkIcon from './DkIcon.vue';
 
 const { locale } = useI18n();
 const T = (sq: string, en: string) => (locale.value === 'en' ? en : sq);
@@ -56,7 +57,7 @@ onBeforeUnmount(() => clearInterval(timer));
       {{ T('Kufijtë i vendos vetë. Edhe pse janë para virtuale, ky është zakoni që të mbron kur një ditë luan me para të vërteta diku tjetër.', 'You set these yourself. Even with play money, this is the habit that protects you if you ever play with real money elsewhere.') }}
     </p>
     <div v-if="prefs.pauseUntil" class="lm-pause">
-      ⏸ {{ T(`Je në pauzë deri më ${when(prefs.pauseUntil)}. Nuk mund të vendosësh kupona.`, `You are on a break until ${when(prefs.pauseUntil)}. You cannot place bets.`) }}
+      <DkIcon name="pause" /> {{ T(`Je në pauzë deri më ${when(prefs.pauseUntil)}. Nuk mund të vendosësh kupona.`, `You are on a break until ${when(prefs.pauseUntil)}. You cannot place bets.`) }}
     </div>
     <label>{{ T('Stake maksimal për kupon (€)', 'Maximum stake per ticket (€)') }}
       <input v-model="maxStake" inputmode="decimal" :placeholder="T('pa kufi', 'no limit')">
@@ -68,7 +69,7 @@ onBeforeUnmount(() => clearInterval(timer));
       {{ T('Ruaj kufijtë', 'Save limits') }}
     </button>
     <p v-if="pend" class="lm-n">
-      ⏳ {{ T(`Ndryshim në pritje, hyn më ${when(pend.at)}:`, `Change pending, applies ${when(pend.at)}:`) }}
+      <DkIcon name="hourglass" /> {{ T(`Ndryshim në pritje, hyn më ${when(pend.at)}:`, `Change pending, applies ${when(pend.at)}:`) }}
       <template v-if="pend.maxStake !== null">
         {{ T('stake', 'stake') }} {{ pend.maxStake ? eur(pend.maxStake) : T('pa kufi', 'no limit') }}.
       </template>
@@ -86,7 +87,7 @@ onBeforeUnmount(() => clearInterval(timer));
     <label class="lm-ck"><input type="checkbox" :checked="prefs.hidden" @change="toggle('hidden', ($event.target as HTMLInputElement).checked)"> {{ T('Fshihmë nga renditja publike', 'Hide me from the public ranking') }}</label>
     <label class="lm-ck"><input type="checkbox" :checked="prefs.notify" @change="toggle('notify', ($event.target as HTMLInputElement).checked)"> {{ T('Më dërgo email kur mbyllen kuponët e mi', 'Email me when my tickets close') }}</label>
     <p v-if="mins >= 30" class="lm-rc">
-      ⏰ {{ T(`Je këtu prej ${mins} minutash. Një pushim i shkurtër të bën mirë.`, `You have been here for ${mins} minutes. A short break is good for you.`) }}
+      <DkIcon name="alarm" /> {{ T(`Je këtu prej ${mins} minutash. Një pushim i shkurtër të bën mirë.`, `You have been here for ${mins} minutes. A short break is good for you.`) }}
     </p>
     <p v-if="msg" class="lm-m" :class="{ err }">
       {{ msg }}

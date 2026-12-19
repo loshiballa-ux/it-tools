@@ -4,6 +4,7 @@ import { useHead } from '@vueuse/head';
 import { useRouter } from 'vue-router';
 import { initials, loadMe, logout, me, postJ } from '../utils/dk-account';
 import { eur, getJson, refreshWallet, wallet } from '../utils/dk-bets';
+import DkIcon from '../components/DkIcon.vue';
 
 useHead({ title: 'Profili · Dekrozo' });
 const { locale } = useI18n();
@@ -154,10 +155,10 @@ onMounted(async () => {
       </div>
       <div class="pf-quick">
         <button type="button" @click="router.push('/sports?tab=bets')">
-          🎟 {{ T('Kuponët e mi', 'My bets') }}
+          <DkIcon name="ticket" /> {{ T('Kuponët e mi', 'My bets') }}
         </button>
         <button type="button" @click="router.push('/bankroll-manager')">
-          🛡 {{ T('Trajneri', 'Coach') }}
+          <DkIcon name="shield" /> {{ T('Trajneri', 'Coach') }}
         </button>
         <button type="button" class="out" @click="logout">
           ↪ {{ T('Dil', 'Sign out') }}
@@ -166,7 +167,7 @@ onMounted(async () => {
     </section>
 
     <section class="pf-card">
-      <h2>👤 {{ T('Të dhënat personale', 'Personal details') }}</h2>
+      <h2><DkIcon name="user" /> {{ T('Të dhënat personale', 'Personal details') }}</h2>
       <div class="pf-grid">
         <label>{{ T('Emri', 'First name') }}<input v-model="fn" maxlength="60" autocomplete="given-name"></label>
         <label>{{ T('Mbiemri', 'Last name') }}<input v-model="ln" maxlength="60" autocomplete="family-name"></label>
@@ -185,7 +186,7 @@ onMounted(async () => {
     </section>
 
     <section id="settings" class="pf-card">
-      <h2>🔐 {{ me?.hasPassword ? T('Ndrysho fjalëkalimin', 'Change password') : T('Vendos një fjalëkalim', 'Set a password') }}</h2>
+      <h2><DkIcon name="key" /> {{ me?.hasPassword ? T('Ndrysho fjalëkalimin', 'Change password') : T('Vendos një fjalëkalim', 'Set a password') }}</h2>
       <p v-if="me && !me.hasPassword" class="pf-n">
         {{ T('Llogaria jote ende hyn vetëm me kod në email. Vendos një fjalëkalim që të hysh më shpejt me email + fjalëkalim.', 'Your account still signs in only with an email code. Set a password to sign in faster with email + password.') }}
       </p>
@@ -208,7 +209,7 @@ onMounted(async () => {
     </section>
 
     <section class="pf-card">
-      <h2>⚙️ {{ T('Preferencat', 'Preferences') }}</h2>
+      <h2><DkIcon name="settings" /> {{ T('Preferencat', 'Preferences') }}</h2>
       <div class="pf-row">
         <span>{{ T('Gjuha', 'Language') }}</span>
         <div class="pf-seg">
@@ -223,7 +224,7 @@ onMounted(async () => {
       <label class="pf-ck"><input v-model="notify" type="checkbox" @change="savePref('notify', notify)"> {{ T('Më dërgo email kur mbyllen kuponët e mi', 'Email me when my tickets close') }}</label>
       <label class="pf-ck"><input v-model="hidden" type="checkbox" @change="savePref('hidden', hidden)"> {{ T('Fshihmë nga renditja publike', 'Hide me from the public ranking') }}</label>
       <button type="button" class="pf-link" @click="router.push('/sports?tab=bets')">
-        🛡 {{ T('Kufijtë e lojës dhe pauza → Kuponët e mi → Kufijtë', 'Play limits and breaks → My bets → Limits') }}
+        <DkIcon name="shield" /> {{ T('Kufijtë e lojës dhe pauza → Kuponët e mi → Kufijtë', 'Play limits and breaks → My bets → Limits') }}
       </button>
       <p v-if="msg.pref" class="pf-m" :class="{ err: !msg.pref.ok }">
         {{ msg.pref.t }}
@@ -231,7 +232,7 @@ onMounted(async () => {
     </section>
 
     <section class="pf-card">
-      <h2>🛡 {{ T('Siguria', 'Security') }}</h2>
+      <h2><DkIcon name="shield" /> {{ T('Siguria', 'Security') }}</h2>
       <p class="pf-n">
         {{ T('Ke hyrë nga një pajisje që nuk e njeh? Nxirri të gjitha të tjerat; kjo pajisje mbetet e kyçur.', 'Signed in somewhere you do not recognise? Sign out every other device; this one stays signed in.') }}
       </p>
@@ -244,7 +245,7 @@ onMounted(async () => {
     </section>
 
     <section class="pf-card danger">
-      <h2>🗑 {{ T('Fshi llogarinë', 'Delete account') }}</h2>
+      <h2><DkIcon name="trash" /> {{ T('Fshi llogarinë', 'Delete account') }}</h2>
       <p class="pf-n">
         {{ T('Fshihen përgjithmonë llogaria, kuponët, balanca virtuale, statistikat dhe preferencat. Nuk kthehet mbrapsht.', 'Your account, tickets, virtual balance, statistics and preferences are deleted for good. This cannot be undone.') }}
       </p>

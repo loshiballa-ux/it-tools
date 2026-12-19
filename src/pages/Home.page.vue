@@ -8,6 +8,7 @@ import ToolCard from '../components/ToolCard.vue';
 import DkRecent from '../components/DkRecent.vue';
 import DkFocus from '../components/DkFocus.vue';
 import DkHero from '../components/DkHero.vue';
+import DkIcon from '../components/DkIcon.vue';
 import DkSections from '../components/DkSections.vue';
 import { useToolStore } from '@/tools/tools.store';
 
@@ -33,10 +34,10 @@ function onUpdateFavoriteTools() {
 }
 
 const why = computed(() => [
-  { i: '⚡', t: T('Të shpejta', 'Fast'), d: T('Hapen menjëherë dhe punojnë direkt në shfletuesin tënd.', 'Open instantly and run right in your browser.') },
-  { i: '🔒', t: T('Private', 'Private'), d: T('Shumica e veglave punojnë në pajisjen tënde, pa dërguar të dhëna askund.', 'Most tools run on your device and send nothing anywhere.') },
-  { i: '☁️', t: T('Ruhen në llogari', 'Saved to your account'), d: T('Ditari, kapitali dhe të preferuarat sinkronizohen mes pajisjeve.', 'Your journal, bankroll and favourites sync across devices.') },
-  { i: '🎁', t: T('Falas', 'Free'), d: T('Pa abonim dhe pa kufizime. Përdori sa herë të duash.', 'No subscription and no limits. Use them as often as you like.') },
+  { i: 'bolt', t: T('Të shpejta', 'Fast'), d: T('Hapen menjëherë dhe punojnë direkt në shfletuesin tënd.', 'Open instantly and run right in your browser.') },
+  { i: 'lock', t: T('Private', 'Private'), d: T('Shumica e veglave punojnë në pajisjen tënde, pa dërguar të dhëna askund.', 'Most tools run on your device and send nothing anywhere.') },
+  { i: 'cloud', t: T('Ruhen në llogari', 'Saved to your account'), d: T('Ditari, kapitali dhe të preferuarat sinkronizohen mes pajisjeve.', 'Your journal, bankroll and favourites sync across devices.') },
+  { i: 'gift', t: T('Falas', 'Free'), d: T('Pa abonim dhe pa kufizime. Përdori sa herë të duash.', 'No subscription and no limits. Use them as often as you like.') },
 ]);
 const steps = computed(() => [
   { n: '1', t: T('Hyr në llogari', 'Sign in'), d: T('Një kod 6-shifror në email. Pa fjalëkalim për të mbajtur mend.', 'A 6-digit code by email. No password to remember.') },
@@ -99,7 +100,7 @@ const faq = computed(() => [
         <h2>{{ T('Pse Dekrozo', 'Why Dekrozo') }}</h2>
         <div class="hm-why">
           <div v-for="w in why" :key="w.t" class="hm-w">
-            <i>{{ w.i }}</i>
+            <i><DkIcon :name="w.i" size="1em" /></i>
             <b>{{ w.t }}</b>
             <small>{{ w.d }}</small>
           </div>
@@ -121,7 +122,7 @@ const faq = computed(() => [
         </div>
         <div class="hm-cta-b">
           <button class="hm-b" @click="router.push('/sports')">
-            ⚽ {{ T('Rezultate & Lajme', 'Scores & News') }}
+            <DkIcon name="football" /> {{ T('Rezultate & Lajme', 'Scores & News') }}
           </button>
           <button class="hm-b hm-g" @click="logout">
             {{ T('Dil nga llogaria', 'Sign out') }}

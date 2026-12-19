@@ -170,7 +170,7 @@ onBeforeUnmount(() => {
           </span>
         </div>
         <div v-if="cur.scorer || cur.minute" class="gl-by">
-          ⚽ <b>{{ cur.scorer }}</b> <small>{{ cur.minute }}</small>
+          <DkIcon name="football" /> <b>{{ cur.scorer }}</b> <small>{{ cur.minute }}</small>
         </div>
       </div>
     </div>

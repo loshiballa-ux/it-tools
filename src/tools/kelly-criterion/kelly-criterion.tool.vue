@@ -90,14 +90,14 @@ onMounted(() => {
 
 <template>
   <div class="lab">
-    <DkLabBar icon="🎯" :title="T('Stake i zgjuar (Kelly)', 'Smart stake (Kelly)')" :sub="T('Merr value bets nga skaneri dhe llogarit sa të vësh nga kapitali yt, me një pjesë të sigurt të Kelly dhe kufi maksimal për bast.', 'Takes value bets from the scanner and works out how much of your bankroll to stake, with a safe Kelly fraction and a cap per bet.')" />
+    <DkLabBar icon="target" :title="T('Stake i zgjuar (Kelly)', 'Smart stake (Kelly)')" :sub="T('Merr value bets nga skaneri dhe llogarit sa të vësh nga kapitali yt, me një pjesë të sigurt të Kelly dhe kufi maksimal për bast.', 'Takes value bets from the scanner and works out how much of your bankroll to stake, with a safe Kelly fraction and a cap per bet.')" />
 
     <div class="card">
       <span class="lbl">{{ T('Kapitali (€)', 'Bankroll (€)') }}</span>
       <div class="row">
         <input v-model="bank" class="inp" style="width: 140px" inputmode="decimal">
         <button type="button" class="btn" @click="useWallet">
-          💼 {{ T('Balanca virtuale', 'Virtual balance') }}<template v-if="wallet">
+          <DkIcon name="briefcase" /> {{ T('Balanca virtuale', 'Virtual balance') }}<template v-if="wallet">
             ({{ money(wallet.balance / 100) }})
           </template>
         </button>
@@ -117,7 +117,7 @@ onMounted(() => {
     </div>
 
     <div class="card">
-      <h3>📋 {{ T('Stake për value bets e skanerit', 'Stakes for the scanner\'s value bets') }}</h3>
+      <h3><DkIcon name="notebook" /> {{ T('Stake për value bets e skanerit', 'Stakes for the scanner\'s value bets') }}</h3>
       <p v-if="!rows.length" class="muted">
         {{ T('Skaneri nuk ka value bets tani. Përdor llogaritësin manual më poshtë.', 'The scanner has no value bets right now. Use the manual calculator below.') }}
       </p>
@@ -139,7 +139,7 @@ onMounted(() => {
     </div>
 
     <div class="card">
-      <h3>🧮 {{ T('Bast i vetëm', 'Single bet') }}</h3>
+      <h3><DkIcon name="math" /> {{ T('Bast i vetëm', 'Single bet') }}</h3>
       <div class="grid2">
         <label><span class="lbl">{{ T('Kuota', 'Odds') }}</span><input v-model="mo" class="inp" inputmode="decimal"></label>
         <label><span class="lbl">{{ T('Shansi i vërtetë (%)', 'True chance (%)') }}</span><input v-model="mp" class="inp" inputmode="decimal"></label>
@@ -161,7 +161,7 @@ onMounted(() => {
     </div>
 
     <div class="card">
-      <h3>🎲 {{ T('Simulatori: çfarë ndodh pas shumë bastesh?', 'Simulator: what happens after many bets?') }}</h3>
+      <h3><DkIcon name="dice" /> {{ T('Simulatori: çfarë ndodh pas shumë bastesh?', 'Simulator: what happens after many bets?') }}</h3>
       <p class="muted">
         {{ T('1000 lojtarë virtualë vënë të njëjtin bast me kuotën dhe shansin e mësipërm, secili me një pjesë tjetër të Kelly.', '1,000 virtual players repeat the bet above with these odds and chance, each with a different Kelly fraction.') }}
       </p>

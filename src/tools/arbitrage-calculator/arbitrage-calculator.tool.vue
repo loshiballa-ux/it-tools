@@ -40,7 +40,7 @@ const calc = computed(() => {
 
 <template>
   <div class="lab">
-    <DkLabBar icon="⚖️" :title="T('Skaneri i arbitrazhit', 'Arbitrage scanner')" :sub="T('Merr çmimin më të mirë për çdo rezultat nga bookmaker të ndryshëm. Nëse shuma e shanseve bie nën 100%, ke surebet: fitim në çdo rezultat.', 'Takes the best price for each outcome from different bookmakers. When the chances add up to less than 100% it is a sure-bet: profit whatever happens.')" />
+    <DkLabBar icon="scale" :title="T('Skaneri i arbitrazhit', 'Arbitrage scanner')" :sub="T('Merr çmimin më të mirë për çdo rezultat nga bookmaker të ndryshëm. Nëse shuma e shanseve bie nën 100%, ke surebet: fitim në çdo rezultat.', 'Takes the best price for each outcome from different bookmakers. When the chances add up to less than 100% it is a sure-bet: profit whatever happens.')" />
 
     <div v-if="lab" class="card">
       <h3>✅ {{ T('Surebets të gjetura', 'Sure-bets found') }} ({{ lab.arbs.length }})</h3>
@@ -60,7 +60,7 @@ const calc = computed(() => {
     </div>
 
     <div v-if="lab && lab.near.length" class="card">
-      <h3>📉 {{ T('Më afër arbitrazhit', 'Closest to arbitrage') }}</h3>
+      <h3><DkIcon name="trend-down" /> {{ T('Më afër arbitrazhit', 'Closest to arbitrage') }}</h3>
       <div v-for="k in lab.near" :key="`${k.id}${k.market}`" class="ar" :class="{ sel: picked === `${k.id}${k.market}` }" @click="useMarket(k)">
         <div class="row sp">
           <b>{{ matchOf(k.id)?.home }} – {{ matchOf(k.id)?.away }}</b>
@@ -77,7 +77,7 @@ const calc = computed(() => {
     </p>
 
     <div class="card">
-      <h3>🧮 {{ T('Ndarja e stake-ut', 'Stake split') }}</h3>
+      <h3><DkIcon name="math" /> {{ T('Ndarja e stake-ut', 'Stake split') }}</h3>
       <p class="muted">
         {{ T('Prek një rresht më lart për ta mbushur automatikisht, ose shkruaj kuotat vetë.', 'Tap a row above to fill it in, or type the prices yourself.') }}
       </p>

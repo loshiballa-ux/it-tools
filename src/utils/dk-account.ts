@@ -23,7 +23,13 @@ export function loadMe(force = false) {
   })();
   return loading;
 }
-export const initials = (m: Me | null) => (m ? `${m.firstName[0] || ''}${m.lastName[0] || ''}`.toUpperCase() : '·');
+export function initials(m: Me | null) {
+  if (!m) {
+    return '·';
+  }
+  const fromName = `${m.firstName?.[0] ?? ''}${m.lastName?.[0] ?? ''}`;
+  return (fromName || m.email?.[0] || '·').toUpperCase();
+}
 export async function logout() {
   try {
     await fetch('/api/logout', { method: 'POST' });

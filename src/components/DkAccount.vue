@@ -2,6 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { initials, loadMe, logout, me } from '../utils/dk-account';
+import DkIcon from './DkIcon.vue';
 
 const { locale } = useI18n();
 const router = useRouter();
@@ -38,16 +39,16 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', outside));
         </div>
       </div>
       <button type="button" role="menuitem" @click="go('/profile')">
-        👤 {{ T('Profili im', 'My profile') }}
+        <DkIcon name="user" /> {{ T('Profili im', 'My profile') }}
       </button>
       <button type="button" role="menuitem" @click="go('/sports?tab=bets')">
-        🎟 {{ T('Kuponët e mi', 'My bets') }}
+        <DkIcon name="ticket" /> {{ T('Kuponët e mi', 'My bets') }}
       </button>
       <button type="button" role="menuitem" @click="go('/profile#settings')">
-        ⚙️ {{ T('Cilësimet', 'Settings') }}
+        <DkIcon name="settings" /> {{ T('Cilësimet', 'Settings') }}
       </button>
       <button v-if="me?.admin" type="button" role="menuitem" @click="go('/admin')">
-        🛠 Admin
+        <DkIcon name="tool" /> Admin
       </button>
       <button type="button" role="menuitem" class="out" @click="logout">
         ↪ {{ T('Dil', 'Sign out') }}
