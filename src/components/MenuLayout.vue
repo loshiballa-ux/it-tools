@@ -41,11 +41,14 @@ const siderPosition = computed(() => (isSmallScreen.value ? 'absolute' : 'static
 .content {
   // background-color: #f1f5f9;
   ::v-deep(.n-layout-scroll-container) {
-    padding: 26px;
+    padding: 26px 26px calc(120px + env(safe-area-inset-bottom));
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
   }
 }
 
 .n-layout {
   height: 100vh;
+  height: 100dvh;
 }
 </style>

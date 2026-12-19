@@ -10,7 +10,10 @@ const router = useRouter();
 const isMac = computed(() => window.navigator.userAgent.toLowerCase().includes('mac'));
 
 const commandPaletteStore = useCommandPaletteStore();
-const { searchPrompt, filteredSearchResult } = storeToRefs(commandPaletteStore);
+const { searchPrompt, filteredSearchResult, loadingMatches, matchesFailed } = storeToRefs(commandPaletteStore);
+const { locale } = useI18n();
+const en = computed(() => locale.value === 'en');
+const catLabel = (c: string) => (({ Matches: en.value ? 'Matches' : 'Ndeshje', Tools: en.value ? 'Tools' : 'Vegla', Pages: en.value ? 'Pages' : 'Faqe', Actions: en.value ? 'Actions' : 'Veprime' } as Record<string, string>)[c] || c);
 
 const keys = useMagicKeys({
   passive: false,
@@ -25,7 +28,13 @@ const keys = useMagicKeys({
   },
 });
 
-whenever(isModalOpen, () => inputRef.value?.focus());
+whenever(isModalOpen, () => {
+  inputRef.value?.focus();
+  commandPaletteStore.loadMatches();
+});
+watch(searchPrompt, () => {
+  selectedOptionIndex.value = 0;
+});
 
 whenever(keys.ctrl_k, open);
 whenever(keys.meta_k, open);
@@ -125,11 +134,17 @@ function activateOption(option: PaletteOption) {
     </c-button>
 
     <c-modal v-model:open="isModalOpen" class="palette-modal" shadow-xl important:max-w-650px important:pa-12px @keydown="handleKeydown">
-      <c-input-text ref="inputRef" v-model:value="searchPrompt" raw-text placeholder="Type to search a tool or a command..." autofocus clearable />
+      <c-input-text ref="inputRef" v-model:value="searchPrompt" raw-text :placeholder="en ? 'Search a match, a team, a league or a tool...' : 'Kërko një ndeshje, ekip, kampionat ose vegël...'" autofocus clearable />
 
+      <p v-if="loadingMatches" ml-3 mt-3 text-sm op-60>
+        {{ en ? 'Loading matches...' : 'Po ngarkohen ndeshjet...' }}
+      </p>
+      <p v-else-if="matchesFailed" ml-3 mt-3 text-sm op-60>
+        {{ en ? 'Matches could not be loaded right now.' : 'Ndeshjet nuk u ngarkuan tani.' }}
+      </p>
       <div v-for="(options, category) in filteredSearchResult" :key="category">
         <div ml-3 mt-3 text-sm font-bold text-primary op-60>
-          {{ category }}
+          {{ catLabel(String(category)) }}
         </div>
         <command-palette-option v-for="option in options" :key="option.name" :option="option" :selected="selectedOptionIndex === getOptionIndex(option)" @activated="activateOption" />
       </div>

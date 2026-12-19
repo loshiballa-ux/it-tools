@@ -36,6 +36,7 @@ syncRef(
 <style>
 body {
   min-height: 100%;
+  overscroll-behavior: none;
   margin: 0;
   padding: 0;
 }

@@ -8,43 +8,55 @@ home:
   toggleMenu: 'Toggle menu'
   home: Home
   uiLib: 'UI Lib'
-  support: 'Apoyar el desarrollo de IT-Tools'
+  support: 'Apoyar el desarrollo de Dekrozo'
   buyMeACoffee: 'Buy me a coffee'
   follow:
-    title: 'Te gustan las it-tools?'
+    title: 'Te gustan las Dekrozo?'
     p1: 'Danos una estrella en'
-    githubRepository: 'Repositorio de IT-Tools en GitHub'
+    githubRepository: 'Repositorio de Dekrozo en GitHub'
     p2: 'o síguenos en'
-    twitterXAccount: 'Cuenta de X de IT-Tools'
+    twitterXAccount: 'Cuenta de X de Dekrozo'
     thankYou: 'Muchas gracias!'
   nav:
     github: 'Repositorio en github'
-    githubRepository: 'IT-Tools GitHub repository'
+    githubRepository: 'Dekrozo GitHub repository'
     twitterX: 'Cuenta de X'
-    twitterXAccount: 'Cuenta de X de IT Tools'
-    about: 'Sobre  IT-Tools'
+    twitterXAccount: 'Cuenta de X de Dekrozo'
+    about: 'Sobre  Dekrozo'
     aboutLabel: 'Sobre'
     darkMode: 'Modo obscuro'
     lightMode: 'Modo claro'
     mode: 'Alternar modo oscuro/claro'
 about:
-  content: >
-    # Sobre IT-Tools
+  content: |
+    # About Dekrozo
 
-    Este maravilloso sitio web, hecho con ❤ por [Corentin Thomasset](https://corentin.tech?utm_source=it-tools&utm_medium=about) , agrega herramientas útiles para desarrolladores y personas que trabajan en IT. Si lo encuentra útil, no dude en compartirlo con las personas que crea que también pueden encontrarlo útil y ¡no olvide marcarlo como favorito en su barra de accesos directos!
+    Dekrozo is a free place where you learn betting with virtual money and real odds, plus dozens of online tools for developers and people working in IT.
 
-    IT Tools es de código abierto (under the GPL-3.0 license) y gratis, y siempre lo será, pero me cuesta dinero alojar y renovar el nombre de dominio. Si desea apoyar mi trabajo y animarme a agregar más herramientas, considere apoyarme a través de[sponsoring me](https://www.buymeacoffee.com/cthmsst).
+    ## Learn betting without risk
 
-    ## Tecnologías
+    Get up to €10,000 of free virtual money, build single and multi tickets on real matches and see how a bet is won or lost. No real money is ever used: there are no deposits and no withdrawals.
 
-    IT Tools está creado en Vue.js (Vue 3) con la biblioteca de componentes Naive UI y Vercel lo aloja y lo implementa continuamente. En algunas herramientas se utilizan bibliotecas de código abierto de terceros; puede encontrar la lista completa en [package.json](https://github.com/CorentinTh/it-tools/blob/main/package.json) archivo del repositorio.
+    ## What we offer
 
-    ## ¿Encontraste un error? ¿Falta una herramienta?
+    - Live scores, cards, commentary and goal animation in the top leagues
+    - 20+ betting markets per match, with real or calculated odds (clearly marked)
+    - AI prediction before the match
+    - Betting and finance tools: journal, value bet, Kelly, arbitrage
+    - Dozens of tools for development, networking, text and encryption
+    - Quick search (Ctrl + K) for tools and for any match, even live ones
 
-    Si necesita una herramienta que actualmente no está presente aquí y cree que puede ser útil, puede enviar una solicitud de función en el [issues section](https://github.com/CorentinTh/it-tools/issues/new/choose) en el repositorio de GitHub.
+    ## Contact
 
-    Y si encontró un error o algo no funciona como se esperaba, presente un reporte de error en el [issues section](https://github.com/CorentinTh/it-tools/issues/new/choose) en el repositorio de GitHub.
+    Questions or suggestions? Write to [support{'@'}dekrozo.com](mailto:support{'@'}dekrozo.com).
 
+    ## Support
+
+    If you find these tools useful, use the "Buy me a coffee" button to support Dekrozo.
+
+    ## License
+
+    Dekrozo is based on IT-Tools by Corentin Thomasset and is used under the GPL-3.0 license.
 404:
   notFound: '404 Not Found'
   sorry: 'Lo sentimos, esta página no parece existir'
