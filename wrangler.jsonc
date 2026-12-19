@@ -1,1 +1,27 @@
-{"name":"it-tools","compatibility_date":"2026-12-07","assets":{"directory":"./dist","not_found_handling":"single-page-application"}}
+{
+  "name": "it-tools",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-07",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "triggers": {
+    "crons": [
+      "*/10 * * * *"
+    ]
+  },
+  "keep_vars": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dekrozo-db",
+      "database_id": "4a303bc9-79fd-43fd-b0f4-28e335f2bf22"
+    }
+  ]
+}

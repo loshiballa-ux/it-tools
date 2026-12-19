@@ -7,12 +7,15 @@ import shadow from 'vue-shadow-dom';
 import { plausible } from './plugins/plausible.plugin';
 
 import 'virtual:uno.css';
+import './styles/dk-3d.css';
 
 import { naive } from './plugins/naive.plugin';
 
 import App from './App.vue';
 import router from './router';
 import { i18nPlugin } from './plugins/i18n.plugin';
+import { startDkTranslator } from './utils/dk-i18n';
+import { dkPull, startDkSync } from './utils/dk-sync';
 
 registerSW();
 
@@ -26,4 +29,8 @@ app.use(naive);
 app.use(plausible);
 app.use(shadow);
 
-app.mount('#app');
+dkPull().finally(() => {
+  app.mount('#app');
+  startDkTranslator();
+  startDkSync(router);
+});

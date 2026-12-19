@@ -1,6 +1,13 @@
 import type { GlobalThemeOverrides } from 'naive-ui';
 
 export const lightThemeOverrides: GlobalThemeOverrides = {
+  common: {
+    primaryColor: '#4f8f72FF',
+    primaryColorHover: '#5fa282FF',
+    primaryColorPressed: '#3d7459FF',
+    primaryColorSuppl: '#5fa282FF',
+  },
+
   Menu: {
     itemHeight: '32px',
   },
@@ -16,10 +23,10 @@ export const lightThemeOverrides: GlobalThemeOverrides = {
 
 export const darkThemeOverrides: GlobalThemeOverrides = {
   common: {
-    primaryColor: '#1ea54cFF',
-    primaryColorHover: '#36AD6AFF',
-    primaryColorPressed: '#0C7A43FF',
-    primaryColorSuppl: '#36AD6AFF',
+    primaryColor: '#4f8f72FF',
+    primaryColorHover: '#5fa282FF',
+    primaryColorPressed: '#3d7459FF',
+    primaryColorSuppl: '#5fa282FF',
   },
 
   Notification: {

@@ -1,0 +1,418 @@
+home:
+  categories:
+    newestTools: Veglat më të reja
+    favoriteTools: Veglat e tua të preferuara
+    allTools: Të gjitha veglat
+    favoritesDndToolTip: Zvarrit dhe lësho për të renditur të preferuarat
+  subtitle: Vegla të dobishme për zhvillues
+  toggleMenu: Hap/mbyll menynë
+  home: Kryefaqja
+  uiLib: UI Lib
+  support: Mbështet zhvillimin e Dekrozo
+  buyMeACoffee: Më blej një kafe
+  follow:
+    title: Të pëlqen Dekrozo?
+    p1: Na jep një yll në
+    githubRepository: repozitorin GitHub të Dekrozo
+    p2: ose na ndiq në
+    twitterXAccount: llogarinë X të Dekrozo
+    thankYou: Faleminderit!
+  nav:
+    github: Repozitori GitHub
+    githubRepository: Repozitori GitHub i Dekrozo
+    twitterX: Llogaria X
+    twitterXAccount: Llogaria X e Dekrozo
+    about: Rreth Dekrozo
+    aboutLabel: Rreth nesh
+    darkMode: Modaliteti i errët
+    lightMode: Modaliteti i çelët
+    mode: Ndërro modalitetin e errët/çelët
+about:
+  content: |
+    # Rreth Dekrozo
+
+    Dekrozo është një vend falas ku mëson bastet me para virtuale dhe kuota reale, plus dhjetëra vegla online për zhvillues e punonjës të IT-së.
+
+    ## Mëso bastet pa rrezik
+
+    Merr deri në €10,000 para virtuale falas, bëj kupona single dhe multi mbi ndeshje të vërteta dhe shiko si fitohet ose humbet një bast. Nuk përdoren para reale, kurrë: nuk ka depozita as tërheqje.
+
+    ## Çfarë ofrojmë
+
+    - Rezultate live, kartona, komente dhe animacion golash në kampionatet kryesore
+    - 20+ tregje basti për ndeshje, me kuota reale ose të llogaritura (të shënuara qartë)
+    - Parashikim me AI para ndeshjes
+    - Vegla për bastet dhe financën: ditar, vlerë basti, Kelly, arbitrazh
+    - Dhjetëra vegla për zhvillim, rrjet, tekst e kriptim
+    - Kërkim i shpejtë (Ctrl + K) për vegla dhe për çdo ndeshje, edhe live
+
+    ## Kontakti
+
+    Ke pyetje ose sugjerim? Na shkruaj te [support{'@'}dekrozo.com](mailto:support{'@'}dekrozo.com).
+
+    ## Mbështetje
+
+    Nëse veglat të duken të dobishme, përdor butonin "Më blej një kafe" për të mbështetur Dekrozo.
+
+    ## Licenca
+
+    Dekrozo bazohet në IT-Tools nga Corentin Thomasset dhe përdoret nën licencën GPL-3.0.
+404:
+  notFound: 404 Nuk u gjet
+  sorry: Na vjen keq, kjo faqe duket se nuk ekziston
+  maybe: Ndoshta cache po bën dredhi, provo ta rifreskosh me forcë?
+  backHome: Kthehu në kryefaqe
+favoriteButton:
+  remove: Hiq nga të preferuarat
+  add: Shto te të preferuarat
+toolCard:
+  new: E re
+search:
+  label: Kërko
+tools:
+  categories:
+    favorite-tools: Veglat e tua të preferuara
+    crypto: Crypto
+    converter: Konvertues
+    web: Web
+    images and videos: Imazhe & Video
+    development: Zhvillim
+    network: Rrjet
+    math: Matematikë
+    measurement: Matje
+    text: Tekst
+    data: Të dhëna
+    finance: Financë
+    design: Dizajn
+    productivity: Produktivitet
+  password-strength-analyser:
+    title: Analizues i forcës së fjalëkalimit
+    description: Zbulo sa i fortë është fjalëkalimi yt me këtë mjet që punon vetëm në shfletues, me llogaritje të kohës për ta thyer.
+  chronometer:
+    title: Kronometër
+    description: Mat kohëzgjatjen e diçkaje. Një kronometër i thjeshtë me veçoritë bazë.
+  token-generator:
+    title: Gjenerues tokenësh
+    description: 'Gjenero varg të rastësishëm me karakteret që dëshiron: shkronja të mëdha ose të vogla, numra dhe/ose simbole.'
+    uppercase: Shkronja të mëdha (ABC...)
+    lowercase: Shkronja të vogla (abc...)
+    numbers: Numra (123...)
+    symbols: Simbole (!-;...)
+    length: Gjatësia
+    tokenPlaceholder: Tokeni...
+    copied: Tokeni u kopjua
+    button:
+      copy: Kopjo
+      refresh: Rifresko
+  percentage-calculator:
+    title: Kalkulator përqindjesh
+    description: Llogarit lehtë përqindjet nga një vlerë te tjetra, ose nga një përqindje te një vlerë.
+  svg-placeholder-generator:
+    title: Gjenerues SVG placeholder
+    description: Gjenero imazhe svg për t'i përdorur si placeholder në aplikacionet e tua.
+  json-to-csv:
+    title: JSON në CSV
+    description: Konverto JSON në CSV me njohje automatike të titujve.
+  camera-recorder:
+    title: Regjistrues kamere
+    description: Bëj një foto ose regjistro një video nga kamera jote.
+  keycode-info:
+    title: Info tastesh
+    description: Gjej keycode, code, vendndodhjen dhe modifikuesit javascript të çdo tasti të shtypur.
+  emoji-picker:
+    title: Zgjedhës emoji
+    description: Kopjo dhe ngjit emoji lehtë dhe merr vlerën unicode dhe code points të secilit.
+  color-converter:
+    title: Konvertues ngjyrash
+    description: Konverto ngjyrat mes formateve (hex, rgb, hsl dhe emri css).
+  bcrypt:
+    title: Bcrypt
+    description: Krijo hash dhe krahaso tekste me bcrypt. Bcrypt është funksion hash-i për fjalëkalime, i bazuar në shifrën Blowfish.
+  crontab-generator:
+    title: Gjenerues crontab
+    description: Validoni dhe gjeneroni crontab dhe merrni përshkrimin e lexueshëm të kohëzimit cron.
+  http-status-codes:
+    title: Kodet e statusit HTTP
+    description: Lista e të gjitha kodeve të statusit HTTP, emrat dhe kuptimi i tyre.
+  sql-prettify:
+    title: Formatues SQL
+    description: Formato dhe rregullo query-t SQL online (mbështet dialekte të ndryshme SQL).
+  benchmark-builder:
+    title: Ndërtues benchmark
+    description: Krahaso lehtë kohën e ekzekutimit të detyrave me këtë ndërtues të thjeshtë benchmark.
+  git-memo:
+    title: Fletë e shpejtë Git
+    description: Git është softuer i decentralizuar për menaxhimin e versioneve. Me këtë fletë ke akses të shpejtë te komandat më të zakonshme.
+  slugify-string:
+    title: Slugify varg
+    description: Bëje një varg të sigurt për url, emra skedarësh dhe id.
+  encryption:
+    title: Enkripto / dekripto tekst
+    description: Enkripto tekst të qartë dhe dekripto tekst të enkriptuar me algoritme si AES, TripleDES, Rabbit ose RC4.
+  random-port-generator:
+    title: Gjenerues portesh të rastësishme
+    description: Gjenero numra portash të rastësishëm jashtë intervalit të porteve "të njohura" (0-1023).
+  yaml-prettify:
+    title: Formatues YAML
+    description: Kthe vargun YAML në një format miqësor e të lexueshëm.
+  eta-calculator:
+    title: Kalkulator ETA
+    description: Kalkulator ETA (koha e vlerësuar e mbërritjes) për të gjetur kohën e përafërt të mbarimit të një detyre, p.sh. një shkarkimi.
+  roman-numeral-converter:
+    title: Konvertues numrash romakë
+    description: Konverto numrat romakë në numra dhe anasjelltas.
+  hmac-generator:
+    title: Gjenerues HMAC
+    description: Llogarit një kod autentikimi mesazhi (HMAC) me një çelës sekret dhe funksionin e dëshiruar të hash-it.
+  bip39-generator:
+    title: Gjenerues fraze BIP39
+    description: Gjenero një frazë BIP39 nga një mnemonic ekzistues ose i rastësishëm, ose merr mnemonic-un nga fraza.
+  base64-file-converter:
+    title: Konvertues skedarësh Base64
+    description: Konverto një varg, skedar ose imazh në paraqitjen e tij base64.
+  list-converter:
+    title: Konvertues listash
+    description: Ky mjet përpunon të dhëna në kolona dhe aplikon ndryshime (transpozim, parashtesë dhe prapashtesë, kthim, renditje, shkronja të vogla, shkurtim) në çdo rresht.
+  base64-string-converter:
+    title: Kodues/dekodues Base64
+    description: Kodo dhe dekodo thjesht vargje në paraqitjen e tyre base64.
+  toml-to-yaml:
+    title: TOML në YAML
+    description: Analizo dhe konverto TOML në YAML.
+  math-evaluator:
+    title: Llogaritës matematikor
+    description: Kalkulator për shprehje matematikore. Mund të përdorësh funksione si sqrt, cos, sin, abs etj.
+  json-to-yaml-converter:
+    title: Konvertues JSON në YAML
+    description: Konverto thjesht JSON në YAML me këtë konvertues online të drejtpërdrejtë.
+  url-parser:
+    title: Analizues URL
+    description: Ndaj një URL në pjesët e saj (protokoll, origjinë, parametra, port, përdorues-fjalëkalim, ...).
+  iban-validator-and-parser:
+    title: Validues dhe analizues IBAN
+    description: Validoni dhe analizoni IBAN. Kontrollo nëse një IBAN është i vlefshëm dhe merr shtetin, BBAN, nëse është QR-IBAN dhe formatin e lexueshëm.
+  user-agent-parser:
+    title: Analizues User-agent
+    description: Zbulo dhe analizo shfletuesin, motorin, OS, CPU dhe llojin/modelin e pajisjes nga një varg user-agent.
+  numeronym-generator:
+    title: Gjenerues numeronimesh
+    description: Numeronimi është fjalë ku një numër përdoret për të formuar shkurtesë. P.sh. "i18n" është numeronim i "internationalization", ku 18 është numri i shkronjave mes i-së së parë dhe n-së së fundit.
+  case-converter:
+    title: Konvertues shkronjash
+    description: Ndrysho shkronjat e një vargu dhe zgjidh mes formateve të ndryshme.
+  html-entities:
+    title: Ik entitetet HTML
+    description: Ik ose hiq ikjen e entiteteve HTML (zëvendëso karaktere si <, >, &, " dhe ' me versionin HTML).
+  json-prettify:
+    title: Formatues JSON
+    description: Kthe vargun JSON në një format miqësor e të lexueshëm.
+  docker-run-to-docker-compose-converter:
+    title: Konvertues Docker run në Docker compose
+    description: Kthen komandat "docker run" në skedarë docker-compose!
+  mac-address-lookup:
+    title: Kërkim adrese MAC
+    description: Gjej prodhuesin e një pajisjeje nga adresa MAC.
+  mime-types:
+    title: Tipet MIME
+    description: Konverto tipet MIME në shtesa skedarësh dhe anasjelltas.
+  toml-to-json:
+    title: TOML në JSON
+    description: Analizo dhe konverto TOML në JSON.
+  lorem-ipsum-generator:
+    title: Gjenerues Lorem ipsum
+    description: Lorem ipsum është tekst placeholder që përdoret për të treguar pamjen e një dokumenti ose shkronje pa përmbajtje me kuptim.
+  qrcode-generator:
+    title: Gjenerues kodesh QR
+    description: Gjenero dhe shkarko një kod QR për një URL (ose tekst të thjeshtë) dhe personalizo ngjyrat e sfondit dhe përparme.
+  wifi-qrcode-generator:
+    title: Gjenerues QR për WiFi
+    description: Gjenero dhe shkarko kode QR për lidhje të shpejta me rrjetet WiFi.
+  xml-formatter:
+    title: Formatues XML
+    description: Kthe vargun XML në një format miqësor e të lexueshëm.
+  temperature-converter:
+    title: Konvertues temperature
+    description: Konvertime temperature për Kelvin, Celsius, Fahrenheit, Rankine, Delisle, Newton, Réaumur dhe Rømer.
+  chmod-calculator:
+    title: Kalkulator chmod
+    description: Llogarit lejet dhe komandat chmod me këtë kalkulator online.
+  rsa-key-pair-generator:
+    title: Gjenerues çiftesh çelësash RSA
+    description: Gjenero një çift të ri të rastësishëm çelësash RSA privat dhe publik në format pem.
+  html-wysiwyg-editor:
+    title: Editor HTML WYSIWYG
+    description: Editor HTML WYSIWYG online me shumë veçori, që gjeneron menjëherë kodin burimor të përmbajtjes.
+  yaml-to-toml:
+    title: YAML në TOML
+    description: Analizo dhe konverto YAML në TOML.
+  mac-address-generator:
+    title: Gjenerues adresash MAC
+    description: Shkruaj sasinë dhe parashtesën. Adresat MAC gjenerohen me shkronja të mëdha ose të vogla sipas zgjedhjes.
+  json-diff:
+    title: Krahasues JSON
+    description: Krahaso dy objekte JSON dhe shiko ndryshimet mes tyre.
+  jwt-parser:
+    title: Analizues JWT
+    description: Analizo dhe dekodo JSON Web Token (jwt) dhe shfaq përmbajtjen e tij.
+  date-converter:
+    title: Konvertues datë-ore
+    description: Konverto datën dhe orën në formate të ndryshme.
+  phone-parser-and-formatter:
+    title: Analizues dhe formatues telefoni
+    description: Analizo, validoni dhe formato numra telefoni. Merr informacion si kodi i shtetit, lloji etj.
+  ipv4-subnet-calculator:
+    title: Kalkulator subnet IPv4
+    description: Analizo blloqet CIDR IPv4 dhe merr gjithçka që të duhet për subnet-in.
+  og-meta-generator:
+    title: Gjenerues meta Open Graph
+    description: Gjenero meta tag-e HTML open-graph dhe për rrjetet sociale për faqen tënde.
+  ipv6-ula-generator:
+    title: Gjenerues IPv6 ULA
+    description: Gjenero adresa IP lokale, të pa-rutueshme për rrjetin tënd sipas RFC4193.
+  hash-text:
+    title: Hash teksti
+    description: 'Krijo hash të një vargu me funksionin që të duhet: MD5, SHA1, SHA256, SHA224, SHA512, SHA384, SHA3 ose RIPEMD160.'
+  json-to-toml:
+    title: JSON në TOML
+    description: Analizo dhe konverto JSON në TOML.
+  device-information:
+    title: Informacion pajisjeje
+    description: Merr informacion për pajisjen tënde aktuale (madhësia e ekranit, pixel-ratio, user agent, ...).
+  pdf-signature-checker:
+    title: Kontrollues nënshkrimesh PDF
+    description: Verifiko nënshkrimet e një skedari PDF. Një PDF i nënshkruar ka një ose më shumë nënshkrime që tregojnë nëse përmbajtja është ndryshuar pas nënshkrimit.
+  json-minify:
+    title: Minifikues JSON
+    description: Minifiko dhe ngjeshe JSON duke hequr hapësirat e panevojshme.
+  ulid-generator:
+    title: Gjenerues ULID
+    description: Gjenero identifikues të rastësishëm unikë të renditshëm leksikografikisht (ULID).
+  string-obfuscator:
+    title: Errësues vargjesh
+    description: Errëso një varg (si sekret, IBAN ose token) që ta ndash pa zbuluar përmbajtjen e tij.
+  base-converter:
+    title: Konvertues bazash numrash
+    description: Konverto një numër mes bazave të ndryshme (dhjetor, heksadecimal, binar, oktal, base64, ...).
+  yaml-to-json-converter:
+    title: Konvertues YAML në JSON
+    description: Konverto thjesht YAML në JSON me këtë konvertues online të drejtpërdrejtë.
+  uuid-generator:
+    title: Gjenerues UUID
+    description: UUID (Universally Unique Identifier) është numër 128-bitësh që identifikon informacion në sistemet kompjuterike. Numri i UUID-ve të mundshme është 2^128, rreth 3.4x10^38 (shumë!).
+  ipv4-address-converter:
+    title: Konvertues adresash IPv4
+    description: Konverto një adresë IP në dhjetor, binar, heksadecimal ose edhe në paraqitje IPv6.
+  text-statistics:
+    title: Statistika teksti
+    description: 'Merr informacion për një tekst: numrin e karaktereve, fjalëve, madhësinë në bajte, ...'
+  text-to-nato-alphabet:
+    title: Tekst në alfabetin NATO
+    description: Kthe tekstin në alfabetin fonetik NATO për transmetim me gojë.
+  basic-auth-generator:
+    title: Gjenerues Basic auth
+    description: Gjenero një header basic auth në base64 nga një përdorues dhe fjalëkalim.
+  text-to-unicode:
+    title: Tekst në Unicode
+    description: Analizo dhe konverto tekstin në unicode dhe anasjelltas.
+  ipv4-range-expander:
+    title: Zgjerues intervali IPv4
+    description: Nga një adresë IPv4 fillimi dhe fundi, ky mjet llogarit një subnet IPv4 të vlefshëm me shënimin CIDR.
+  text-diff:
+    title: Krahasues tekstesh
+    description: Krahaso dy tekste dhe shiko ndryshimet mes tyre.
+  otp-generator:
+    title: Gjenerues kodesh OTP
+    description: Gjenero dhe validoni OTP (fjalëkalim njëpërdorimsh) të bazuar në kohë për autentikim shumëfaktorësh.
+  url-encoder:
+    title: Kodo/dekodo vargje URL
+    description: Kodo tekstin në format URL (i njohur si "percent-encoded"), ose dekodo nga ai format.
+  text-to-binary:
+    title: Tekst në binar ASCII
+    description: Konverto tekstin në paraqitjen e tij binare ASCII dhe anasjelltas.
+  ascii-text-drawer:
+    title: Gjenerues teksti ASCII Art
+    description: Krijo tekst ASCII art me shumë fonte dhe stile.
+  email-normalizer:
+    title: Normalizues email-esh
+    description: Normalizo adresat email në një format standard për krahasim më të lehtë. E dobishme për heqjen e dublikatave dhe pastrimin e të dhënave.
+  json-to-xml:
+    title: JSON në XML
+    description: Konverto JSON në XML
+  markdown-to-html:
+    title: Markdown në HTML
+    description: Konverto Markdown në Html dhe lejo printimin (si PDF)
+  regex-memo:
+    title: Fletë e shpejtë Regex
+    description: Fletë e shpejtë për shprehjet e rregullta Javascript
+  regex-tester:
+    title: Testues Regex
+    description: Testo shprehjet e tua të rregullta me tekst shembull.
+  safelink-decoder:
+    title: Dekodues Outlook Safelink
+    description: Dekodo lidhjet Outlook SafeLink
+  xml-to-json:
+    title: XML në JSON
+    description: Konverto XML në JSON
+  odds-converter:
+    title: Konvertues Odds
+    description: Konverto odds mes formateve decimal, fraksional dhe amerikan, shiko probabilitetin e nënkuptuar dhe marzhin e bookmaker-it.
+  bet-journal:
+    title: Ditar basteve dhe tradeve
+    description: Regjistro çdo bast ose trade dhe shiko fitimin, ROI, përqindjen e fitimeve dhe rënien maksimale. Ruhet në llogarinë tënde.
+  bankroll-manager:
+    title: "Trajneri i kapitalit"
+    description: "Lexon kuponët e tu virtualë: rënia, njësia, seritë e humbjeve dhe simulatori i rrezikut me këshilla të qarta."
+  arbitrage-calculator:
+    title: "Skaneri i arbitrazhit"
+    description: "Krahason kuotat më të mira të deri në 15 bookmaker për ndeshje, gjen surebets dhe ndan stake-un automatikisht."
+  value-bet-calculator:
+    title: "Gjetësi i value bets (AI)"
+    description: "Skanon automatikisht çdo ndeshje dhe gjen kuota mbi probabilitetin e drejtë, pa marzh, me shpjegim nga AI."
+  position-size-calculator:
+    title: Llogaritës madhësie pozicioni
+    description: Sa i madh duhet të jetë trade-i yt? Madhësia, rreziku, fitimi dhe leva nga hyrja dhe stop-i.
+  currency-converter:
+    title: Konvertues monedhash
+    description: Konverto mes monedhave të botës, përfshirë lekun shqiptar, me kurse ditore.
+  csv-json-converter:
+    title: Konvertues CSV ⇄ JSON
+    description: Konverto CSV në JSON dhe JSON në CSV. Zbulon ndarësin, trajton thonjëzat dhe shkarkon rezultatin.
+  image-converter:
+    title: Konvertues dhe ndryshues madhësie imazhesh
+    description: Ndrysho madhësinë e fotove dhe konvertoji mes JPG, PNG dhe WebP. Heq edhe metadatat e fshehura (EXIF).
+  image-to-pdf:
+    title: Foto në PDF
+    description: Bashko disa foto në një PDF të vetëm, në rendin që zgjedh. Punon plotësisht në shfletuesin tënd.
+  match-analyzer:
+    title: "Analizuesi i ndeshjeve (AI)"
+    description: "Zgjidh një ndeshje: probabilitete të drejta, model, gola të pritur, rezultatet e mundshme, kuotat e çdo bookmaker-i dhe analizë me AI."
+  kelly-criterion:
+    title: "Stake i zgjuar (Kelly + simulator)"
+    description: "Stake për value bets nga balanca jote virtuale, dhe një simulator me 1000 lojtarë që tregon çfarë bën vërtet Kelly."
+  risk-reward-calculator:
+    title: Risk / Reward (Trading)
+    description: Llogarit madhësinë e pozicionit, rrezikun dhe raportin risk/reward para se të hysh në një tregti.
+  compound-interest:
+    title: Interes i përbërë
+    description: Shiko si rritet kapitali yt me interes të përbërë dhe kontribute mujore, me grafik vit pas viti.
+  css-gradient-generator:
+    title: Gjenerues Gradient CSS
+    description: Krijo gradiente të bukura (linear, radial, conic) me pamje të drejtpërdrejtë dhe kod CSS gati.
+  color-palette-generator:
+    title: Gjenerues Paletash
+    description: 'Nga një ngjyrë bazë krijo paleta harmonike: plotësuese, analoge, triadike dhe më shumë.'
+  box-shadow-generator:
+    title: Gjenerues Hijesh (Box Shadow)
+    description: Rregullo hijen e një elementi me rrëshqitës dhe merr kodin CSS menjëherë.
+  image-compressor:
+    title: Kompresor Imazhesh
+    description: 'Zvogëlo madhësinë e fotove direkt në shfletues: ndrysho cilësinë, përmasat dhe formatin, pa i ngarkuar askund.'
+  json-to-typescript:
+    title: JSON në TypeScript
+    description: Ngjit një JSON dhe merr menjëherë interfejsat TypeScript, me fusha opsionale dhe objekte të ndërtuara.
+  wheel-of-names:
+    title: Rrota e Emrave
+    description: Shkruaj emra ose opsione, rrotulloje rrotën dhe zgjidh një fitues krejt të rastësishëm.
+  pomodoro-timer:
+    title: Kohëmatës Pomodoro
+    description: Punoni në sesione fokusi me pushime të shkurtra. Me tingull njoftimi dhe numërues sesionesh.

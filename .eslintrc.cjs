@@ -10,6 +10,8 @@ module.exports = {
     '@typescript-eslint/semi': ['error', 'always'],
     '@typescript-eslint/no-use-before-define': ['error', { allowNamedExports: true, functions: false }],
     'vue/no-empty-component-block': ['error'],
+    // `void promise()` is used on purpose to start async work without awaiting it.
+    'no-void': ['error', { allowAsStatement: true }],
     'no-restricted-imports': ['error', {
       paths: [{
         name: '@vueuse/core',

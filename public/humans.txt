@@ -1,4 +1,6 @@
-/* TEAM */
-Developer: Corentin Thomasset
-Site: https://github.com/CorentinTh
-Twitter: @cthmsst
+/* SITE */
+Name: Dekrozo
+Contact: support@dekrozo.com
+
+/* CREDITS */
+Based on IT-Tools by Corentin Thomasset (GPL-3.0)

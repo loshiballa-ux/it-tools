@@ -5,12 +5,15 @@ import type { HeadObject } from '@vueuse/head';
 
 import BaseLayout from './base.layout.vue';
 import FavoriteButton from '@/components/FavoriteButton.vue';
+import ToolHelp from '@/components/ToolHelp.vue';
+import DkExample from '@/components/DkExample.vue';
+import DkMemory from '@/components/DkMemory.vue';
 import type { Tool } from '@/tools/tools.types';
 
 const route = useRoute();
 
 const head = computed<HeadObject>(() => ({
-  title: `${route.meta.name} - IT Tools`,
+  title: `${route.meta.name} - Dekrozo`,
   meta: [
     {
       name: 'description',
@@ -52,9 +55,14 @@ const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.descrip
       </div>
     </div>
 
+    <DkExample />
+    <DkMemory />
+
     <div class="tool-content">
       <slot />
     </div>
+
+    <ToolHelp />
   </BaseLayout>
 </template>
 

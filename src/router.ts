@@ -31,6 +31,36 @@ const router = createRouter({
       name: 'about',
       component: () => import('./pages/About.vue'),
     },
+    {
+      path: '/company/:section?',
+      name: 'company',
+      component: () => import('./pages/Company.page.vue'),
+    },
+    {
+      path: '/admin',
+      name: 'admin',
+      component: () => import('./pages/Admin.page.vue'),
+    },
+    {
+      path: '/markets',
+      name: 'markets',
+      component: () => import('./pages/Markets.page.vue'),
+    },
+    {
+      path: '/profile',
+      name: 'profile',
+      component: () => import('./pages/Profile.page.vue'),
+    },
+    {
+      path: '/casino',
+      name: 'casino',
+      component: () => import('./pages/Casino.page.vue'),
+    },
+    {
+      path: '/sports',
+      name: 'sports',
+      component: () => import('./pages/Sports.page.vue'),
+    },
     ...toolsRoutes,
     ...toolsRedirectRoutes,
     ...(config.app.env === 'development' ? demoRoutes : []),

@@ -1,0 +1,71 @@
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { initials, loadMe, logout, me } from '../utils/dk-account';
+
+const { locale } = useI18n();
+const router = useRouter();
+const T = (sq: string, en: string) => (locale.value === 'en' ? en : sq);
+const open = ref(false);
+const root = ref<HTMLElement | null>(null);
+function go(p: string) {
+  open.value = false;
+  void router.push(p);
+}
+function outside(e: Event) {
+  if (open.value && root.value && !root.value.contains(e.target as Node)) {
+    open.value = false;
+  }
+}
+onMounted(() => {
+  void loadMe();
+  document.addEventListener('pointerdown', outside);
+});
+onBeforeUnmount(() => document.removeEventListener('pointerdown', outside));
+</script>
+
+<template>
+  <div ref="root" class="acc" data-no-translate>
+    <button type="button" class="acc-av" :aria-label="T('Llogaria ime', 'My account')" :aria-expanded="open" @click="open = !open">
+      {{ initials(me) }}
+    </button>
+    <div v-if="open" class="acc-menu" role="menu">
+      <div class="acc-head">
+        <span class="acc-av big">{{ initials(me) }}</span>
+        <div>
+          <b>{{ me ? `${me.firstName} ${me.lastName}` : '…' }}</b>
+          <small>{{ me?.email }}</small>
+        </div>
+      </div>
+      <button type="button" role="menuitem" @click="go('/profile')">
+        👤 {{ T('Profili im', 'My profile') }}
+      </button>
+      <button type="button" role="menuitem" @click="go('/sports?tab=bets')">
+        🎟 {{ T('Kuponët e mi', 'My bets') }}
+      </button>
+      <button type="button" role="menuitem" @click="go('/profile#settings')">
+        ⚙️ {{ T('Cilësimet', 'Settings') }}
+      </button>
+      <button v-if="me?.admin" type="button" role="menuitem" @click="go('/admin')">
+        🛠 Admin
+      </button>
+      <button type="button" role="menuitem" class="out" @click="logout">
+        ↪ {{ T('Dil', 'Sign out') }}
+      </button>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.acc { position: relative; }
+.acc-av { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; font-weight: 900; font-size: 14px; letter-spacing: 0.02em; color: #fff; background: linear-gradient(135deg, #4d7a63, #1d2f26); box-shadow: 0 4px 12px rgba(31, 51, 41, 0.3); display: inline-flex; align-items: center; justify-content: center; }
+.acc-av.big { width: 46px; height: 46px; font-size: 16px; flex: none; }
+.acc-menu { position: absolute; right: 0; top: 48px; z-index: 300; width: 250px; border-radius: 18px; padding: 8px; background: #fff; color: #1f2d26; box-shadow: 0 16px 40px rgba(15, 25, 20, 0.25); border: 1px solid rgba(134, 187, 160, 0.4); }
+.dark .acc-menu { background: #24322b; color: #e3f1e9; }
+.acc-head { display: flex; gap: 10px; align-items: center; padding: 8px 8px 12px; border-bottom: 1px solid rgba(134, 187, 160, 0.3); margin-bottom: 6px; }
+.acc-head b { display: block; font-size: 14px; }
+.acc-head small { display: block; font-size: 11.5px; opacity: 0.7; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+.acc-menu button[role='menuitem'] { display: block; width: 100%; text-align: left; border: 0; background: transparent; color: inherit; padding: 10px 10px; border-radius: 12px; font-weight: 700; font-size: 14px; cursor: pointer; }
+.acc-menu button[role='menuitem']:hover { background: rgba(134, 187, 160, 0.18); }
+.acc-menu .out { color: #c62828; border-top: 1px solid rgba(134, 187, 160, 0.3) !important; margin-top: 4px; border-radius: 0 0 12px 12px !important; }
+</style>

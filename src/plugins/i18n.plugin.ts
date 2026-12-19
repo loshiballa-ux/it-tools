@@ -3,9 +3,22 @@ import { get } from '@vueuse/core';
 import type { Plugin } from 'vue';
 import { createI18n } from 'vue-i18n';
 
-const i18n = createI18n({
+function initialLocale(): string {
+  try {
+    const saved = localStorage.getItem('dk_lang');
+    if (saved === 'sq' || saved === 'en') {
+      return saved;
+    }
+  }
+  catch {}
+  const fromCookie = /(?:^|;\s*)dk_lang=(sq|en)/.exec(document.cookie);
+  return fromCookie ? fromCookie[1] : 'sq';
+}
+
+export const i18n = createI18n({
   legacy: false,
-  locale: 'en',
+  locale: initialLocale(),
+  fallbackLocale: 'en',
   messages,
 });
 
