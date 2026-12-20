@@ -1,7 +1,7 @@
 {
   "_help": [
     "Settings for build_playlist.py, which writes iptv/my-tv.m3u.",
-    "sources: free playlists to merge (all from iptv-org).",
+    "sources: free playlists to merge (iptv-org and Free-TV/IPTV). The same channel from several lists is merged, the best working stream wins.",
     "exclude: channel names to always drop (regular expressions, case ignored). Paid TV is listed here.",
     "groups: the sections of your playlist, in order.",
     "  categories: iptv-org categories to take channels from (empty = only favorites/sources).",
@@ -11,7 +11,6 @@
     "  sources: take every channel from these source lists too (used for the Albanian list).",
     "  max: how many channels the group may have."
   ],
-
   "sources": [
     "https://iptv-org.github.io/iptv/languages/sqi.m3u",
     "https://iptv-org.github.io/iptv/countries/it.m3u",
@@ -20,87 +19,233 @@
     "https://iptv-org.github.io/iptv/countries/cz.m3u",
     "https://iptv-org.github.io/iptv/categories/sports.m3u",
     "https://iptv-org.github.io/iptv/categories/news.m3u",
-    "https://iptv-org.github.io/iptv/categories/movies.m3u"
+    "https://iptv-org.github.io/iptv/categories/movies.m3u",
+    "https://raw.githubusercontent.com/Free-TV/IPTV/master/playlist.m3u8"
   ],
-
   "exclude": [
     "^sky (sport|cinema|primafila|atlantic|uno|serie|crime|documentaries|nature|arte|investigation)",
     "^(?!.*pluto).*dazn",
-    "bein", "espn", "eurosport", "canal\\+", "rmc sport", "fox sports", "fox deportes", "tnt sports",
-    "bt sport", "premier sports", "supersport", "arena sport", "movistar", "nba tv", "nhl network",
-    "tennis channel", "golf channel", "big ten network", "sec network", "acc network", "yes network",
-    "usa network", "marquee sports", "willow", "dsports", "^sport ?[12] \\(czech", "^sport2", "prima sport",
-    "^hbo", "cinemax", "showtime", "starz", "^amc", "axn", "warner tv", "film\\+", "prima max",
-    "^cnn hd", "^cnn headlines"
+    "bein",
+    "espn",
+    "eurosport",
+    "canal\\+",
+    "rmc sport",
+    "fox sports",
+    "fox deportes",
+    "tnt sports",
+    "bt sport",
+    "premier sports",
+    "supersport",
+    "arena sport",
+    "movistar",
+    "nba tv",
+    "nhl network",
+    "tennis channel",
+    "golf channel",
+    "big ten network",
+    "sec network",
+    "acc network",
+    "yes network",
+    "usa network",
+    "marquee sports",
+    "willow",
+    "dsports",
+    "^sport ?[12] \\(czech",
+    "^sport2",
+    "prima sport",
+    "^hbo",
+    "cinemax",
+    "showtime",
+    "starz",
+    "^amc",
+    "axn",
+    "warner tv",
+    "film\\+",
+    "prima max",
+    "^cnn hd",
+    "^cnn headlines"
   ],
-
   "groups": [
     {
       "name": "Free TV - Big Matches",
       "categories": [],
-      "countries": ["it", "uk", "de", "cz", "al"],
+      "countries": [
+        "it",
+        "uk",
+        "de",
+        "cz",
+        "al"
+      ],
       "only_countries": true,
       "favorites": [
-        "Rai 1", "Rai 2", "Canale 5", "Italia 1", "TV8 (Italy)",
-        "BBC One", "ITV1", "Channel 4 (United Kingdom)",
-        "Das Erste", "ZDF",
-        "CT1", "CT2", "Nova", "Prima (Czech Republic)",
+        "Rai 1",
+        "Rai 2",
+        "Canale 5",
+        "Italia 1",
+        "TV8 (Italy)",
+        "BBC One",
+        "ITV1",
+        "Channel 4 (United Kingdom)",
+        "Das Erste",
+        "ZDF",
+        "CT1",
+        "CT2",
+        "Nova",
+        "Prima (Czech Republic)",
         "RTSH 1"
       ],
       "max": 15
     },
     {
       "name": "Sports",
-      "categories": ["Sports"],
-      "countries": ["it", "uk", "de", "cz", "al", "int"],
+      "categories": [
+        "Sports"
+      ],
+      "countries": [
+        "it",
+        "uk",
+        "de",
+        "cz",
+        "al",
+        "int"
+      ],
       "only_countries": false,
       "favorites": [
-        "Rai Sport", "CT Sport", "RTSH Sport", "Sportitalia", "Sportitalia Solocalcio", "SuperTennis",
-        "Sport1 (Germany)", "More Than Sports TV", "World of Freesports", "Pluto TV Sport (Germany)",
-        "Eurovision Sport", "FIFA+", "FIFA+ Italy", "talkSPORT", "Red Bull TV",
-        "CBS Sports Golazo Network", "Alkass One", "Real Madrid TV", "Milan TV", "Inter TV (Italy)", "MUTV",
-        "Lazio Style Channel", "Rally TV", "Strongman Champions League"
+        "Rai Sport",
+        "CT Sport",
+        "RTSH Sport",
+        "Sportitalia",
+        "Sportitalia Solocalcio",
+        "SuperTennis",
+        "Sport1 (Germany)",
+        "More Than Sports TV",
+        "World of Freesports",
+        "Pluto TV Sport (Germany)",
+        "Eurovision Sport",
+        "FIFA+",
+        "FIFA+ Italy",
+        "talkSPORT",
+        "Red Bull TV",
+        "CBS Sports Golazo Network",
+        "Alkass One",
+        "Real Madrid TV",
+        "Milan TV",
+        "Inter TV (Italy)",
+        "MUTV",
+        "Lazio Style Channel",
+        "Rally TV",
+        "Strongman Champions League"
       ],
       "max": 20
     },
     {
       "name": "News",
-      "categories": ["News"],
-      "countries": ["it", "uk", "de", "cz", "al", "fr", "us", "qa"],
+      "categories": [
+        "News"
+      ],
+      "countries": [
+        "it",
+        "uk",
+        "de",
+        "cz",
+        "al",
+        "fr",
+        "us",
+        "qa"
+      ],
       "only_countries": false,
       "favorites": [
-        "BBC News UK", "Sky News", "CNN International", "Al Jazeera English", "DW English",
-        "France 24 English", "Euronews English", "Bloomberg TV", "Reuters TV", "NBC News NOW",
-        "ABC News Live", "CBS News 24/7", "GB News",
-        "Rai News 24", "TGCom24", "WELT", "tagesschau24", "CT24", "CNN Prima News",
-        "A2 CNN", "Euronews Italian", "Euronews German"
+        "BBC News UK",
+        "Sky News",
+        "CNN International",
+        "Al Jazeera English",
+        "DW English",
+        "France 24 English",
+        "Euronews English",
+        "Bloomberg TV",
+        "Reuters TV",
+        "NBC News NOW",
+        "ABC News Live",
+        "CBS News 24/7",
+        "GB News",
+        "Rai News 24",
+        "TGCom24",
+        "WELT",
+        "tagesschau24",
+        "CT24",
+        "CNN Prima News",
+        "A2 CNN",
+        "Euronews Italian",
+        "Euronews German"
       ],
       "max": 20
     },
     {
       "name": "Movies",
-      "categories": ["Movies"],
-      "countries": ["it", "uk", "de", "cz", "us"],
+      "categories": [
+        "Movies"
+      ],
+      "countries": [
+        "it",
+        "uk",
+        "de",
+        "cz",
+        "us"
+      ],
       "only_countries": false,
       "favorites": [
-        "Rai Movie", "Cine34", "Pluto TV Cinema Italiano", "Pluto TV Film Azione", "Pluto TV Film Commedia",
-        "GREAT! movies", "Pluto TV Movies GB", "Pluto TV Film (Germany)", "Pluto TV Kultfilme",
-        "Kino Barrandov", "Pluto TV Movies", "Rakuten TV Action Movies", "Rakuten TV Comedy Movies",
-        "Cine by Pluto TV", "Cine Action by Pluto TV", "Pluto TV Western"
+        "Rai Movie",
+        "Cine34",
+        "Pluto TV Cinema Italiano",
+        "Pluto TV Film Azione",
+        "Pluto TV Film Commedia",
+        "GREAT! movies",
+        "Pluto TV Movies GB",
+        "Pluto TV Film (Germany)",
+        "Pluto TV Kultfilme",
+        "Kino Barrandov",
+        "Pluto TV Movies",
+        "Rakuten TV Action Movies",
+        "Rakuten TV Comedy Movies",
+        "Cine by Pluto TV",
+        "Cine Action by Pluto TV",
+        "Pluto TV Western"
       ],
       "max": 20
     },
     {
       "name": "Shqip",
       "categories": [],
-      "countries": ["al", "xk", "mk"],
+      "countries": [
+        "al",
+        "xk",
+        "mk"
+      ],
       "only_countries": false,
       "favorites": [
-        "RTSH 1", "RTSH 2", "Vizion Plus", "A2 CNN", "News 24 (Albania)", "Ora News", "Syri",
-        "RTK 1", "RTK 2", "Kohavision", "RTV21", "Cufo"
+        "RTSH 1",
+        "RTSH 2",
+        "Vizion Plus",
+        "Top News",
+        "A2 CNN",
+        "News 24 (Albania)",
+        "ABC News Albania",
+        "Euronews Albania",
+        "Ora News",
+        "Report TV",
+        "Syri",
+        "Kanali 7",
+        "TV 7 Albania",
+        "RTK 1",
+        "RTK 2",
+        "Kohavision",
+        "RTV21",
+        "Cufo"
       ],
-      "sources": ["https://iptv-org.github.io/iptv/languages/sqi.m3u"],
-      "max": 15
+      "sources": [
+        "https://iptv-org.github.io/iptv/languages/sqi.m3u"
+      ],
+      "max": 20
     }
   ]
 }

@@ -43,7 +43,8 @@ USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/120.0 Safari/537.36"
 )
-BAD_TAGS = re.compile(r"\[(not 24/7|geo-blocked)\]", re.I)
+BAD_TAGS = re.compile(r"\[(not 24/7|geo-blocked)\]|Ⓖ", re.I)  # Ⓖ = geo-blocked in Free-TV lists
+SYMBOLS = re.compile(r"[\u24b6-\u24cf]")  # Free-TV marks like Ⓢ Ⓣ Ⓨ
 RES_RE = re.compile(r"\((\d{3,4})p\)")
 ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
 
@@ -74,6 +75,7 @@ class Entry:
     def clean_name(self) -> str:
         n = RES_RE.sub("", self.name)
         n = re.sub(r"\[[^\]]*\]", "", n)
+        n = SYMBOLS.sub("", n)
         return re.sub(r"\s+", " ", n).strip()
 
 

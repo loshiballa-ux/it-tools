@@ -30,7 +30,7 @@ HERE = Path(__file__).resolve().parent
 
 def country(e: Entry) -> str:
     m = re.search(r"\.([a-z]{2,3})(?:@|$)", e.attrs.get("tvg-id", "").lower())
-    return m.group(1) if m else ""
+    return m.group(1) if m else e.attrs.get("tvg-country", "").lower()[:2]
 
 
 def categories(e: Entry) -> set[str]:
