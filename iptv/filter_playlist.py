@@ -8,7 +8,8 @@ What it does:
   4. Keeps only ONE stream per channel: the highest resolution that works,
      and the fastest one if several have the same resolution.
   5. Optionally keeps only the channels you list in channels.txt, in your order.
-  6. Writes the result to albanian-best.m3u.
+  6. Writes the result to albanian-best.m3u (with --web: only streams a website
+     player such as iptv.app can play, i.e. https and CORS allowed).
 
 Only the Python standard library is used, so no install is needed:
     python3 iptv/filter_playlist.py
@@ -56,6 +57,7 @@ class Entry:
     height: int = 0
     ok: bool = False
     latency: float = 99.0
+    web_ok: bool = False  # https + allowed to play inside a website (CORS)
 
     @property
     def key(self) -> str:
@@ -76,15 +78,15 @@ def norm(text: str) -> str:
     return re.sub(r"[^a-z0-9ë]+", "", text.lower())
 
 
-def fetch(url: str, timeout: float, limit: int = 512_000, headers=None) -> tuple[int, str, str]:
-    """Return (status, final_url, body_text)."""
+def fetch(url: str, timeout: float, limit: int = 512_000, headers=None):
+    """Return (status, final_url, body_text, response_headers)."""
     h = {"User-Agent": USER_AGENT}
     if headers:
         h.update(headers)
     req = urllib.request.Request(url, headers=h)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         body = resp.read(limit).decode("utf-8", "replace")
-        return resp.status, resp.geturl(), body
+        return resp.status, resp.geturl(), body, resp.headers
 
 
 def parse_m3u(text: str) -> list[Entry]:
@@ -126,11 +128,27 @@ def stream_headers(e: Entry) -> dict[str, str]:
 
 
 def check(e: Entry, timeout: float) -> Entry:
+    """Test the stream; for http:// links, first try the same link over https://."""
+    if e.url.startswith("http://"):
+        secure = Entry(extinf=e.extinf, url="https://" + e.url[7:], extra=e.extra,
+                       name=e.name, attrs=e.attrs, height=e.height)
+        check_one(secure, timeout)
+        if secure.ok:
+            return secure
+    return check_one(e, timeout)
+
+
+def web_allowed(h) -> bool:
+    return h.get("Access-Control-Allow-Origin", "").strip() in ("*", "https://iptv.app")
+
+
+def check_one(e: Entry, timeout: float) -> Entry:
     """A stream is OK if its playlist loads and contains (or leads to) media segments."""
-    headers = stream_headers(e)
+    headers = dict(stream_headers(e), Origin="https://iptv.app")
     try:
         start = time.monotonic()
-        status, final, body = fetch(e.url, timeout, headers=headers)
+        status, final, body, rh = fetch(e.url, timeout, headers=headers)
+        cors = web_allowed(rh)
         e.latency = time.monotonic() - start
         if status != 200 or "#EXTM3U" not in body[:200]:
             return e
@@ -150,10 +168,12 @@ def check(e: Entry, timeout: float) -> Entry:
                 return e
             if best_h:
                 e.height = best_h
-            status, _, body = fetch(best_url, timeout, headers=headers)
+            status, final, body, rh = fetch(best_url, timeout, headers=headers)
+            cors = cors and web_allowed(rh)
             if status != 200:
                 return e
         e.ok = "#EXTINF" in body or "#EXT-X-TARGETDURATION" in body
+        e.web_ok = e.ok and cors and final.startswith("https://")
     except Exception:
         e.ok = False
     return e
@@ -181,13 +201,15 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=20)
     ap.add_argument("--keep-not-247", action="store_true", help="Keep [Not 24/7] / [Geo-blocked] streams")
     ap.add_argument("--no-check", action="store_true", help="Skip the online test (only dedupe/filter)")
+    ap.add_argument("--web", action="store_true",
+                    help="Keep only streams a website player (like iptv.app) can play: https + CORS")
     args = ap.parse_args()
 
     # 1. Download
     entries: list[Entry] = []
     for src in args.source or DEFAULT_SOURCES:
         try:
-            _, _, text = fetch(src, 30, limit=20_000_000)
+            text = fetch(src, 30, limit=20_000_000)[2]
             entries += parse_m3u(text)
             print(f"loaded {src}")
         except Exception as exc:
@@ -195,7 +217,7 @@ def main() -> int:
     if not entries and not args.source:
         for src in FALLBACK_SOURCES:
             try:
-                _, _, text = fetch(src, 30, limit=20_000_000)
+                text = fetch(src, 30, limit=20_000_000)[2]
                 entries += parse_m3u(text)
                 print(f"loaded fallback {src}")
             except Exception as exc:
@@ -221,11 +243,11 @@ def main() -> int:
     # 3. Online test
     if args.no_check:
         for e in entries:
-            e.ok = True
+            e.ok = e.web_ok = True
     else:
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
             entries = list(pool.map(lambda e: check(e, args.timeout), entries))
-    working = [e for e in entries if e.ok and e.height >= args.min_height]
+    working = [e for e in entries if e.ok and e.height >= args.min_height and (e.web_ok or not args.web)]
     print(f"{len(working)} streams working")
 
     # 4. One best stream per channel
@@ -254,7 +276,7 @@ def main() -> int:
     Path(args.out).write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"wrote {len(final)} channels to {args.out}")
     for e in final:
-        print(f"  {e.clean_name:35} {e.height or '?':>5}p  {e.latency:.1f}s")
+        print(f"  {e.clean_name:35} {e.height or '?':>5}p  {e.latency:.1f}s  {'web-ok' if e.web_ok else 'apps only'}")
     return 0
 
 

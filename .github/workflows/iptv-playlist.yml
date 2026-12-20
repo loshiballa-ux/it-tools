@@ -28,13 +28,17 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Test streams and build playlist
-        run: python3 iptv/filter_playlist.py
+      - name: Test streams and build playlists
+        run: |
+          # for websites like iptv.app (https + allowed in browsers)
+          python3 iptv/filter_playlist.py --web --out iptv/albanian-best.m3u
+          # for TV/phone apps (VLC, TiviMate, IPTV Smarters...) which can play every stream
+          python3 iptv/filter_playlist.py --out iptv/albanian-tv.m3u
 
       - name: Commit playlist if it changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add iptv/albanian-best.m3u
+          git add iptv/albanian-best.m3u iptv/albanian-tv.m3u
           git diff --cached --quiet || git commit -m "chore(iptv): update playlist"
           git push
