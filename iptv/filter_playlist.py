@@ -21,6 +21,7 @@ import argparse
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
@@ -58,12 +59,16 @@ class Entry:
     ok: bool = False
     latency: float = 99.0
     web_ok: bool = False  # https + allowed to play inside a website (CORS)
+    blocked: bool = False  # server refused us (403/451): often only a country block
 
     @property
     def key(self) -> str:
-        """Same channel = same tvg-id (without @HD/@SD) or same clean name."""
-        tvg = self.attrs.get("tvg-id", "").split("@")[0].strip().lower()
-        return tvg or norm(self.name)
+        """Same channel = same tvg-id (ignoring @SD/@HD) or same clean name.
+        Other feeds (e.g. BBCNews.uk@Africa, DW.de@Russian) count as different channels."""
+        base, _, feed = self.attrs.get("tvg-id", "").strip().lower().partition("@")
+        if feed and not re.fullmatch(r"sd|hd|fhd|uhd|4k|\d+p", feed):
+            base += "@" + feed
+        return base or norm(self.name)
 
     @property
     def clean_name(self) -> str:
@@ -174,6 +179,9 @@ def check_one(e: Entry, timeout: float) -> Entry:
                 return e
         e.ok = "#EXTINF" in body or "#EXT-X-TARGETDURATION" in body
         e.web_ok = e.ok and cors and final.startswith("https://")
+    except urllib.error.HTTPError as exc:
+        e.ok = False
+        e.blocked = exc.code in (401, 403, 451)
     except Exception:
         e.ok = False
     return e

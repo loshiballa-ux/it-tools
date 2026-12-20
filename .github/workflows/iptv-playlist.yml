@@ -7,6 +7,8 @@ on:
   push:
     paths:
       - 'iptv/filter_playlist.py'
+      - 'iptv/build_playlist.py'
+      - 'iptv/config.json'
       - 'iptv/channels.txt'
       - 'iptv/blocklist.txt'
       - '.github/workflows/iptv-playlist.yml'
@@ -21,6 +23,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
@@ -30,15 +33,15 @@ jobs:
 
       - name: Test streams and build playlists
         run: |
-          # for websites like iptv.app (https + allowed in browsers)
-          python3 iptv/filter_playlist.py --web --out iptv/albanian-best.m3u
-          # for TV/phone apps (VLC, TiviMate, IPTV Smarters...) which can play every stream
+          # main playlist: sports, news, movies, free TV and Albanian (settings in iptv/config.json)
+          python3 iptv/build_playlist.py --out iptv/my-tv.m3u
+          # the small Albanian-only playlist (settings in iptv/channels.txt)
           python3 iptv/filter_playlist.py --out iptv/albanian-tv.m3u
 
       - name: Commit playlist if it changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add iptv/albanian-best.m3u iptv/albanian-tv.m3u
+          git add iptv/my-tv.m3u iptv/albanian-tv.m3u
           git diff --cached --quiet || git commit -m "chore(iptv): update playlist"
           git push
