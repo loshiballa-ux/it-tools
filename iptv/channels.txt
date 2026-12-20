@@ -1,0 +1,38 @@
+# Your favourite channels, one per line, in the order you want them.
+# Only these will be kept. Delete every line (or this file) to keep ALL working channels.
+# Names are matched loosely: "RTSH 1", "rtsh1" and "RTSH 1 (1080p)" are the same.
+
+# Albania - public
+RTSH 1
+RTSH 2
+RTSH 24
+RTSH Shqip
+RTSH Sport
+
+# Albania - news
+Top Channel
+Klan
+Vizion Plus
+A2 CNN
+News 24 Albania
+Ora News
+Report TV
+Syri
+Euronews Albania
+Panorama TV
+
+# Kosovo
+RTK 1
+RTK 2
+RTK 3
+Kohavision
+RTV21
+T7
+
+# Kids / music
+Cufo
+Bang Bang
+Tring Tring
+TV Arbëria 3 Fëmijë
+AlbKanale Music TV
+TV Arbëria 4 Muzikë

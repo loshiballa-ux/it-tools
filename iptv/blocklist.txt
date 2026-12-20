@@ -1,0 +1,3 @@
+# Channels you never want, one per line (used even when channels.txt is empty).
+# Example:
+# TV Johaniter
