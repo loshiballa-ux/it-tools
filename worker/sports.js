@@ -410,12 +410,65 @@ export const otherDay = (ctx, key, d8) => cached(`o/${key}/${d8}`, 45, ctx, asyn
 // Leagues ESPN does not cover (Albania, Croatia, Serbia) come from TheSportsDB (free test key): next + last events.
 const TSDB_KEYS = Object.keys(LEAGUES).filter(k => LEAGUES[k].tsdb);
 // kind: 'next' (upcoming 15) or 'past' (last 15). Each is cached on its own, so a day range that is only in the future costs half the requests.
+// The free key allows about 30 requests a minute, and LIVE reads every league: so a copy stays fresh for 30 minutes, the last good copy
+// is kept for a day and served when the budget is used up or TheSportsDB refuses (429), and after a refusal we wait 90 seconds.
+const TS_FRESH = 1800;
+const TS_KEEP = 86400;
+let tsCoolUntil = 0;
+const tsCalls = [];
+function tsBudget() {
+  const now = Date.now();
+  while (tsCalls.length && now - tsCalls[0] > 60000) {
+    tsCalls.shift();
+  }
+  if (now < tsCoolUntil || tsCalls.length >= 20) {
+    return false;
+  }
+  tsCalls.push(now);
+  return true;
+}
+async function cacheGet(key) {
+  if (typeof caches === 'undefined') {
+    return null;
+  }
+  const hit = await caches.default.match(new Request(`https://dekrozo.com/__sports/${key}`));
+  return hit ? hit.json() : null;
+}
+function cachePut(ctx, key, val, ttl) {
+  if (typeof caches !== 'undefined') {
+    ctx.waitUntil(caches.default.put(new Request(`https://dekrozo.com/__sports/${key}`), new Response(JSON.stringify(val), { headers: { 'content-type': 'application/json', 'cache-control': `public, max-age=${ttl}` } })));
+  }
+}
 async function tsdbLeague(ctx, key, kind = 'next') {
   const L = LEAGUES[key];
-  return cached(`ts/${kind}/${key}`, 600, ctx, async () => {
+  const k = `${kind}/${key}`;
+  const fresh = await cacheGet(`ts/${k}`);
+  if (fresh) {
+    return fresh;
+  }
+  const stale = await cacheGet(`tsk/${k}`);
+  if (!tsBudget()) {
+    if (stale) {
+      return stale;
+    }
+    throw new Error('upstream_busy');
+  }
+  try {
     const data = await upstream(`https://www.thesportsdb.com/api/v1/json/123/events${kind === 'past' ? 'past' : 'next'}league.php?id=${L.tsdb}`);
-    return normalizeTsdb(data).map(m => ({ ...m, id: `t${m.id}`, league: L.name, lid: key, country: L.c, pr: Math.max(0, PRIORITY.indexOf(key)) }));
-  });
+    const val = normalizeTsdb(data).map(m => ({ ...m, id: `t${m.id}`, league: L.name, lid: key, country: L.c, pr: Math.max(0, PRIORITY.indexOf(key)) }));
+    cachePut(ctx, `ts/${k}`, val, TS_FRESH);
+    cachePut(ctx, `tsk/${k}`, val, TS_KEEP);
+    return val;
+  }
+  catch (e) {
+    if (/429/.test(String(e?.message || e))) {
+      tsCoolUntil = Date.now() + 90000;
+    }
+    if (stale) {
+      return stale;
+    }
+    throw e;
+  }
 }
 
 // Health of each match source, for the public status page. Reuses the same caches as the pages, so it costs almost nothing.
