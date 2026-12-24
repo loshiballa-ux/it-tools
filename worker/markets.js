@@ -295,6 +295,13 @@ async function history(ctx, src, h) {
   return null;
 }
 
+// Health of both market sources, for the public status page
+export async function marketsHealth(ctx) {
+  const [pm, ks] = await Promise.allSettled([polyList(ctx), kalshiList(ctx)]);
+  const st = (r, k) => (r.status === 'fulfilled' ? { ok: true, n: r.value.length } : { ok: false, error: String(r.reason?.message || r.reason || lastErr[k] || 'error').slice(0, 100) });
+  return { polymarket: st(pm, 'pm'), kalshi: st(ks, 'ks') };
+}
+
 export async function handleMarkets(request, env, ctx, session, json, pathname) {
   // public status check (no market data): can the worker reach both sources?
   if (pathname === '/api/markets/health') {

@@ -4,13 +4,6 @@ const isCI = !!process.env.CI;
 const baseUrl = process.env.BASE_URL || 'http://localhost:5050';
 const useWebServer = process.env.NO_WEB_SERVER !== 'true';
 
-// Tool folders that are kept in the code but are not part of the Dekrozo site (not in src/tools/index.ts):
-// their pages answer "Page not found", so their upstream tests cannot apply.
-const NOT_ON_SITE = [
-  'http-status-codes', 'iban-validator-and-parser', 'ipv4-range-expander', 'json-to-toml', 'list-converter',
-  'mac-address-generator', 'numeronym-generator', 'pdf-signature-checker', 'phone-parser-and-formatter',
-  'text-to-binary', 'text-to-unicode', 'toml-to-json', 'toml-to-yaml', 'yaml-to-toml',
-];
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -18,7 +11,6 @@ const NOT_ON_SITE = [
 export default defineConfig({
   testDir: './src',
   testMatch: /\.e2e\.(spec\.)?ts$/,
-  testIgnore: NOT_ON_SITE.map(name => `**/tools/${name}/**`),
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */

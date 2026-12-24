@@ -3,6 +3,11 @@ import { ref } from 'vue';
 
 export interface Me { firstName: string; lastName: string; email: string; phone: string; created: number; hasPassword: boolean; admin: boolean }
 export const me = ref<Me | null>(null);
+// Pages that people without an account may open (the worker serves them too); there they browse as a visitor
+export const PUBLIC_PATHS = ['/sports', '/markets', '/learn', '/status'];
+export const isPublicPath = (p: string) => PUBLIC_PATHS.includes(p.replace(/\/+$/, '') || '/');
+// true once the server said "not signed in" on a public page
+export const visitor = ref(false);
 let loading: Promise<void> | null = null;
 export function loadMe(force = false) {
   if (loading && !force) {
@@ -12,6 +17,10 @@ export function loadMe(force = false) {
     try {
       const r = await fetch('/api/profile');
       if (r.status === 401) {
+        if (isPublicPath(location.pathname)) {
+          visitor.value = true;
+          return;
+        }
         location.href = '/';
         return;
       }

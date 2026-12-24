@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
+import { visitor } from '../utils/dk-account';
 import { clearSlip, deposit, eur, pickText, placeBet, refreshWallet, removeLeg, slip, slipOpen, totalOdds, wallet, wantBetsTab } from '../utils/dk-bets';
 import DkIcon from './DkIcon.vue';
 
@@ -118,13 +119,14 @@ onMounted(() => {
             <span>{{ T('Kuota totale', 'Total odds') }} <b>{{ totalOdds.toFixed(2) }}</b></span>
             <span>{{ T('Fitimi i mundshëm', 'Potential win') }} <b class="g">{{ eur(win) }}</b></span>
           </div>
-          <div v-if="!enough" class="sl-top">
+          <div v-if="!enough && !visitor" class="sl-top">
             <span>{{ T('Shto para virtuale falas:', 'Add free play money:') }}</span>
             <button v-for="v in [100, 500, 1000]" :key="v" type="button" @click="topUp(v)">
               +€{{ v }}
             </button>
           </div>
-          <button type="button" class="sl-go" :disabled="busy || !slip.length || stakeN < 1 || !enough" @click="place">
+          <DkJoin v-if="visitor" small :why="T('Kuponi yt ruhet. Krijo llogari falas dhe vendose me €10,000 virtuale.', 'Your slip is kept. Create a free account and place it with €10,000 in play money.')" />
+          <button v-else type="button" class="sl-go" :disabled="busy || !slip.length || stakeN < 1 || !enough" @click="place">
             {{ busy ? T('Po vendoset…', 'Placing…') : T(`Vendos bastin · ${eur(Math.round(stakeN * 100))}`, `Place bet · ${eur(Math.round(stakeN * 100))}`) }}
           </button>
           <button type="button" class="sl-clear" @click="clearSlip">
