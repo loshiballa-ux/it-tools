@@ -86,9 +86,9 @@ const ALL: [string, string, string][] = [
   ['ucl', 'Champions League', 'Europe'], ['uel', 'Europa League', 'Europe'], ['uecl', 'Conference League', 'Europe'], ['friendlies', 'International Friendlies', 'World'],
   ['libertadores', 'Copa Libertadores', 'South America'], ['brazil', 'Brasileirão', 'Brazil'], ['argentina', 'Liga Argentina', 'Argentina'], ['mexico', 'Liga MX', 'Mexico'],
   ['mls', 'MLS', 'USA'], ['saudi', 'Saudi Pro League', 'Saudi Arabia'], ['japan', 'J1 League', 'Japan'], ['australia', 'A-League', 'Australia'],
-  ['nba', 'NBA', 'Basketball'], ['nfl', 'NFL', 'American football'], ['nhl', 'NHL', 'Ice hockey'],
+  ['nba', 'NBA', 'Basketball'], ['ncaab', 'NCAA Basketball', 'Basketball'], ['nfl', 'NFL', 'American football'], ['cfb', 'College Football', 'American football'], ['nhl', 'NHL', 'Ice hockey'],
 ];
-const NON_FOOTBALL = ['nba', 'nfl', 'nhl'];
+const NON_FOOTBALL = ['nba', 'ncaab', 'nfl', 'cfb', 'nhl'];
 const FEATURED = ['premier', 'laliga', 'seriea', 'bundesliga', 'ligue1', 'ucl', 'uel', 'albania', 'nba'];
 const featured = computed(() => FEATURED.map(id => [id, ALL.find(l => l[0] === id)?.[1] || id] as [string, string]));
 const grouped = computed(() => {
@@ -147,6 +147,7 @@ async function loadLiveCount() {
 }
 const day = ref(qMatch && qDate ? new Date(`${qDate.slice(0, 4)}-${qDate.slice(4, 6)}-${qDate.slice(6, 8)}T12:00:00`) : new Date());
 const span = ref<1 | 3 | 7>(1);
+const autoSpan = ref(false); // true once an empty day was widened to the next 7 days
 const matches = ref<Match[]>([]);
 const articles = ref<Article[]>([]);
 const rows = ref<Row[]>([]);
@@ -158,6 +159,8 @@ const liveOnly = ref(false);
 let timer: ReturnType<typeof setInterval> | undefined;
 
 const dateKey = computed(() => `${day.value.getFullYear()}${String(day.value.getMonth() + 1).padStart(2, '0')}${String(day.value.getDate()).padStart(2, '0')}`);
+const key8 = (d: Date) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+const todayKey = () => key8(new Date());
 const dateLabel = computed(() => day.value.toLocaleDateString(locale.value === 'en' ? 'en-GB' : 'sq-AL', { weekday: 'long', day: 'numeric', month: 'long' }));
 const isToday = computed(() => day.value.toDateString() === new Date().toDateString());
 const live = computed(() => matches.value.some(m => m.state === 'in'));
@@ -195,6 +198,12 @@ async function load(silent = false) {
     const data = await res.json() as { matches?: Match[]; articles?: Article[]; rows?: Row[] };
     if (tab.value === 'scores') {
       matches.value = data.matches || [];
+      // Quiet day (holidays, international break): show the coming days instead of an empty page
+      if (!matches.value.length && span.value === 1 && !autoSpan.value && dateKey.value === todayKey()) {
+        autoSpan.value = true;
+        span.value = 7;
+        return;
+      }
       void openPending();
     }
     else if (tab.value === 'news') {
@@ -568,6 +577,9 @@ onBeforeUnmount(() => {
     </p>
 
     <template v-else-if="tab === 'scores'">
+      <p v-if="autoSpan && span === 7 && shown.length" class="sp-quiet">
+        {{ T('Sot nuk ka ndeshje: po shfaqen ndeshjet e 7 ditëve në vijim.', 'No matches today: showing the next 7 days.') }}
+      </p>
       <p v-if="!shown.length" class="sp-msg">
         {{ T('Nuk ka ndeshje për këtë filtër. Provo "7 ditë" ose "Të gjitha ligat".', 'No matches for this filter. Try "7 days" or "All leagues".') }}
       </p>
@@ -995,6 +1007,8 @@ onBeforeUnmount(() => {
 .sp-odds em { display: block; font-style: normal; font-size: 11px; opacity: 0.6; }
 .sp-odds small { display: block; font-size: 11px; opacity: 0.65; font-weight: 600; }
 .sp-live-note { font-size: 12.5px; margin: 8px 0; opacity: 0.85; }
+.sp-quiet { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; font-size: 13px; background: rgba(18, 145, 107, 0.1); color: #0c7a5a; }
+.dark .sp-quiet { color: #6fd3ae; }
 .sp-gt { display: block; margin: 28px auto 8px; border: 1px dashed rgba(148, 163, 184, 0.9); opacity: .8; border-radius: 999px; padding: 6px 14px; font-weight: 700; font-size: 13px; cursor: pointer; color: inherit; background: transparent; }
 .sp-ro { font-size: 11px; opacity: 0.7; margin: 4px 0 0; }
 .sp-live { color: #c62828 !important; font-weight: 900 !important; }
