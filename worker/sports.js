@@ -412,6 +412,15 @@ const TSDB_KEYS = Object.keys(LEAGUES).filter(k => LEAGUES[k].tsdb);
 // kind: 'next' (upcoming 15) or 'past' (last 15). Each is cached on its own, so a day range that is only in the future costs half the requests.
 // The free key allows about 30 requests a minute, and LIVE reads every league: so a copy stays fresh for 30 minutes, the last good copy
 // is kept for a day and served when the budget is used up or TheSportsDB refuses (429), and after a refusal we wait 90 seconds.
+// The free public key "123" is shared by everyone, and TheSportsDB limits it hard for Cloudflare's addresses.
+// With a personal key (secret TSDB_KEY in Cloudflare) the limit is the account's own.
+let tsKey = '123';
+export function useTsdbKey(k) {
+  const clean = String(k || '').replace(/\W/g, '');
+  if (clean) {
+    tsKey = clean;
+  }
+}
 const TS_FRESH = 1800;
 const TS_KEEP = 86400;
 let tsCoolUntil = 0;
@@ -421,7 +430,7 @@ function tsBudget() {
   while (tsCalls.length && now - tsCalls[0] > 60000) {
     tsCalls.shift();
   }
-  if (now < tsCoolUntil || tsCalls.length >= 20) {
+  if (now < tsCoolUntil || tsCalls.length >= (tsKey === '123' ? 20 : 90)) {
     return false;
   }
   tsCalls.push(now);
@@ -454,7 +463,7 @@ async function tsdbLeague(ctx, key, kind = 'next') {
     throw new Error('upstream_busy');
   }
   try {
-    const data = await upstream(`https://www.thesportsdb.com/api/v1/json/123/events${kind === 'past' ? 'past' : 'next'}league.php?id=${L.tsdb}`);
+    const data = await upstream(`https://www.thesportsdb.com/api/v1/json/${tsKey}/events${kind === 'past' ? 'past' : 'next'}league.php?id=${L.tsdb}`);
     const val = normalizeTsdb(data).map(m => ({ ...m, id: `t${m.id}`, league: L.name, lid: key, country: L.c, pr: Math.max(0, PRIORITY.indexOf(key)) }));
     cachePut(ctx, `ts/${k}`, val, TS_FRESH);
     cachePut(ctx, `tsk/${k}`, val, TS_KEEP);

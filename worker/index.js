@@ -7,7 +7,7 @@ import { handleChat } from './chat.js';
 import { handleData } from './data.js';
 import { handleBets, handleBook, handleCombo, settleAll } from './bets.js';
 import { LEGAL, LEGAL_PAGES, MANIFEST, ICON192, ICON512, APPLE_ICON } from './pwa.js';
-import { handleLive, handleMatch, handlePredict, handleSports, sportsHealth } from './sports.js';
+import { handleLive, handleMatch, handlePredict, handleSports, sportsHealth, useTsdbKey } from './sports.js';
 import WIDGET from './chatwidget.js';
 import COOKIES from './cookies.js';
 import { handleLab } from './lab.js';
@@ -492,6 +492,7 @@ export default {
   },
 
   async fetch(request, env, ctx) {
+    useTsdbKey(env.TSDB_KEY);
     const { pathname } = new URL(request.url);
     if (pathname.startsWith('/api/')) {
       return handleApi(request, env, ctx, pathname);
