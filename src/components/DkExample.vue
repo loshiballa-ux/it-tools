@@ -42,25 +42,25 @@ function clear() {
   max-width: 600px;
 }
 .dk-ex-btn {
-  border: 1.5px solid rgba(134, 187, 160, 0.7);
+  border: 1.5px solid rgba(148, 163, 184, 0.7);
   border-radius: 12px;
   padding: 9px 16px;
   font-size: 14px;
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
-  color: #2f4a3c;
-  background: linear-gradient(180deg, #ffffff, #e3efe7);
-  box-shadow: 0 1px 0 #fff inset, 0 3px 0 #a9cdb8, 0 8px 12px rgba(47, 74, 60, 0.12);
+  color: #273852;
+  background: #fff;
+  box-shadow: 0 1px 0 #fff inset, 0 8px 12px rgba(15, 23, 42, 0.12);
   transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 .dk-ex-main {
   color: #fff;
-  border-color: #2f4a3c;
-  background: linear-gradient(180deg, #4d6f5d, #2f4a3c);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 3px 0 #1f3329, 0 8px 12px rgba(31, 51, 41, 0.3);
+  border-color: #273852;
+  background: linear-gradient(180deg, #455978, #273852);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 8px 12px rgba(15, 23, 42, 0.3);
 }
 .dk-ex-btn:hover { transform: translateY(-2px); }
 .dk-ex-btn:active { transform: translateY(2px); box-shadow: none; }
-.dark .dk-ex-btn:not(.dk-ex-main) { color: #d9eee2; background: linear-gradient(180deg, #3b4f44, #2a3a32); box-shadow: 0 3px 0 #1c2822; }
+.dark .dk-ex-btn:not(.dk-ex-main) { color: #dae2ed; background: linear-gradient(180deg, #364254, #26303e); box-shadow: none; }
 </style>

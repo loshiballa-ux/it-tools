@@ -123,14 +123,14 @@ onBeforeUnmount(() => clearInterval(timer));
 .lv-pulse { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #e53935; box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.6); animation: lvp 1.5s infinite; }
 @keyframes lvp { 70% { box-shadow: 0 0 0 9px rgba(229, 57, 53, 0); } 100% { box-shadow: 0 0 0 0 rgba(229, 57, 53, 0); } }
 .lv-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px; }
-.lv-chips button { flex: none; border: 1.5px solid rgba(134, 187, 160, 0.7); background: #fff; color: #2f4a3c; border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: 13px; cursor: pointer; }
+.lv-chips button { flex: none; border: 1.5px solid rgba(148, 163, 184, 0.7); background: #fff; color: #273852; border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: 13px; cursor: pointer; }
 .lv-chips button.on { background: #c62828; border-color: #c62828; color: #fff; }
 .lv-chips span { opacity: 0.7; margin-left: 2px; }
-.lv-q { width: 100%; box-sizing: border-box; border: 1.5px solid rgba(134, 187, 160, 0.8); border-radius: 12px; padding: 9px 12px; font-size: 16px; margin-bottom: 10px; background: #fff; color: #1f2d26; }
+.lv-q { width: 100%; box-sizing: border-box; border: 1.5px solid rgba(148, 163, 184, 0.8); border-radius: 12px; padding: 9px 12px; font-size: 16px; margin-bottom: 10px; background: #fff; color: #1c2430; }
 .lv-g h4 { margin: 14px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.03em; opacity: 0.8; display: flex; gap: 6px; }
 .lv-g h4 span { margin-left: auto; opacity: 0.6; }
 .lv-m { display: flex; gap: 10px; align-items: center; padding: 10px; margin-bottom: 6px; border-radius: 14px; background: #fff; border: 1.5px solid rgba(229, 57, 53, 0.25); }
-.dark .lv-m, .dark .lv-chips button:not(.on) { background: #2a3a32; color: #e3f1e9; }
+.dark .lv-m, .dark .lv-chips button:not(.on) { background: #26303e; color: #e4e9f0; }
 .lv-m.click { cursor: pointer; }
 .lv-min { flex: none; min-width: 52px; text-align: center; font-weight: 900; font-size: 12px; color: #c62828; background: rgba(229, 57, 53, 0.1); border-radius: 8px; padding: 6px 4px; }
 .lv-t { flex: 1; min-width: 0; }

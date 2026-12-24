@@ -62,10 +62,10 @@ onMounted(load);
 
 <style scoped>
 .bd-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
-.bd-tabs button { flex: 1; border: 1.5px solid rgba(134, 187, 160, 0.7); border-radius: 12px; padding: 8px 4px; font-weight: 800; cursor: pointer; background: #fff; color: #2f4a3c; }
-.bd-tabs button.on { background: #2f4a3c; color: #fff; }
-.bd-r { display: flex; align-items: center; gap: 10px; padding: 10px; margin-bottom: 6px; border-radius: 14px; background: #fff; border: 1.5px solid rgba(134, 187, 160, 0.5); }
-.dark .bd-r { background: #2a3a32; }
+.bd-tabs button { flex: 1; border: 1.5px solid rgba(148, 163, 184, 0.7); border-radius: 12px; padding: 8px 4px; font-weight: 800; cursor: pointer; background: #fff; color: #273852; }
+.bd-tabs button.on { background: #273852; color: #fff; }
+.bd-r { display: flex; align-items: center; gap: 10px; padding: 10px; margin-bottom: 6px; border-radius: 14px; background: #fff; border: 1.5px solid rgba(148, 163, 184, 0.5); }
+.dark .bd-r { background: #26303e; }
 .bd-r.me { border-color: #e0b84a; background: #fff6dd; color: #3a2d06; }
 .bd-r i { font-style: normal; font-weight: 900; width: 28px; text-align: center; }
 .bd-r i.md { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 12px; color: #fff; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.15); }
@@ -75,7 +75,7 @@ onMounted(load);
 .bd-r > div { flex: 1; min-width: 0; }
 .bd-r small { display: block; opacity: 0.7; font-size: 11px; }
 .bd-r span { font-weight: 900; }
-.up { color: #1f9d55; }
+.up { color: #12916b; }
 .dn { color: #d64545; }
 .bd-n { font-size: 12px; opacity: 0.75; line-height: 1.4; }
 </style>

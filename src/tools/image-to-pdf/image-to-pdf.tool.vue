@@ -174,7 +174,7 @@ onBeforeUnmount(() => images.value.forEach(i => URL.revokeObjectURL(i.url)));
 </template>
 
 <style scoped>
-.dk-img { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(134, 187, 160, 0.3); }
+.dk-img { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.3); }
 .dk-thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; background: #fff; }
 .dk-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dk-btn { padding: 9px 14px; }

@@ -202,46 +202,46 @@ onBeforeUnmount(() => clearInterval(timer));
 <style scoped>
 .bt-rg { font-size: 11.5px; opacity: 0.75; line-height: 1.4; margin: 0 0 12px; }
 .bt-sub { display: flex; gap: 6px; margin-bottom: 12px; }
-.bt-sub button { flex: 1; border: 1.5px solid rgba(134, 187, 160, 0.7); border-radius: 12px; padding: 8px 4px; font-weight: 800; font-size: 13px; cursor: pointer; background: #fff; color: #2f4a3c; }
-.bt-sub button.on { background: #2f4a3c; color: #fff; }
-.dark .bt-sub button:not(.on) { background: #2a3a32; color: #d9eee2; }
+.bt-sub button { flex: 1; border: 1.5px solid rgba(148, 163, 184, 0.7); border-radius: 12px; padding: 8px 4px; font-weight: 800; font-size: 13px; cursor: pointer; background: #fff; color: #273852; }
+.bt-sub button.on { background: #273852; color: #fff; }
+.dark .bt-sub button:not(.on) { background: #26303e; color: #dae2ed; }
 .bt-co { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
-.bt-co button { align-self: flex-start; border: 1.5px solid #b57a12; border-radius: 999px; padding: 7px 14px; font-weight: 900; cursor: pointer; background: linear-gradient(180deg, #f5c04a, #e09b1c); color: #3a2600; box-shadow: 0 3px 0 #94610c; }
+.bt-co button { align-self: flex-start; border: 1.5px solid #b57a12; border-radius: 999px; padding: 7px 14px; font-weight: 900; cursor: pointer; background: linear-gradient(180deg, #f5c04a, #e09b1c); color: #3a2600; box-shadow: none; }
 .bt-co button:disabled { opacity: 0.5; }
 .bt-co small { opacity: 0.75; font-size: 11px; line-height: 1.35; }
-.bt-co small.ok { color: #1f7a45; font-weight: 700; opacity: 1; }
+.bt-co small.ok { color: #0c7a5a; font-weight: 700; opacity: 1; }
 .bt-t.cashed { background: #fff6dd; border-color: #e0b84a; color: #4a3a0c; }
 .bt-t.cashed .bt-st { background: #e09b1c; color: #fff; }
-.bt-card { border-radius: 20px; padding: 16px; background: linear-gradient(160deg, #fff, #e6f1ea); border: 1.5px solid rgba(134, 187, 160, 0.6); box-shadow: 0 6px 0 #a9cdb8, 0 14px 30px rgba(47, 74, 60, 0.12); margin-bottom: 16px; }
-.dark .bt-card { background: linear-gradient(160deg, #33463c, #26352d); border-color: #4d6f5d; box-shadow: 0 6px 0 #1c2822; }
-.bt-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #2f4a3c; color: #fff; }
+.bt-card { border-radius: 20px; padding: 16px; background: #fff; border: 1.5px solid rgba(148, 163, 184, 0.6); box-shadow: 0 14px 30px rgba(15, 23, 42, 0.12); margin-bottom: 16px; }
+.dark .bt-card { background: linear-gradient(160deg, #2e3a4b, #222b39); border-color: #455978; box-shadow: none; }
+.bt-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: #273852; color: #fff; }
 .bt-bal { margin: 10px 0 6px; }
 .bt-bal small { display: block; opacity: 0.7; }
 .bt-bal b { font-size: 38px; font-weight: 900; letter-spacing: -1px; }
 .bt-stat { display: flex; gap: 14px; font-size: 14px; flex-wrap: wrap; }
-.bt-stat .w b { color: #1f9d55; }
+.bt-stat .w b { color: #12916b; }
 .bt-stat .l b { color: #d64545; }
 .bt-q { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
-.bt-q button, .bt-c button { border: 1.5px solid #4d6f5d; border-radius: 999px; padding: 8px 14px; font-weight: 800; cursor: pointer; background: linear-gradient(180deg, #4d6f5d, #2f4a3c); color: #fff; box-shadow: 0 3px 0 #1f3329; }
+.bt-q button, .bt-c button { border: 1.5px solid #455978; border-radius: 999px; padding: 8px 14px; font-weight: 800; cursor: pointer; background: linear-gradient(180deg, #455978, #273852); color: #fff; box-shadow: none; }
 .bt-q button:disabled, .bt-c button:disabled { opacity: 0.45; cursor: not-allowed; }
 .bt-c { display: flex; gap: 8px; margin-top: 10px; }
-.bt-c input { flex: 1; min-width: 0; border: 1.5px solid rgba(134, 187, 160, 0.8); border-radius: 12px; padding: 9px 12px; font-size: 16px; background: #fff; color: #1f2d26; }
+.bt-c input { flex: 1; min-width: 0; border: 1.5px solid rgba(148, 163, 184, 0.8); border-radius: 12px; padding: 9px 12px; font-size: 16px; background: #fff; color: #1c2430; }
 .bt-hint { font-size: 12px; opacity: 0.7; margin: 8px 0 0; }
-.bt-msg { font-size: 14px; margin: 8px 0 0; color: #1f7a45; font-weight: 700; }
+.bt-msg { font-size: 14px; margin: 8px 0 0; color: #0c7a5a; font-weight: 700; }
 .bt-msg.err { color: #c0392b; }
 .bt-empty { opacity: 0.75; text-align: center; padding: 20px 8px; }
-.bt-t { border-radius: 18px; padding: 12px; margin-bottom: 12px; background: #fff; border: 2px solid rgba(134, 187, 160, 0.5); }
-.dark .bt-t { background: #2a3a32; }
-.bt-t.won { background: linear-gradient(160deg, #d6f5df, #aee8c2); border-color: #1f9d55; box-shadow: 0 0 0 3px rgba(31, 157, 85, 0.18); color: #0f3d22; }
-.bt-t.won .bt-st { background: #1f9d55; color: #fff; }
+.bt-t { border-radius: 18px; padding: 12px; margin-bottom: 12px; background: #fff; border: 2px solid rgba(148, 163, 184, 0.5); }
+.dark .bt-t { background: #26303e; }
+.bt-t.won { background: linear-gradient(160deg, #d6f5df, #aee8c2); border-color: #12916b; box-shadow: 0 0 0 3px rgba(18, 145, 107, 0.18); color: #0b3d30; }
+.bt-t.won .bt-st { background: #12916b; color: #fff; }
 .bt-t.lost { background: #fdecec; border-color: #e3a3a3; color: #5a1f1f; }
 .bt-t.lost .bt-st { background: #d64545; color: #fff; }
-.bt-t.void { background: #eef0ef; border-color: #b9c2bd; color: #3c4540; }
+.bt-t.void { background: #eeeff0; border-color: #b9bdc2; color: #3c4045; }
 .bt-th { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-.bt-st { font-size: 11px; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: rgba(134, 187, 160, 0.35); }
+.bt-st { font-size: 11px; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: rgba(148, 163, 184, 0.35); }
 .bt-l { display: flex; gap: 10px; align-items: center; padding: 7px 0; border-top: 1px dashed rgba(0, 0, 0, 0.15); }
 .bt-l i { font-style: normal; font-weight: 900; width: 22px; text-align: center; }
-.bt-l.won i { color: #1f9d55; }
+.bt-l.won i { color: #12916b; }
 .bt-l.lost i { color: #d64545; }
 .bt-l > div { flex: 1; min-width: 0; }
 .bt-m { font-weight: 700; font-size: 14px; }

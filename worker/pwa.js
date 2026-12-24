@@ -6,8 +6,8 @@ export const MANIFEST = JSON.stringify({
   start_url: '/sports',
   scope: '/',
   display: 'standalone',
-  background_color: '#2f4a3c',
-  theme_color: '#2f4a3c',
+  background_color: '#273852',
+  theme_color: '#273852',
   lang: 'sq',
   icons: [
     { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
@@ -163,17 +163,17 @@ export function LEGAL(page, lang) {
   const L = (a, b) => (en ? b : a);
   const body = p.blocks.map(([h, t]) => `<h2>${esc(Array.isArray(h) ? h[en] : en ? (H_EN[h] || h) : h)}</h2><p>${esc(t[en])}</p>`).join('');
   const links = [['help', 'Ndihmë', 'Help'], ['rules', 'Rregullat', 'Rules'], ['terms', 'Kushtet', 'Terms'], ['privacy', 'Privatësia', 'Privacy'], ['responsible', 'Bastja e përgjegjshme', 'Responsible play'], ['contact', 'Kontakt', 'Contact']].map(([k, a, b]) => `<a href="/${k}"${k === page ? ' class="on"' : ''}>${L(a, b)}</a>`).join('');
-  return `<!doctype html><html lang="${en ? 'en' : 'sq'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(p.title[en])} - Dekrozo</title><meta name="robots" content="index"><meta name="theme-color" content="#2f4a3c"><link rel="manifest" href="/manifest.webmanifest"><style>
-body{margin:0;font-family:"Segoe UI",-apple-system,Arial,sans-serif;background:#f6f8f4;color:#25322b;line-height:1.65}
+  return `<!doctype html><html lang="${en ? 'en' : 'sq'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(p.title[en])} - Dekrozo</title><meta name="robots" content="index"><meta name="theme-color" content="#273852"><link rel="manifest" href="/manifest.webmanifest"><style>
+body{margin:0;font-family:"Segoe UI",-apple-system,Arial,sans-serif;background:#f4f6f8;color:#222a35;line-height:1.65}
 .w{max-width:720px;margin:0 auto;padding:22px 18px 60px}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.logo{font-weight:800;letter-spacing:5px;color:#25322b;text-decoration:none}
-nav a{display:inline-block;margin:4px 6px 0 0;padding:7px 13px;border-radius:999px;background:#e7efe6;color:#25322b;text-decoration:none;font-weight:700;font-size:13px}
-nav a.on{background:#86bba0}
+.logo{font-weight:800;letter-spacing:5px;color:#222a35;text-decoration:none}
+nav a{display:inline-block;margin:4px 6px 0 0;padding:7px 13px;border-radius:999px;background:#e6eaef;color:#222a35;text-decoration:none;font-weight:700;font-size:13px}
+nav a.on{background:#6fc4a4}
 h1{font-size:clamp(28px,6vw,40px);margin:22px 0 6px;letter-spacing:-1px}
 h2{font-size:19px;margin:26px 0 6px}
-p{margin:0;color:#46574d}
-.lang a{font-weight:800;color:#25322b;margin-left:8px}
-footer{margin-top:40px;color:#64746a;font-size:13px}
+p{margin:0;color:#424c5b}
+.lang a{font-weight:800;color:#222a35;margin-left:8px}
+footer{margin-top:40px;color:#656b73;font-size:13px}
 </style></head><body><div class="w"><div class="top"><a class="logo" href="/">DEKROZO</a><div class="lang"><a href="/${page}?lang=sq" onclick="document.cookie='dk_lang=sq;path=/;max-age=31536000';location.href='/${page}'">SQ</a><a href="/${page}?lang=en" onclick="document.cookie='dk_lang=en;path=/;max-age=31536000';location.href='/${page}'">EN</a></div></div><nav>${links}</nav><h1>${esc(p.title[en])}</h1>${body}<footer>${L('Përditësuar: dhjetor 2026. Kontakt: support@dekrozo.com', 'Updated: December 2026. Contact: support@dekrozo.com')}</footer></div><script src="/dk-cookies.js" defer></script></body></html>`;
 }

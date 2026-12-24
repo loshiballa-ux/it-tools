@@ -174,9 +174,9 @@ const faq = computed(() => [
   gap: 6px;
   padding: 20px;
   border-radius: 24px;
-  background: linear-gradient(180deg, #fff, #eef5f0);
-  border: 1px solid rgba(134, 187, 160, 0.4);
-  box-shadow: 0 1px 0 #fff inset, 0 5px 0 #cfe3d6, 0 14px 22px rgba(47, 74, 60, 0.1);
+  background: #fff;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  box-shadow: 0 1px 0 #fff inset, 0 14px 22px rgba(15, 23, 42, 0.1);
 }
 .hm-step span {
   width: 38px;
@@ -186,7 +186,7 @@ const faq = computed(() => [
   border-radius: 12px;
   color: #fff;
   font-weight: 800;
-  background: linear-gradient(145deg, #4f8f72, #2f4a3c);
+  background: linear-gradient(145deg, #12916b, #273852);
 }
 .hm-w i {
   font-style: normal;
@@ -201,8 +201,8 @@ const faq = computed(() => [
   margin-bottom: 10px;
   padding: 14px 18px;
   border-radius: 18px;
-  background: rgba(134, 187, 160, 0.12);
-  border: 1px solid rgba(134, 187, 160, 0.35);
+  background: rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.35);
 }
 .hm-faq summary {
   cursor: pointer;
@@ -223,8 +223,8 @@ const faq = computed(() => [
   padding: 28px;
   border-radius: 30px;
   color: #fff;
-  background: linear-gradient(135deg, #2f4a3c, #4f8f72);
-  box-shadow: 0 22px 44px rgba(47, 74, 60, 0.3);
+  background: linear-gradient(135deg, #273852, #12916b);
+  box-shadow: 0 22px 44px rgba(15, 23, 42, 0.3);
 }
 .hm-cta h2 {
   margin: 0 0 4px;
@@ -247,9 +247,9 @@ const faq = computed(() => [
   font-weight: 700;
   padding: 13px 20px;
   border-radius: 16px;
-  color: #2f4a3c;
+  color: #273852;
   background: linear-gradient(180deg, #fbefd6, #f2e2c6);
-  box-shadow: 0 4px 0 #c9b384, 0 12px 20px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25);
 }
 .hm-g {
   color: #fff;

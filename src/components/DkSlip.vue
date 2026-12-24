@@ -145,32 +145,32 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.sl-fab { position: fixed; right: 14px; bottom: calc(18px + var(--dk-nav, 0px)); z-index: 60; border: 0; border-radius: 999px; padding: 14px 20px; font-weight: 800; font-size: 15px; color: #fff; cursor: pointer; background: linear-gradient(180deg, #2fa866, #1f7a45); box-shadow: 0 4px 0 #14502d, 0 12px 28px rgba(0, 0, 0, 0.3); }
-.sl-fab b { background: #fff; color: #1f7a45; border-radius: 999px; padding: 1px 8px; margin: 0 4px; }
-.sl-back { position: fixed; inset: 0; z-index: 70; background: rgba(15, 25, 20, 0.55); display: flex; align-items: flex-end; justify-content: center; }
-.sl-sheet { width: min(560px, 100%); max-height: 92vh; overflow-y: auto; border-radius: 22px 22px 0 0; padding: 16px; background: #f5faf7; color: #1f2d26; box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.35); }
-.dark .sl-sheet { background: #26352d; color: #e6f2ea; }
+.sl-fab { position: fixed; right: 14px; bottom: calc(18px + var(--dk-nav, 0px)); z-index: 60; border: 0; border-radius: 999px; padding: 14px 20px; font-weight: 800; font-size: 15px; color: #fff; cursor: pointer; background: linear-gradient(180deg, #1fa27a, #0c7a5a); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3); }
+.sl-fab b { background: #fff; color: #0c7a5a; border-radius: 999px; padding: 1px 8px; margin: 0 4px; }
+.sl-back { position: fixed; inset: 0; z-index: 70; background: rgba(10, 15, 25, 0.55); display: flex; align-items: flex-end; justify-content: center; }
+.sl-sheet { width: min(560px, 100%); max-height: 92vh; overflow-y: auto; border-radius: 22px 22px 0 0; padding: 16px; background: #f5f7fa; color: #1c2430; box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.35); }
+.dark .sl-sheet { background: #222b39; color: #e7ebf1; }
 .sl-head { display: flex; align-items: center; gap: 10px; }
 .sl-head b { flex: 1; font-size: 18px; }
-.sl-bal { font-weight: 800; background: rgba(134, 187, 160, 0.3); padding: 4px 10px; border-radius: 999px; }
+.sl-bal { font-weight: 800; background: rgba(148, 163, 184, 0.3); padding: 4px 10px; border-radius: 999px; }
 .sl-x { border: 0; background: transparent; font-size: 20px; cursor: pointer; color: inherit; }
 .sl-sim { font-size: 12px; opacity: 0.75; margin: 6px 0 10px; }
 .sl-leg { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px dashed rgba(0, 0, 0, 0.2); }
 .sl-leg > div { flex: 1; min-width: 0; }
 .sl-m { font-weight: 700; font-size: 14px; }
 .sl-leg small { opacity: 0.75; }
-.sl-o { font-weight: 900; background: #2f4a3c; color: #fff; padding: 5px 10px; border-radius: 10px; }
+.sl-o { font-weight: 900; background: #273852; color: #fff; padding: 5px 10px; border-radius: 10px; }
 .sl-r { border: 0; background: transparent; cursor: pointer; font-size: 16px; color: #c0392b; }
 .sl-st { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; font-weight: 700; }
-.sl-st input { width: 130px; text-align: right; border: 1.5px solid #86bba0; border-radius: 12px; padding: 9px 12px; font-size: 18px; font-weight: 800; background: #fff; color: #1f2d26; }
+.sl-st input { width: 130px; text-align: right; border: 1.5px solid #7393c0; border-radius: 12px; padding: 9px 12px; font-size: 18px; font-weight: 800; background: #fff; color: #1c2430; }
 .sl-chips, .sl-top { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
-.sl-chips button, .sl-top button { border: 1.5px solid #86bba0; border-radius: 999px; padding: 6px 12px; font-weight: 800; cursor: pointer; background: #fff; color: #2f4a3c; }
+.sl-chips button, .sl-top button { border: 1.5px solid #7393c0; border-radius: 999px; padding: 6px 12px; font-weight: 800; cursor: pointer; background: #fff; color: #273852; }
 .sl-top span { font-size: 13px; }
-.sl-sum { display: flex; justify-content: space-between; margin-top: 14px; padding: 10px 12px; border-radius: 14px; background: rgba(134, 187, 160, 0.25); flex-wrap: wrap; gap: 6px; }
-.sl-sum .g { color: #1f9d55; font-size: 18px; }
-.sl-go { width: 100%; margin-top: 14px; border: 0; border-radius: 16px; padding: 15px; font-size: 17px; font-weight: 900; color: #fff; cursor: pointer; background: linear-gradient(180deg, #2fa866, #1f7a45); box-shadow: 0 4px 0 #14502d; }
+.sl-sum { display: flex; justify-content: space-between; margin-top: 14px; padding: 10px 12px; border-radius: 14px; background: rgba(148, 163, 184, 0.25); flex-wrap: wrap; gap: 6px; }
+.sl-sum .g { color: #12916b; font-size: 18px; }
+.sl-go { width: 100%; margin-top: 14px; border: 0; border-radius: 16px; padding: 15px; font-size: 17px; font-weight: 900; color: #fff; cursor: pointer; background: linear-gradient(180deg, #1fa27a, #0c7a5a); box-shadow: none; }
 .sl-go:disabled { opacity: 0.5; cursor: not-allowed; }
 .sl-clear { display: block; margin: 10px auto 0; border: 0; background: transparent; text-decoration: underline; cursor: pointer; color: inherit; opacity: 0.7; }
-.sl-msg { margin: 10px 0 0; font-weight: 700; color: #1f7a45; }
+.sl-msg { margin: 10px 0 0; font-weight: 700; color: #0c7a5a; }
 .sl-msg.err { color: #c0392b; }
 </style>

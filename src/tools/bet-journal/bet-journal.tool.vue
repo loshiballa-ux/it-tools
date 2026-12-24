@@ -170,7 +170,7 @@ const resultLabel = (r: EntryResult) => ({ won: T('Fitoi', 'Won'), lost: T('Humb
         </div>
       </div>
       <svg v-if="chart" viewBox="0 0 600 160" class="dk-chart" preserveAspectRatio="none" role="img" :aria-label="T('Grafiku i kapitalit', 'Bankroll chart')">
-        <polyline :points="chart" fill="none" stroke="#4f8f72" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+        <polyline :points="chart" fill="none" stroke="#12916b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
       </svg>
     </div>
 
@@ -212,12 +212,12 @@ const resultLabel = (r: EntryResult) => ({ won: T('Fitoi', 'Won'), lost: T('Humb
 </template>
 
 <style scoped>
-.dk-chart { width: 100%; height: 160px; margin-top: 16px; border-radius: 12px; background: rgba(134, 187, 160, 0.12); }
-.dk-entry { display: grid; grid-template-columns: 1fr auto auto auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(134, 187, 160, 0.3); }
+.dk-chart { width: 100%; height: 160px; margin-top: 16px; border-radius: 12px; background: rgba(148, 163, 184, 0.12); }
+.dk-entry { display: grid; grid-template-columns: 1fr auto auto auto; gap: 10px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.3); }
 .dk-entry-main { display: flex; flex-direction: column; min-width: 0; }
 .dk-entry-main b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dk-mini { padding: 7px 8px; font-size: 13px; width: auto; }
-.dk-up { color: #2c8a5b; }
+.dk-up { color: #0f8664; }
 .dk-down { color: #c05a6a; }
 .dk-x { border: 0; background: none; cursor: pointer; font-size: 15px; opacity: 0.6; color: inherit; }
 .dk-x:hover { opacity: 1; }

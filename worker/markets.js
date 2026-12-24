@@ -5,6 +5,7 @@ const PM_DATA = 'https://data-api.polymarket.com';
 const KS = 'https://api.elections.kalshi.com/trade-api/v2';
 const TTL = 5 * 60e3;
 const mem = new Map(); // key -> { t, v }
+const inflight = new Map(); // key -> refresh already running
 const lastErr = {}; // source -> last error text (for /api/markets/health)
 
 async function getJson(url) {
@@ -33,6 +34,24 @@ async function cached(key, ctx, producer, ttl = TTL) {
       mem.set(key, stored);
       return stored.v;
     }
+  }
+  const stale = hit || stored;
+  const refresh = async () => {
+    const v = await producer();
+    const rec = { t: Date.now(), v };
+    mem.set(key, rec);
+    if (cache) {
+      await cache.put(req, new Response(JSON.stringify(rec), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=86400' } }));
+    }
+    return v;
+  };
+  // A copy under a day old is served at once and refreshed in the background, so a slow source never blanks the page
+  if (stale && Date.now() - stale.t < 86400e3) {
+    if (!inflight.has(key)) {
+      inflight.set(key, true);
+      ctx.waitUntil(refresh().catch(() => {}).finally(() => inflight.delete(key)));
+    }
+    return stale.v;
   }
   try {
     const v = await producer();
@@ -132,10 +151,40 @@ export function normPoly(e) {
     url: `https://polymarket.com/event/${e.slug}`,
   };
 }
+// The /events feed nests every market of an event (a single NBA game can carry 500+ props, ~17 MB for 150 events),
+// which is too heavy for a Worker. The flat /markets feed (100 per page, ~0.8 MB) is grouped back into events here.
+export function groupPolyMarkets(markets) {
+  const byEvent = new Map();
+  for (const m of markets) {
+    const e = (m.events || [])[0];
+    if (!e || !e.id) {
+      continue;
+    }
+    if (!byEvent.has(e.id)) {
+      const series = (e.series || [])[0];
+      const tags = [series?.title, e.seriesSlug, (e.gameId || m.sportsMarketType || m.gameStartTime) ? 'Sports' : ''].filter(Boolean).map(label => ({ label: String(label) }));
+      byEvent.set(e.id, { ...e, icon: e.icon || m.icon, image: e.image || m.image, tags, markets: [] });
+    }
+    byEvent.get(e.id).markets.push(m);
+  }
+  // A "who wins" event (one winner among many) is only shown when its outcomes here cover most of the probability:
+  // a partial list would put minor candidates on top.
+  return [...byEvent.values()].filter((e) => {
+    if (!(e.negRisk || e.enableNegRisk) || e.markets.length < 2) {
+      return true;
+    }
+    const sum = e.markets.reduce((t, m) => t + (Number(arr(m.outcomePrices)[0]) || 0), 0);
+    return sum >= 0.85;
+  });
+}
 async function polyList(ctx) {
   return cached('pm/list', ctx, async () => {
-    const d = await getJson(`${PM}/events?active=true&closed=false&archived=false&order=volume24hr&ascending=false&limit=150`);
-    return (Array.isArray(d) ? d : []).map(normPoly).filter(Boolean);
+    const pages = await Promise.all([0, 100, 200].map(off => getJson(`${PM}/markets?active=true&closed=false&archived=false&order=volume24hr&ascending=false&limit=100&offset=${off}`).catch(() => [])));
+    const flat = pages.flatMap(d => (Array.isArray(d) ? d : []));
+    if (!flat.length) {
+      throw new Error('polymarket empty');
+    }
+    return groupPolyMarkets(flat).map(normPoly).filter(Boolean).sort((a, b) => b.vol24 - a.vol24);
   });
 }
 
@@ -209,7 +258,7 @@ async function kalshiList(ctx) {
   return cached('ks/list', ctx, async () => {
     const out = [];
     let cursor = '';
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 2; i++) {
       const d = await getJson(`${KS}/events?status=open&with_nested_markets=true&limit=200${cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''}`);
       out.push(...(d.events || []));
       cursor = d.cursor || '';

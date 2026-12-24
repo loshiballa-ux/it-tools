@@ -141,7 +141,7 @@ async function analyse() {
           <span v-for="j in 6" :key="`h${j}`" class="ma-ax">{{ j - 1 }}</span>
           <template v-for="(r, i) in heat" :key="i">
             <span class="ma-ax">{{ i }}</span>
-            <span v-for="(p, j) in r" :key="j" class="ma-c" :style="{ background: `rgba(31, 157, 85, ${0.08 + 0.92 * p / heatMax})`, color: p / heatMax > 0.55 ? '#fff' : 'inherit' }">{{ (p * 100).toFixed(p < 0.1 ? 1 : 0) }}</span>
+            <span v-for="(p, j) in r" :key="j" class="ma-c" :style="{ background: `rgba(18, 145, 107, ${0.08 + 0.92 * p / heatMax})`, color: p / heatMax > 0.55 ? '#fff' : 'inherit' }">{{ (p * 100).toFixed(p < 0.1 ? 1 : 0) }}</span>
           </template>
         </div>
         <p class="muted">
@@ -193,24 +193,24 @@ async function analyse() {
 
 <style scoped>
 .ma-list { display: grid; gap: 6px; margin-top: 8px; max-height: 260px; overflow-y: auto; }
-.ma-o { text-align: left; border: 1.5px solid rgba(134, 187, 160, 0.5); border-radius: 12px; padding: 8px 10px; background: transparent; color: inherit; cursor: pointer; }
-.ma-o.on { border-color: #2f8f6a; background: rgba(47, 143, 106, 0.12); }
+.ma-o { text-align: left; border: 1.5px solid rgba(148, 163, 184, 0.5); border-radius: 12px; padding: 8px 10px; background: transparent; color: inherit; cursor: pointer; }
+.ma-o.on { border-color: #0f8664; background: rgba(18, 145, 107, 0.12); }
 .ma-o small { display: block; opacity: 0.7; font-size: 11.5px; }
 .ma-t { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; margin: 12px 0 2px; font-weight: 900; font-size: 16px; }
 .ma-t span:last-child { text-align: right; }
-.ma-t b { font-size: 26px; padding: 4px 12px; border-radius: 14px; background: #2f4a3c; color: #fff; }
+.ma-t b { font-size: 26px; padding: 4px 12px; border-radius: 14px; background: #273852; color: #fff; }
 .ma-tr { margin-bottom: 8px; }
 .ma-tr small { font-size: 12px; opacity: 0.75; }
 .ma-st { display: flex; height: 26px; border-radius: 10px; overflow: hidden; font-size: 12px; font-weight: 900; }
 .ma-st i { font-style: normal; display: flex; align-items: center; justify-content: center; color: #fff; min-width: 34px; }
-.ma-st i:nth-child(1) { background: #2f8f6a; }
-.ma-st i:nth-child(2) { background: #9aa6a0; }
+.ma-st i:nth-child(1) { background: #0f8664; }
+.ma-st i:nth-child(2) { background: #9b9fa5; }
 .ma-st i:nth-child(3) { background: #4a7bd0; }
 .ma-hm { display: grid; grid-template-columns: 22px repeat(6, 1fr); gap: 3px; font-size: 12px; }
 .ma-c { text-align: center; padding: 8px 0; border-radius: 6px; font-weight: 800; }
 .ma-ax { text-align: center; opacity: 0.6; font-weight: 800; align-self: center; }
 .ma-gd { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; text-align: center; }
-.ma-gd i { display: block; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, #7fd6a5, #2f8f6a); margin: 0 auto 4px; width: 70%; }
+.ma-gd i { display: block; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, #7fd6a5, #0f8664); margin: 0 auto 4px; width: 70%; }
 .ma-gd b { display: block; font-size: 13px; }
 .ma-gd small { font-size: 10.5px; opacity: 0.7; }
 </style>

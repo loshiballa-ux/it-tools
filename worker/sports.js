@@ -67,6 +67,8 @@ export const LEAGUES = {
   nba: { path: 'basketball/nba', name: 'NBA', sport: 'basketball', c: 'USA' },
   nfl: { path: 'football/nfl', name: 'NFL', sport: 'american-football', c: 'USA' },
   nhl: { path: 'hockey/nhl', name: 'NHL', sport: 'hockey', c: 'USA' },
+  ncaab: { path: 'basketball/mens-college-basketball', name: 'NCAA Basketball', sport: 'basketball', c: 'USA' },
+  cfb: { path: 'football/college-football', name: 'College Football', sport: 'american-football', c: 'USA' },
 };
 // "All" view: the leagues most people follow, fetched in parallel.
 export const ALL_LIST = ['premier', 'championship', 'laliga', 'seriea', 'bundesliga', 'ligue1', 'ucl', 'uel', 'uecl', 'facup', 'leaguecup', 'copadelrey', 'coppaitalia', 'dfbpokal', 'eredivisie', 'primeira', 'superlig', 'scotland', 'belgium', 'greece', 'austria', 'switzerland', 'denmark', 'croatia', 'serbia', 'albania', 'friendlies', 'libertadores', 'brazil', 'argentina', 'mls', 'mexico', 'saudi'];
@@ -400,7 +402,9 @@ export const tableOf = (ctx, key) => {
   return L?.path ? cached(`t/${key}`, 600, ctx, async () => normalizeTable(await upstream(`${BASE_V2}/${L.path}/standings`))).catch(() => []) : Promise.resolve([]);
 };
 export const soccerDay = (ctx, d8) => cached(`all/${d8}`, 45, ctx, async () => normalizeScores(await upstream(`${BASE}/soccer/all/scoreboard?dates=${d8}&limit=1000`), '', '', resolveEvent));
-export const otherDay = (ctx, key, d8) => cached(`o/${key}/${d8}`, 45, ctx, async () => normalizeScores(await upstream(`${BASE}/${LEAGUES[key].path}/scoreboard?dates=${d8}`), LEAGUES[key].name, key, null, false));
+// college feeds list only ranked games unless asked for the whole division
+const GROUPS = { ncaab: '&groups=50&limit=400', cfb: '&groups=80&limit=200' };
+export const otherDay = (ctx, key, d8) => cached(`o/${key}/${d8}`, 45, ctx, async () => normalizeScores(await upstream(`${BASE}/${LEAGUES[key].path}/scoreboard?dates=${d8}${GROUPS[key] || ''}`), LEAGUES[key].name, key, null, false));
 
 // Leagues ESPN does not cover (Albania, Croatia, Serbia) come from TheSportsDB (free test key): next + last events.
 const TSDB_KEYS = Object.keys(LEAGUES).filter(k => LEAGUES[k].tsdb);
@@ -1115,6 +1119,7 @@ const tennisFeed = ctx => cached('tennis/all', 45, ctx, async () => {
 
 // Everything that is on right now, in every sport we cover. Live first (football, then basketball, tennis, ...),
 // otherwise what starts soon, otherwise what just finished. Odds shown on live cards are the pre-match lines (betting is pre-match only).
+const OTHER_LIVE = ['nba', 'nhl', 'nfl', 'ncaab', 'cfb'];
 const SPORT_ORDER = { football: 0, basketball: 1, tennis: 2, hockey: 3, 'american-football': 4 };
 export async function handleLive(request, env, ctx, session, json) {
   if (!session) {
@@ -1122,12 +1127,19 @@ export async function handleLive(request, env, ctx, session, json) {
   }
   const now = Date.now();
   const d8 = ms => new Date(ms).toISOString().slice(0, 10).replace(/-/g, '');
-  const days = [d8(now - 86400000), d8(now), d8(now + 86400000)];
+  // yesterday .. day after tomorrow: live now, or what comes next on quiet days (holidays, international breaks)
+  const days = [d8(now - 86400000), d8(now), d8(now + 86400000), d8(now + 2 * 86400000)];
   const jobs = [];
   for (const d of days) {
     jobs.push(soccerDay(ctx, d).then(l => l.map(m => ({ ...m, sport: 'football' }))));
-    for (const k of ['nba', 'nhl', 'nfl']) {
+    for (const k of OTHER_LIVE) {
       jobs.push(otherDay(ctx, k, d).then(l => l.map(m => ({ ...m, sport: LEAGUES[k].sport }))));
+    }
+  }
+  // leagues ESPN does not cover (Albania, Kosovo, Balkans, Gulf, North Africa) come from TheSportsDB
+  for (const k of TSDB_KEYS) {
+    for (const kind of ['past', 'next']) {
+      jobs.push(tsdbLeague(ctx, k, kind).then(l => l.filter(m => Math.abs(Date.parse(m.date) - now) < 3 * 86400000).map(m => ({ ...m, sport: 'football' }))));
     }
   }
   jobs.push(tennisFeed(ctx).then(l => l.map(m => ({ ...m, sport: 'tennis' }))));
@@ -1165,7 +1177,7 @@ export async function handleLive(request, env, ctx, session, json) {
   }
   if (!list.length) {
     mode = 'upcoming';
-    list = pool.filter(m => m.state === 'pre' && t(m) >= now - 60000 && t(m) <= now + 12 * 3600000).sort((x, y) => x.date.localeCompare(y.date) || byLive(x, y));
+    list = pool.filter(m => m.state === 'pre' && t(m) >= now - 60000 && t(m) <= now + 72 * 3600000).sort((x, y) => x.date.localeCompare(y.date) || byLive(x, y));
   }
   if (!list.length) {
     mode = 'recent';

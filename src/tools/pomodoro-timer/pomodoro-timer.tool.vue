@@ -101,7 +101,7 @@ onBeforeUnmount(stop);
         {{ display }}
       </div>
       <div style="height: 10px; border-radius: 99px; background: rgba(128, 128, 128, 0.25); margin: 18px auto; max-width: 420px; overflow: hidden">
-        <div :style="{ width: `${progress}%`, height: '100%', background: '#4f8f72', transition: 'width .5s linear' }" />
+        <div :style="{ width: `${progress}%`, height: '100%', background: '#12916b', transition: 'width .5s linear' }" />
       </div>
       <div class="dk-row" style="justify-content: center">
         <button type="button" class="dk-btn" @click="toggle">

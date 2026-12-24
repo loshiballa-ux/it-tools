@@ -166,19 +166,20 @@ const faces = ['notebook', 'target', 'football', 'trend', 'photo', 'braces'];
         {{ T('vegla të tjera.', 'other tools.') }}
       </p>
       <div class="hero3-cta">
-        <button class="h3-btn h3-main" @click="go('/sports?tab=live')">
+        <!-- Ordered by what people come for: bet first, then live, then their own tickets. -->
+        <button class="h3-btn h3-main" @click="go('/sports')">
+          <DkIcon name="football" /> {{ T('Vendos një bast', 'Place a bet') }}
+        </button>
+        <button class="h3-btn" @click="go('/sports?tab=live')">
           <DkIcon name="live" /> {{ T('LIVE tani', 'LIVE now') }}<template v-if="mode === 'live' && (liveTotal || lives.length)">
             ({{ liveTotal || lives.length }})
           </template>
         </button>
-        <button class="h3-btn" @click="go('/sports')">
-          <DkIcon name="football" /> {{ T('Sportet & kuponë', 'Sports & tickets') }}
-        </button>
-        <button class="h3-btn" @click="go('/value-bet-calculator')">
-          <DkIcon name="diamond" /> Value AI
-        </button>
-        <button class="h3-btn h3-ghost" @click="go('/sports?tab=bets')">
+        <button class="h3-btn" @click="go('/sports?tab=bets')">
           <DkIcon name="ticket" /> {{ T('Kuponët e mi', 'My bets') }}
+        </button>
+        <button class="h3-btn h3-ghost" @click="go('/value-bet-calculator')">
+          <DkIcon name="diamond" /> Value AI
         </button>
       </div>
       <ul class="hero3-trust">
@@ -253,16 +254,17 @@ const faces = ['notebook', 'target', 'football', 'trend', 'photo', 'braces'];
 <style scoped>
 .hero3 {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: 1.2fr 0.9fr;
   gap: 24px;
   align-items: center;
   padding: 34px 34px 26px;
-  border-radius: 32px;
+  border-radius: 22px;
   color: #fff;
-  background: radial-gradient(900px 420px at 85% 10%, rgba(242, 226, 198, 0.22), transparent 60%), linear-gradient(135deg, #2f4a3c 0%, #3f6a54 55%, #4f8f72 100%);
-  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.2) inset, 0 28px 60px rgba(47, 74, 60, 0.35);
+  background: radial-gradient(700px 380px at 88% 0%, rgba(52, 197, 151, 0.22), transparent 62%), linear-gradient(150deg, #101c2e 0%, #152a42 58%, #123f3a 100%);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
   overflow: hidden;
   position: relative;
+  margin-bottom: 28px;
 }
 .hero3-pill {
   display: inline-flex;
@@ -293,7 +295,7 @@ const faces = ['notebook', 'target', 'football', 'trend', 'photo', 'braces'];
 }
 .hero3 h1 em {
   font-style: normal;
-  background: linear-gradient(90deg, #f2e2c6, #b9e8cf);
+  background: linear-gradient(90deg, #9be8c9, #34c597);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -315,27 +317,36 @@ const faces = ['notebook', 'target', 'football', 'trend', 'photo', 'braces'];
   cursor: pointer;
   font: inherit;
   font-weight: 700;
-  padding: 13px 20px;
-  border-radius: 16px;
-  color: #2f4a3c;
-  background: linear-gradient(180deg, #fff, #dcebe1);
-  box-shadow: 0 1px 0 #fff inset, 0 4px 0 #a9cdb8, 0 12px 20px rgba(0, 0, 0, 0.25);
-  transition: transform 0.15s;
+  padding: 12px 17px;
+  border-radius: 10px;
+  color: #0f1b2d;
+  background: #fff;
+  box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.15s, transform 0.15s;
 }
 .h3-btn:hover {
-  transform: translateY(-2px);
+  background: #eef2f6;
 }
 .h3-btn:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 #a9cdb8;
+  transform: translateY(1px);
 }
 .h3-main {
-  background: linear-gradient(180deg, #fbefd6, #f2e2c6);
-  box-shadow: 0 1px 0 #fff inset, 0 4px 0 #c9b384, 0 12px 20px rgba(0, 0, 0, 0.25);
+  color: #fff;
+  background: #12916b;
+  padding: 12px 20px;
+}
+.h3-main:hover {
+  background: #0f8664;
+}
+.h3-ghost:hover {
+  background: rgba(255, 255, 255, 0.08);
 }
 .h3-ghost {
   color: #fff;
-  background: rgba(255, 255, 255, 0.12);
+  background: transparent;
   box-shadow: none;
   border: 1px solid rgba(255, 255, 255, 0.3);
 }
@@ -393,7 +404,7 @@ const faces = ['notebook', 'target', 'football', 'trend', 'photo', 'braces'];
   place-items: center;
   font-size: 54px;
   font-weight: 800;
-  color: #2f4a3c;
+  color: #273852;
   border-radius: 22px;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(185, 232, 207, 0.85));
   border: 1px solid rgba(255, 255, 255, 0.9);
@@ -414,7 +425,7 @@ const faces = ['notebook', 'target', 'football', 'trend', 'photo', 'braces'];
   min-width: 132px;
   padding: 12px 14px;
   border-radius: 16px;
-  color: #25322b;
+  color: #222a35;
   font-size: 13px;
   background: rgba(255, 255, 255, 0.9);
   border: 1px solid #fff;
@@ -432,19 +443,19 @@ const faces = ['notebook', 'target', 'football', 'trend', 'photo', 'braces'];
   gap: 14px;
 }
 .h3-card .g {
-  color: #1f8f5a;
+  color: #0f8664;
   font-size: 22px;
 }
 .h3-card svg {
   width: 100%;
   height: 28px;
-  color: #1f8f5a;
+  color: #0f8664;
 }
 .c1 { left: 2%; top: 4%; z-index: 5; width: min(272px, 80vw); padding: 10px 0 8px; animation: none; }
 .lv-head { display: flex; justify-content: space-between; align-items: center; padding: 0 14px 4px; }
 .lv-hint { opacity: 0.6; }
 .lv-nav { display: flex; align-items: center; gap: 6px; }
-.lv-nav button { border: 0; width: 26px; height: 26px; border-radius: 50%; font-size: 18px; line-height: 1; cursor: pointer; color: #2f4a3c; background: rgba(134, 187, 160, 0.35); }
+.lv-nav button { border: 0; width: 26px; height: 26px; border-radius: 50%; font-size: 18px; line-height: 1; cursor: pointer; color: #273852; background: rgba(148, 163, 184, 0.35); }
 .lv-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
 .lv-track::-webkit-scrollbar { display: none; }
 .lv-slide { flex: 0 0 100%; scroll-snap-align: start; box-sizing: border-box; display: flex; flex-direction: column; gap: 3px; padding: 2px 14px 4px; min-width: 0; }
@@ -452,7 +463,7 @@ const faces = ['notebook', 'target', 'football', 'trend', 'photo', 'braces'];
 .lv-slide b u { text-decoration: none; }
 .lv-dots { display: flex; justify-content: center; gap: 5px; padding-top: 4px; }
 .lv-dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(0, 0, 0, 0.2); }
-.lv-dots i.on { background: #2f4a3c; width: 16px; border-radius: 4px; }
+.lv-dots i.on { background: #273852; width: 16px; border-radius: 4px; }
 .c2 { right: 0; top: 24%; transform: translateZ(150px); animation: bob 6s ease-in-out -1.5s infinite; }
 .c3 { left: 8%; bottom: 12%; transform: translateZ(90px); animation: bob 5.5s ease-in-out -3s infinite; }
 .h3-card { cursor: pointer; }
@@ -468,7 +479,7 @@ const faces = ['notebook', 'target', 'football', 'trend', 'photo', 'braces'];
   padding: 12px;
   border-radius: 14px;
   transform: translateZ(40px);
-  background: rgba(20, 32, 26, 0.7);
+  background: rgba(18, 24, 34, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.18);
   overflow: hidden;
 }
@@ -487,7 +498,7 @@ const faces = ['notebook', 'target', 'football', 'trend', 'photo', 'braces'];
 .h3-orb {
   position: absolute;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #fff, #b9e8cf 60%, #4f8f72);
+  background: radial-gradient(circle at 30% 30%, #fff, #b9e8cf 60%, #12916b);
   opacity: 0.9;
 }
 .o1 { width: 26px; height: 26px; left: 44%; top: 4%; transform: translateZ(170px); animation: bob 4s ease-in-out infinite; }
@@ -505,5 +516,5 @@ const faces = ['notebook', 'target', 'football', 'trend', 'photo', 'braces'];
 @media (prefers-reduced-motion: reduce) {
   .h3-cube, .h3-card, .h3-orb, .h3-code span, .hero3-pill i { animation: none; }
 }
-.lv-all { display: block; width: 100%; margin: 6px 0 8px; border: 0; border-radius: 999px; padding: 8px 12px; font-weight: 900; font-size: 13px; cursor: pointer; color: #fff; background: linear-gradient(180deg, #e53935, #b71c1c); box-shadow: 0 3px 0 #7f1212; }
+.lv-all { display: block; width: 100%; margin: 6px 0 8px; border: 0; border-radius: 999px; padding: 8px 12px; font-weight: 900; font-size: 13px; cursor: pointer; color: #fff; background: linear-gradient(180deg, #e53935, #b71c1c); box-shadow: none; }
 </style>

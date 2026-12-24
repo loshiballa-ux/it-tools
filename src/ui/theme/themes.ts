@@ -4,8 +4,8 @@ export const { themes: appThemes, useTheme: useAppTheme } = defineThemes({
   light: {
     background: '#ffffff',
     text: {
-      baseColor: '#333639',
-      mutedColor: '#767c82',
+      baseColor: '#1f2937',
+      mutedColor: '#64748b',
     },
     default: {
       color: 'rgba(46, 51, 56, 0.05)',
@@ -13,10 +13,10 @@ export const { themes: appThemes, useTheme: useAppTheme } = defineThemes({
       colorPressed: 'rgba(46, 51, 56, 0.22)',
     },
     primary: {
-      color: '#4f8f72',
-      colorHover: '#5fa282',
-      colorPressed: '#3d7459',
-      colorFaded: '#4f8f722f',
+      color: '#12916b',
+      colorHover: '#1fa27a',
+      colorPressed: '#0c7a5a',
+      colorFaded: '#12916b2f',
     },
     warning: {
       color: '#f59e0b',
@@ -25,7 +25,7 @@ export const { themes: appThemes, useTheme: useAppTheme } = defineThemes({
       colorFaded: '#f59e0b2f',
     },
     success: {
-      color: '#18a058',
+      color: '#12916b',
       colorHover: '#36ad6a',
       colorPressed: '#0c7a43',
       colorFaded: '#18a0582f',
@@ -38,10 +38,10 @@ export const { themes: appThemes, useTheme: useAppTheme } = defineThemes({
     },
   },
   dark: {
-    background: '#1e1e1e',
+    background: '#18202c',
     text: {
-      baseColor: '#ffffffd1',
-      mutedColor: '#ffffff80',
+      baseColor: '#e5e9f0',
+      mutedColor: '#94a3b8',
     },
     default: {
       color: 'rgba(255, 255, 255, 0.08)',
@@ -49,10 +49,10 @@ export const { themes: appThemes, useTheme: useAppTheme } = defineThemes({
       colorPressed: 'rgba(255, 255, 255, 0.24)',
     },
     primary: {
-      color: '#4f8f72',
-      colorHover: '#5fa282',
-      colorPressed: '#3d7459',
-      colorFaded: '#4f8f722f',
+      color: '#12916b',
+      colorHover: '#1fa27a',
+      colorPressed: '#0c7a5a',
+      colorFaded: '#12916b2f',
     },
     warning: {
       color: '#f59e0b',
@@ -61,7 +61,7 @@ export const { themes: appThemes, useTheme: useAppTheme } = defineThemes({
       colorFaded: '#f59e0b2f',
     },
     success: {
-      color: '#18a058',
+      color: '#12916b',
       colorHover: '#36ad6a',
       colorPressed: '#0c7a43',
       colorFaded: '#18a0582f',

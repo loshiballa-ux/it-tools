@@ -12,7 +12,7 @@ const theme = useThemeVars();
   <router-link :to="tool.path" class="decoration-none">
     <c-card class="tool-card h-full transition transition-duration-0.3s !border-2px !hover:border-primary">
       <div flex items-center justify-between>
-        <div class="icon-box" :style="{ background: 'rgba(134, 187, 160, 0.28)' }">
+        <div class="icon-box" :style="{ background: 'rgba(148, 163, 184, 0.28)' }">
           <n-icon size="28" :component="tool.icon" />
         </div>
 
@@ -39,7 +39,7 @@ const theme = useThemeVars();
         {{ tool.description }}
       </div>
 
-      <div class="badge" :style="{ background: 'rgba(134, 187, 160, 0.28)' }">
+      <div class="badge" :style="{ background: 'rgba(148, 163, 184, 0.28)' }">
         {{ tool.category }}
       </div>
     </c-card>
@@ -50,7 +50,7 @@ const theme = useThemeVars();
 .tool-card {
   &:hover {
     transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(47, 74, 60, 0.18);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
   }
 }
 

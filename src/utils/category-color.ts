@@ -1,4 +1,4 @@
-const palette = ['#4f8f72'];
+const palette = ['#12916b'];
 
 export function categoryColor(name: string): string {
   let hash = 0;
