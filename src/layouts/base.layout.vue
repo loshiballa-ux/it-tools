@@ -25,10 +25,13 @@ const { t } = useI18n();
 const toolStore = useToolStore();
 const { favoriteTools, toolsByCategory } = storeToRefs(toolStore);
 
+// Betting first (favourites and the Finance category); the developer and IT tools follow, folded until opened
 const tools = computed<ToolCategory[]>(() => [
   ...(favoriteTools.value.length > 0 ? [{ name: t('tools.categories.favorite-tools'), components: favoriteTools.value }] : []),
-  ...toolsByCategory.value,
+  ...toolsByCategory.value.slice(0, 1),
 ]);
+const devTools = computed<ToolCategory[]>(() => toolsByCategory.value.slice(1));
+const { locale } = useI18n();
 </script>
 
 <template>
@@ -59,6 +62,10 @@ const tools = computed<ToolCategory[]>(() => [
         <DkGoal />
 
         <CollapsibleToolMenu :tools-by-category="tools" />
+        <div class="dev-head">
+          {{ locale === 'en' ? 'Developer & IT tools' : 'Vegla për zhvillues & IT' }}
+        </div>
+        <CollapsibleToolMenu :tools-by-category="devTools" collapsed-by-default />
 
         <DkNav part="about" />
 
@@ -110,6 +117,16 @@ const tools = computed<ToolCategory[]>(() => [
 </template>
 
 <style lang="less" scoped>
+.dev-head {
+  margin: 22px 10px 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--dk-line, #e5e9f0);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
 // ::v-deep(.n-layout-scroll-container) {
 //     @percent: 4%;
 //     @position: 25px;

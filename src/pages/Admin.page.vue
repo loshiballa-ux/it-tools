@@ -17,7 +17,17 @@ const en = () => locale.value === 'en';
 
 const denied = ref(false);
 const myEmail = ref('');
-const tab = ref<'users' | 'tickets' | 'feed' | 'audit'>('users');
+const tab = ref<'users' | 'tickets' | 'feed' | 'audit' | 'traffic'>('users');
+interface Traffic { days: { day: string; member: number; visitor: number }[]; pages: { path: string; n: number; visitor: number }[]; refs: { host: string; n: number }[] }
+const traffic = ref<Traffic | null>(null);
+const tMax = computed(() => Math.max(1, ...(traffic.value?.days || []).map(d => d.member + d.visitor)));
+const tSum = computed(() => (traffic.value?.days || []).reduce((a, d) => ({ m: a.m + d.member, v: a.v + d.visitor }), { m: 0, v: 0 }));
+async function loadTraffic() {
+  const d = await api('/api/admin/traffic');
+  if (d) {
+    traffic.value = d;
+  }
+}
 const ov = ref<Overview | null>(null);
 const users = ref<UserRow[]>([]);
 const total = ref(0);
@@ -213,6 +223,9 @@ onBeforeUnmount(() => clearInterval(timer));
         </button>
         <button type="button" :class="{ on: tab === 'feed' }" @click="tab = 'feed'">
           ⚡ {{ T('Aktiviteti live', 'Live activity') }}
+        </button>
+        <button type="button" :class="{ on: tab === 'traffic' }" @click="tab = 'traffic'; loadTraffic()">
+          📈 {{ T('Trafiku', 'Traffic') }}
         </button>
         <button type="button" :class="{ on: tab === 'audit' }" @click="tab = 'audit'">
           📜 {{ T('Auditi', 'Audit') }}
@@ -429,6 +442,45 @@ onBeforeUnmount(() => clearInterval(timer));
         </p>
       </div>
 
+      <!-- traffic: Dekrozo's own cookieless counter (worker/stats.js) -->
+      <div v-else-if="tab === 'traffic'">
+        <p class="ad-sub">
+          {{ T('Shikime faqesh në 30 ditët e fundit, pa cookies dhe pa të dhëna personale. Jeshile: anëtarë · gri: vizitorë pa llogari.', 'Page views over the last 30 days, without cookies or personal data. Green: members · grey: visitors without an account.') }}
+        </p>
+        <template v-if="traffic">
+          <p><b>{{ tSum.m + tSum.v }}</b> {{ T('shikime', 'views') }} · {{ tSum.m }} {{ T('anëtarë', 'members') }} · {{ tSum.v }} {{ T('vizitorë', 'visitors') }}</p>
+          <div class="tr-chart">
+            <div v-for="d in traffic.days" :key="d.day" class="tr-col" :title="`${d.day}: ${d.member} + ${d.visitor}`">
+              <i class="v" :style="{ height: `${(d.visitor / tMax) * 100}%` }" />
+              <i class="m" :style="{ height: `${(d.member / tMax) * 100}%` }" />
+              <small>{{ d.day.slice(8) }}</small>
+            </div>
+          </div>
+          <div class="tr-two">
+            <table class="tr-t">
+              <tr><th>{{ T('Faqja', 'Page') }}</th><th>{{ T('Shikime', 'Views') }}</th><th>{{ T('Vizitorë', 'Visitors') }}</th></tr>
+              <tr v-for="p in traffic.pages" :key="p.path">
+                <td>{{ p.path }}</td><td>{{ p.n }}</td><td>{{ p.visitor }}</td>
+              </tr>
+            </table>
+            <table class="tr-t">
+              <tr><th>{{ T('Erdhën nga', 'Came from') }}</th><th>{{ T('Vizita', 'Visits') }}</th></tr>
+              <tr v-for="x in traffic.refs" :key="x.host">
+                <td>{{ x.host }}</td><td>{{ x.n }}</td>
+              </tr>
+              <tr v-if="!traffic.refs.length">
+                <td colspan="2">
+                  {{ T('Ende asnjë', 'None yet') }}
+                </td>
+              </tr>
+            </table>
+          </div>
+        </template>
+        <p v-else class="ad-sub">
+          …
+        </p>
+      </div>
+
       <!-- live feed -->
       <div v-else-if="tab === 'feed'">
         <p class="ad-sub">
@@ -456,6 +508,17 @@ onBeforeUnmount(() => clearInterval(timer));
 </template>
 
 <style scoped>
+.tr-chart { display: flex; align-items: flex-end; gap: 3px; height: 160px; padding: 8px 0 18px; border-bottom: 1px solid rgba(148, 163, 184, 0.4); }
+.tr-col { flex: 1; height: 100%; display: flex; flex-direction: column-reverse; position: relative; min-width: 6px; }
+.tr-col i { display: block; width: 100%; }
+.tr-col i.m { background: #12916b; border-radius: 3px 3px 0 0; }
+.tr-col i.v { background: #9aa8b8; }
+.tr-col small { position: absolute; bottom: -18px; left: 0; right: 0; text-align: center; font-size: 9px; opacity: 0.6; }
+.tr-two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-top: 22px; }
+.tr-t { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tr-t th, .tr-t td { text-align: left; padding: 6px 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.25); }
+.tr-t td:not(:first-child), .tr-t th:not(:first-child) { text-align: right; }
+@media (max-width: 700px) { .tr-two { grid-template-columns: 1fr; } }
 .ad { max-width: 980px; margin: 0 auto; padding: 8px 4px 60px; }
 .ad-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; }
 .ad-top h1 { margin: 0; font-size: 24px; }

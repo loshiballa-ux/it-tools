@@ -5,6 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import DkIcon from '../components/DkIcon.vue';
 import { wantBetsTab } from '../utils/dk-bets';
 import type { MarketOdds } from '../utils/dk-bets';
+import { visitor } from '../utils/dk-account';
 
 const { locale } = useI18n();
 const T = (sq: string, en: string) => (locale.value === 'en' ? en : sq);
@@ -89,7 +90,7 @@ const ALL: [string, string, string][] = [
   ['nba', 'NBA', 'Basketball'], ['ncaab', 'NCAA Basketball', 'Basketball'], ['nfl', 'NFL', 'American football'], ['cfb', 'College Football', 'American football'], ['nhl', 'NHL', 'Ice hockey'],
 ];
 const NON_FOOTBALL = ['nba', 'ncaab', 'nfl', 'cfb', 'nhl'];
-const FEATURED = ['premier', 'laliga', 'seriea', 'bundesliga', 'ligue1', 'ucl', 'uel', 'albania', 'nba'];
+const FEATURED = ['albania', 'kosovo', 'premier', 'laliga', 'seriea', 'bundesliga', 'ligue1', 'ucl', 'uel', 'nba'];
 const featured = computed(() => FEATURED.map(id => [id, ALL.find(l => l[0] === id)?.[1] || id] as [string, string]));
 const grouped = computed(() => {
   const map = new Map<string, [string, string][]>();
@@ -186,7 +187,7 @@ async function load(silent = false) {
       q.set('tz', String(-new Date().getTimezoneOffset()));
     }
     const res = await fetch(`/api/sports?${q.toString()}`);
-    if (res.status === 401) {
+    if (res.status === 401 && !visitor.value) {
       window.location.href = '/';
       return;
     }
@@ -281,7 +282,7 @@ function ago(iso: string) {
 
 // ---- AI outlook ----
 const pred = ref<Pred | null>(null);
-const predState = ref<'idle' | 'loading' | 'error' | 'limit' | 'started'>('idle');
+const predState = ref<'idle' | 'loading' | 'error' | 'limit' | 'started' | 'join'>('idle');
 
 const detailD = ref<Detail | null>(null);
 const detailState = ref<'idle' | 'loading' | 'error'>('idle');
@@ -391,6 +392,10 @@ async function runPredict() {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ league: m.lid || league.value, home: m.home.name, away: m.away.name, homeId: m.home.id, awayId: m.away.id, eventId: m.id, date: m.date, kickoff: m.date, state: m.state, lang: locale.value === 'en' ? 'en' : 'sq' }),
     });
+    if (res.status === 401) {
+      predState.value = 'join';
+      return;
+    }
     if (res.status === 409) {
       predState.value = 'started';
       return;
@@ -626,6 +631,7 @@ onBeforeUnmount(() => {
     </template>
 
     <DkLive v-else-if="tab === 'live'" @open="openMatch($event as unknown as Match)" @count="liveCount = $event" />
+    <DkJoin v-else-if="visitor && (tab === 'bets' || tab === 'board')" />
     <DkBets v-else-if="tab === 'bets'" />
     <DkBoard v-else-if="tab === 'board'" />
 
@@ -801,6 +807,7 @@ onBeforeUnmount(() => {
           <p v-if="predState === 'started'" class="sp-msg sp-err">
             {{ T('Ndeshja ka filluar tashmë, ndaj analiza nuk është më e disponueshme.', 'This match has already started, so the analysis is no longer available.') }}
           </p>
+          <DkJoin v-if="predState === 'join'" small :why="T('Analiza me AI është falas për çdo llogari.', 'The AI analysis is free with any account.')" />
           <p v-if="predState === 'limit'" class="sp-msg sp-err">
             {{ T('Ke arritur kufirin ditor të analizave. Provo nesër.', 'You reached the daily analysis limit. Try again tomorrow.') }}
           </p>

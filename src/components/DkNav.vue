@@ -16,11 +16,13 @@ const links = computed(() => props.part === 'main'
       { label: idx.value ? 'My bets' : 'Kuponët e mi', to: '/sports?tab=bets' },
       { label: idx.value ? 'Virtual casino' : 'Kazinoja virtuale', to: '/casino' },
       { label: idx.value ? 'Prediction markets' : 'Tregjet e parashikimit', to: '/markets' },
+      { label: idx.value ? 'Learn betting' : 'Mëso bastet', to: '/learn' },
       { label: idx.value ? 'Bet journal' : 'Ditar basteve', to: '/bet-journal' },
     ]
   : [
       ...SECTIONS.filter(s => s.id !== 'privacy').map(s => ({ label: s.title[idx.value], to: `/company/${s.id}` })),
       { label: idx.value ? 'Privacy' : 'Privatësia', to: '/company/privacy' },
+      { label: idx.value ? 'Data status' : 'Statusi i të dhënave', to: '/status' },
     ]);
 
 function go(to: string) {

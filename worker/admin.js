@@ -1,6 +1,7 @@
 // Dekrozo admin: live customer list, ticket history, activity feed, suspend / ban. Only e-mails listed in ADMIN_EMAILS get in.
 import { ensure, parseLegs } from './bets.js';
 import { statsOf } from './coach.js';
+import { trafficReport } from './stats.js';
 
 const adminList = env => String(env.ADMIN_EMAILS || '').toLowerCase().split(/[\s,;]+/).filter(Boolean);
 export const isAdmin = (env, email) => !!email && adminList(env).includes(String(email).toLowerCase());
@@ -115,6 +116,9 @@ export async function handleAdmin(request, env, ctx, session, json, pathname) {
         tickets: { total: t.n || 0, open: t.open || 0, staked: t.staked || 0, last24h: t.d1 || 0, playersNet: (t.paid || 0) - (t.closedStake || 0) },
         now: Date.now(),
       });
+    }
+    if (pathname === '/api/admin/traffic') {
+      return json(await trafficReport(env));
     }
     if (pathname === '/api/admin/users') {
       const q = String(sp.get('q') || '').trim().toLowerCase().slice(0, 60);

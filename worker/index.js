@@ -7,11 +7,12 @@ import { handleChat } from './chat.js';
 import { handleData } from './data.js';
 import { handleBets, handleBook, handleCombo, settleAll } from './bets.js';
 import { LEGAL, LEGAL_PAGES, MANIFEST, ICON192, ICON512, APPLE_ICON } from './pwa.js';
-import { handleLive, handleMatch, handlePredict, handleSports } from './sports.js';
+import { handleLive, handleMatch, handlePredict, handleSports, sportsHealth } from './sports.js';
 import WIDGET from './chatwidget.js';
 import COOKIES from './cookies.js';
 import { handleLab } from './lab.js';
-import { handleMarkets } from './markets.js';
+import { handleMarkets, marketsHealth } from './markets.js';
+import { countView, handleHit } from './stats.js';
 import { afterVerify, handleAccount, sessionOk } from './account.js';
 import { handleCasino } from './casino.js';
 import { blockOf, blockPage, handleAdmin, logActivity, pruneActivity, touch } from './admin.js';
@@ -345,6 +346,28 @@ const landingResponse = (request, env, status = 200) => {
   });
 };
 
+// Read-only match and market data is open to visitors (the public Scores and Markets pages);
+// the handlers only use the session as a gate, so a visitor gets this placeholder instead.
+const VISITOR = Object.freeze({ email: '', visitor: true });
+// Pages a visitor may open without an account: the app itself, with only read-only data
+const PUBLIC_PAGES = ['/sports', '/markets', '/learn', '/status'];
+
+// GET /api/status: is each data source answering? (public; kept for a minute per isolate)
+let statusMem = null;
+async function handleStatus(env, ctx) {
+  if (!statusMem || Date.now() - statusMem.t > 60000) {
+    const [sports, markets] = await Promise.all([sportsHealth(env, ctx), marketsHealth(ctx)]);
+    statusMem = { t: Date.now(), v: { ...sports, ...markets, ai: { ok: !!env.AI }, at: Date.now() } };
+  }
+  return json(statusMem.v, 200, { 'cache-control': 'public, max-age=60' });
+}
+
+const SITEMAP = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${['/', ...PUBLIC_PAGES, '/terms', '/privacy', '/responsible', '/help', '/rules'].map(p => `  <url><loc>https://dekrozo.com${p}</loc></url>`).join('\n')}
+</urlset>
+`;
+
 async function handleApi(request, env, ctx, pathname) {
   const origin = request.headers.get('Origin');
   if (origin && !ALLOWED_ORIGINS.includes(origin)) {
@@ -391,26 +414,29 @@ async function handleApi(request, env, ctx, pathname) {
     const user = session && await env.DB.prepare('SELECT first_name, last_name, email FROM users WHERE email = ?').bind(session.email).first();
     return user ? json({ user: { firstName: user.first_name, lastName: user.last_name, email: user.email } }) : json({ error: 'unauthorized' }, 401);
   }
+  if (pathname === '/api/status' && request.method === 'GET') {
+    return handleStatus(env, ctx);
+  }
   if (pathname === '/api/sports' && request.method === 'GET') {
-    return handleSports(request, env, ctx, await getSession(request, env), json);
+    return handleSports(request, env, ctx, (await getSession(request, env)) || VISITOR, json);
   }
   if (pathname === '/api/live' && request.method === 'GET') {
-    return handleLive(request, env, ctx, await getSession(request, env), json);
+    return handleLive(request, env, ctx, (await getSession(request, env)) || VISITOR, json);
   }
   if (pathname === '/api/sports/match' && request.method === 'GET') {
-    return handleMatch(request, env, ctx, await getSession(request, env), json);
+    return handleMatch(request, env, ctx, (await getSession(request, env)) || VISITOR, json);
   }
   if (pathname === '/api/book' && request.method === 'GET') {
-    return handleBook(request, env, ctx, await getSession(request, env), json);
+    return handleBook(request, env, ctx, (await getSession(request, env)) || VISITOR, json);
   }
   if ((pathname === '/api/markets' || pathname === '/api/markets/history' || pathname === '/api/markets/health') && request.method === 'GET') {
-    return handleMarkets(request, env, ctx, sess0, json, pathname);
+    return handleMarkets(request, env, ctx, sess0 || VISITOR, json, pathname);
   }
   if (pathname.startsWith('/api/lab/')) {
     return handleLab(request, env, ctx, sess0, json, pathname);
   }
   if (pathname === '/api/book/combo' && request.method === 'GET') {
-    return handleCombo(request, env, ctx, await getSession(request, env), json);
+    return handleCombo(request, env, ctx, (await getSession(request, env)) || VISITOR, json);
   }
   if (pathname.startsWith('/api/bets') && request.method === 'GET') {
     return handleBets(request, env, ctx, await getSession(request, env), json, pathname);
@@ -447,6 +473,7 @@ async function handleApi(request, env, ctx, pathname) {
       }
       return res;
     }
+    case '/api/hit': return handleHit(request, env, ctx, sess0, json);
     case '/api/sports/predict': return handlePredict(request, env, ctx, await getSession(request, env), json);
     case '/api/logout': return json({ ok: true }, 200, { 'Set-Cookie': clearCookie() });
     default: return json({ error: 'not_found' }, 404);
@@ -485,6 +512,9 @@ export default {
     if (PUBLIC_FILES.has(pathname)) {
       return env.ASSETS.fetch(request);
     }
+    if (pathname === '/sitemap.xml') {
+      return new Response(SITEMAP, { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=86400' } });
+    }
     if (pathname === '/dk-cookies.js') {
       return new Response(COOKIES, { headers: { 'content-type': 'text/javascript; charset=utf-8', 'cache-control': 'no-cache' } });
     }
@@ -511,7 +541,16 @@ export default {
       }
       return env.ASSETS.fetch(request);
     }
+    if ((request.method === 'GET' || request.method === 'HEAD') && PUBLIC_PAGES.includes(pathname.replace(/\/+$/, ''))) {
+      return env.ASSETS.fetch(new Request(new URL('/', request.url), request));
+    }
+    if ((request.method === 'GET' || request.method === 'HEAD') && /^\/assets\/[\w.-]+\.(?:js|css|woff2?|svg|png)$/.test(pathname)) {
+      return env.ASSETS.fetch(request);
+    }
     if (request.method === 'GET' || request.method === 'HEAD') {
+      if (request.method === 'GET') {
+        ctx.waitUntil(countView(env, request, pathname, 'visitor', request.headers.get('Referer') || ''));
+      }
       const res = await landingResponse(request, env);
       if (stale) {
         const r2 = new Response(res.body, res);

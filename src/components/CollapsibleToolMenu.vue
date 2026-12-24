@@ -5,7 +5,7 @@ import { RouterLink, useRoute } from 'vue-router';
 import MenuIconItem from './MenuIconItem.vue';
 import type { Tool, ToolCategory } from '@/tools/tools.types';
 
-const props = withDefaults(defineProps<{ toolsByCategory?: ToolCategory[] }>(), { toolsByCategory: () => [] });
+const props = withDefaults(defineProps<{ toolsByCategory?: ToolCategory[]; collapsedByDefault?: boolean }>(), { toolsByCategory: () => [], collapsedByDefault: false });
 const { toolsByCategory } = toRefs(props);
 const route = useRoute();
 
@@ -26,13 +26,13 @@ const collapsedCategories = useStorage<Record<string, boolean>>(
 );
 
 function toggleCategoryCollapse({ name }: { name: string }) {
-  collapsedCategories.value[name] = !collapsedCategories.value[name];
+  collapsedCategories.value[name] = !(collapsedCategories.value[name] ?? props.collapsedByDefault);
 }
 
 const menuOptions = computed(() =>
   toolsByCategory.value.map(({ name, components }) => ({
     name,
-    isCollapsed: collapsedCategories.value[name],
+    isCollapsed: collapsedCategories.value[name] ?? props.collapsedByDefault,
     tools: components.map(tool => ({
       label: makeLabel(tool),
       icon: makeIcon(tool),
