@@ -15,16 +15,17 @@ const T = (sq: string, en: string) => (locale.value === 'en' ? en : sq);
 const en = () => locale.value === 'en';
 
 const TILES = [
+  // Most used first; niche US sports last
   { k: 'football', i: 'football', sq: 'Futboll', en: 'Football', go: { tab: 'scores', league: 'all' } },
   { k: 'live', i: 'live', sq: 'LIVE', en: 'LIVE', go: { tab: 'live' } },
+  { k: 'bets', i: 'ticket', sq: 'Kuponët', en: 'My bets', go: { tab: 'bets' } },
   { k: 'nba', i: 'basketball', sq: 'Basketboll', en: 'Basketball', go: { tab: 'scores', league: 'nba' } },
-  { k: 'nhl', i: 'hockey', sq: 'Hokej', en: 'Ice hockey', go: { tab: 'scores', league: 'nhl' } },
-  { k: 'nfl', i: 'american-football', sq: 'NFL', en: 'NFL', go: { tab: 'scores', league: 'nfl' } },
   { k: 'cz', i: 'casino', sq: 'Kazino', en: 'Casino', to: '/casino' },
   { k: 'pm', i: 'crystal', sq: 'Parashikime', en: 'Predictions', to: '/markets' },
   { k: 'lab', i: 'diamond', sq: 'Value AI', en: 'Value AI', to: '/value-bet-calculator' },
   { k: 'an', i: 'chart', sq: 'Analizues', en: 'Analyzer', to: '/match-analyzer' },
-  { k: 'bets', i: 'ticket', sq: 'Kuponët', en: 'My bets', go: { tab: 'bets' } },
+  { k: 'nhl', i: 'hockey', sq: 'Hokej', en: 'Ice hockey', go: { tab: 'scores', league: 'nhl' } },
+  { k: 'nfl', i: 'american-football', sq: 'NFL', en: 'NFL', go: { tab: 'scores', league: 'nfl' } },
 ];
 const tileOn = (t: typeof TILES[number]) => (t.k === 'live' ? props.tab === 'live' : t.k === 'bets' ? props.tab === 'bets' : t.go && props.tab === 'scores' && t.go.league === props.league);
 function tap(t: typeof TILES[number]) {
@@ -36,12 +37,16 @@ function tap(t: typeof TILES[number]) {
   }
 }
 
-const BANNERS = computed(() => [
-  { c: 'b1', k: T('Mëso falas', 'Learn for free'), h: T('€10,000 virtuale për të mësuar bastet', '€10,000 in play money to learn betting'), b: T('Kuota reale, zero rrezik', 'Real odds, zero risk'), act: () => emit('go', { tab: 'bets' }) },
-  { c: 'b2', k: 'AI', h: T('Gjetësi i value bets', 'Value bet finder'), b: T('Skanon çdo ndeshje për ty', 'Scans every match for you'), act: () => router.push('/value-bet-calculator') },
-  { c: 'b3', k: 'LIVE', h: props.liveCount > 0 ? T(`${props.liveCount} ndeshje po luhen tani`, `${props.liveCount} matches on now`) : T('Ndeshjet live', 'Live matches'), b: T('Rezultate çdo 20 sekonda', 'Scores every 20 seconds'), act: () => emit('go', { tab: 'live' }) },
-  { c: 'b4', k: T('Renditja', 'Ranking'), h: T('Renditja e javës', 'Weekly ranking'), b: T('Kush fitoi më shumë para virtuale?', 'Who won the most play money?'), act: () => emit('go', { tab: 'board' }) },
-]);
+const BANNERS = computed(() => {
+  const list = [
+    { c: 'b1', k: T('Mëso falas', 'Learn for free'), h: T('€10,000 virtuale për të mësuar bastet', '€10,000 in play money to learn betting'), b: T('Kuota reale, zero rrezik', 'Real odds, zero risk'), act: () => emit('go', { tab: 'bets' }) },
+    { c: 'b2', k: 'AI', h: T('Gjetësi i value bets', 'Value bet finder'), b: T('Skanon çdo ndeshje për ty', 'Scans every match for you'), act: () => router.push('/value-bet-calculator') },
+    { c: 'b3', k: 'LIVE', h: props.liveCount > 0 ? T(`${props.liveCount} ndeshje po luhen tani`, `${props.liveCount} matches on now`) : T('Ndeshjet live', 'Live matches'), b: T('Rezultate çdo 20 sekonda', 'Scores every 20 seconds'), act: () => emit('go', { tab: 'live' }) },
+    { c: 'b4', k: T('Renditja', 'Ranking'), h: T('Renditja e javës', 'Weekly ranking'), b: T('Kush fitoi më shumë para virtuale?', 'Who won the most play money?'), act: () => emit('go', { tab: 'board' }) },
+  ];
+  // When matches are on, LIVE is what people want first
+  return props.liveCount > 0 ? [list[2], list[0], list[1], list[3]] : list;
+});
 
 // ---- ready-made tickets from today's and tomorrow's real prices
 interface M extends MatchLike { pr?: number; odds?: MatchLike['odds'] }
@@ -145,9 +150,9 @@ onMounted(async () => {
 .hub { margin-bottom: 10px; }
 .hub-tiles { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: none; }
 .hub-tiles::-webkit-scrollbar, .hub-ban::-webkit-scrollbar, .hub-acc::-webkit-scrollbar { display: none; }
-.hub-t { position: relative; flex: none; width: 84px; height: 78px; border-radius: 16px; border: 1.5px solid rgba(134, 187, 160, 0.55); background: #fff; color: #1f2d26; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; box-shadow: 0 3px 10px rgba(47, 74, 60, 0.08); }
-.dark .hub-t { background: #24322b; color: #e3f1e9; }
-.hub-t.on { background: #2f4a3c; color: #fff; border-color: #2f4a3c; }
+.hub-t { position: relative; flex: none; width: 84px; height: 78px; border-radius: 16px; border: 1.5px solid rgba(148, 163, 184, 0.55); background: #fff; color: #1c2430; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08); }
+.dark .hub-t { background: #212935; color: #e4e9f0; }
+.hub-t.on { background: #273852; color: #fff; border-color: #273852; }
 .hub-t.live b { color: #c62828; }
 .hub-t.live.on { background: #c62828; border-color: #c62828; }
 .hub-t.live.on b { color: #fff; }
@@ -160,27 +165,27 @@ onMounted(async () => {
 .hub-b small { font-size: 11px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
 .hub-b b { font-size: 20px; line-height: 1.15; font-weight: 900; max-width: 85%; }
 .hub-b span { font-size: 12.5px; font-weight: 800; color: #c9f5da; }
-.b1 { background: linear-gradient(135deg, #2f4a3c, #4d7a63); }
-.b2 { background: linear-gradient(135deg, #1d2f26, #2f8f6a); }
-.b3 { background: linear-gradient(135deg, #7f1d1d, #c62828); }
+.b1 { background: linear-gradient(135deg, #132136, #1d3a5c); }
+.b2 { background: linear-gradient(135deg, #10241f, #0f8664); }
+.b3 { background: linear-gradient(135deg, #6e1b22, #b4323b); }
 .b3 span { color: #ffd6d6; }
-.b4 { background: linear-gradient(135deg, #6b4a0f, #c88a14); }
+.b4 { background: linear-gradient(135deg, #5e4312, #b07d1c); }
 .b4 span { color: #fff0c9; }
 .hub-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 6px 2px 6px; }
 .hub-h h3 { margin: 0; font-size: 17px; }
 .hub-h small { opacity: 0.65; font-size: 11.5px; }
 .hub-acc { display: flex; gap: 10px; overflow-x: auto; padding: 2px 2px 8px; scrollbar-width: none; }
-.hub-a { flex: none; width: min(84%, 320px); border-radius: 18px; padding: 14px; background: #fff; border: 1.5px solid rgba(134, 187, 160, 0.55); color: #1f2d26; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(47, 74, 60, 0.08); }
-.dark .hub-a { background: #24322b; color: #e3f1e9; }
+.hub-a { flex: none; width: min(84%, 320px); border-radius: 18px; padding: 14px; background: #fff; border: 1.5px solid rgba(148, 163, 184, 0.55); color: #1c2430; display: flex; flex-direction: column; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); }
+.dark .hub-a { background: #212935; color: #e4e9f0; }
 .hub-at { font-size: 16px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; }
 .hub-as { font-weight: 700; opacity: 0.75; margin-bottom: 6px; }
 .hub-a ul { list-style: none; margin: 0; padding: 0; flex: 1; }
 .hub-a li { font-size: 13.5px; padding: 5px 0; border-bottom: 1px dashed rgba(0, 0, 0, 0.1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hub-a li i { font-style: normal; font-weight: 900; color: #2f8f6a; margin-right: 6px; }
-.hub-more { align-self: flex-start; border: 0; background: transparent; color: #2f8f6a; font-weight: 800; cursor: pointer; padding: 6px 0; }
-.hub-add { margin-top: 10px; border: 0; border-radius: 14px; padding: 10px; cursor: pointer; background: linear-gradient(180deg, #4d6f5d, #2f4a3c); color: #fff; display: flex; flex-direction: column; align-items: center; box-shadow: 0 3px 0 #1f3329; }
+.hub-a li i { font-style: normal; font-weight: 900; color: #0f8664; margin-right: 6px; }
+.hub-more { align-self: flex-start; border: 0; background: transparent; color: #0f8664; font-weight: 800; cursor: pointer; padding: 6px 0; }
+.hub-add { margin-top: 10px; border: 0; border-radius: 14px; padding: 10px; cursor: pointer; background: linear-gradient(180deg, #455978, #273852); color: #fff; display: flex; flex-direction: column; align-items: center; box-shadow: none; }
 .hub-add b { font-size: 22px; }
 .hub-add small { font-size: 12px; opacity: 0.9; }
-.hub-add.done { background: linear-gradient(180deg, #2fa866, #1f7a45); box-shadow: 0 3px 0 #14502d; }
+.hub-add.done { background: linear-gradient(180deg, #1fa27a, #0c7a5a); box-shadow: none; }
 .hub-note { font-size: 11px; opacity: 0.65; line-height: 1.4; margin: 2px 2px 8px; }
 </style>

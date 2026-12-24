@@ -56,18 +56,19 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.lb { border-radius: 22px; padding: 16px; margin-bottom: 14px; color: #fff; background: radial-gradient(120% 140% at 0% 0%, #4d7a63 0%, #2f4a3c 55%, #1d2f26 100%); box-shadow: 0 10px 30px rgba(31, 51, 41, 0.25); }
+.lb { border-radius: 16px; padding: 18px; margin-bottom: 14px; color: #fff; background: radial-gradient(600px 260px at 100% 0%, rgba(52, 197, 151, 0.18), transparent 60%), linear-gradient(150deg, #101c2e, #152a42); box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16); }
 .lb-h { display: flex; gap: 12px; align-items: center; }
-.lb-i { font-size: 34px; line-height: 1; }
+.lb-i { font-size: 30px; line-height: 1; color: #6fd3ae; }
 .lb h2 { margin: 0; font-size: 20px; }
 .lb p { margin: 2px 0 0; opacity: 0.85; font-size: 13px; line-height: 1.4; }
 .lb-c { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
 .lb-days { display: flex; background: rgba(255, 255, 255, 0.12); border-radius: 999px; padding: 3px; }
 .lb-days button { border: 0; background: transparent; color: #fff; font-weight: 800; padding: 7px 12px; border-radius: 999px; cursor: pointer; }
-.lb-days button.on { background: #fff; color: #2f4a3c; }
-.lb-go { flex: 1; min-width: 180px; border: 0; border-radius: 999px; padding: 11px 16px; font-weight: 900; font-size: 15px; cursor: pointer; color: #1d2f26; background: linear-gradient(180deg, #b8f0cf, #7fd6a5); box-shadow: 0 4px 0 #3f8f63; display: flex; gap: 8px; align-items: center; justify-content: center; }
+.lb-days button.on { background: #fff; color: #273852; }
+.lb-go { flex: 1; min-width: 180px; border: 0; border-radius: 10px; padding: 11px 16px; font-weight: 700; font-size: 15px; cursor: pointer; color: #fff; background: #12916b; box-shadow: none; display: flex; gap: 8px; align-items: center; justify-content: center; }
+.lb-go:hover { background: #0f8664; }
 .lb-go:disabled { opacity: 0.75; }
-.lb-spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #1d2f26; border-right-color: transparent; animation: lbs 0.8s linear infinite; }
+.lb-spin { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; border-right-color: transparent; animation: lbs 0.8s linear infinite; }
 @keyframes lbs { to { transform: rotate(360deg); } }
 .lb-m { margin-top: 10px !important; font-size: 12px !important; }
 .lb-m.err { color: #ffd2d2; }

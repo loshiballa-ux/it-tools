@@ -68,7 +68,7 @@ function simulate() {
   }
   sim.value = out;
 }
-const COL = ['#d64545', '#e09b1c', '#1f9d55', '#4a7bd0'];
+const COL = ['#d64545', '#e09b1c', '#12916b', '#4a7bd0'];
 const chart = computed(() => {
   if (!sim.value) {
     return [];

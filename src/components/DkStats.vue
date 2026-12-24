@@ -98,7 +98,7 @@ onMounted(load);
           <small>{{ T('Kurba e fitimit (kupon pas kuponi)', 'Profit curve (ticket by ticket)') }}</small>
           <svg viewBox="0 0 300 70" preserveAspectRatio="none" role="img" :aria-label="T('Kurba e fitimit', 'Profit curve')">
             <line x1="0" x2="300" :y1="zeroY" :y2="zeroY" stroke="currentColor" stroke-opacity=".3" stroke-dasharray="4 4" />
-            <path :d="path" fill="none" :stroke="stats.net >= 0 ? '#1f9d55' : '#d64545'" stroke-width="2.5" vector-effect="non-scaling-stroke" />
+            <path :d="path" fill="none" :stroke="stats.net >= 0 ? '#12916b' : '#d64545'" stroke-width="2.5" vector-effect="non-scaling-stroke" />
           </svg>
         </div>
         <div v-for="i in stats.insights" :key="i.id" class="st-i" :class="i.level">
@@ -150,26 +150,26 @@ onMounted(load);
 
 <style scoped>
 .st-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-.st-g div { border-radius: 14px; padding: 8px; background: #fff; border: 1.5px solid rgba(134, 187, 160, 0.6); text-align: center; }
-.dark .st-g div, .dark .st-t { background: #2a3a32; }
+.st-g div { border-radius: 14px; padding: 8px; background: #fff; border: 1.5px solid rgba(148, 163, 184, 0.6); text-align: center; }
+.dark .st-g div, .dark .st-t { background: #26303e; }
 .st-g small { display: block; font-size: 11px; opacity: 0.7; }
 .st-g b { font-size: 17px; }
-.up { color: #1f9d55; }
+.up { color: #12916b; }
 .dn { color: #d64545; }
 .st-c { margin-bottom: 12px; }
 .st-c small { opacity: 0.7; font-size: 12px; }
 .st-c svg { width: 100%; height: 80px; display: block; color: inherit; }
-.st-i { border-radius: 12px; padding: 9px 12px; margin-bottom: 8px; font-size: 13px; line-height: 1.4; background: #e6f1ea; color: #1f3329; }
+.st-i { border-radius: 12px; padding: 9px 12px; margin-bottom: 8px; font-size: 13px; line-height: 1.4; background: #e7ebf0; color: #1a2638; }
 .st-i.warn { background: #fff0cf; color: #5c3d00; }
 h4 { margin: 14px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.75; }
 .st-r { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px dashed rgba(0, 0, 0, 0.15); font-size: 14px; }
-.st-t { border-radius: 14px; padding: 10px; margin-bottom: 10px; background: #fff; border: 1.5px solid rgba(134, 187, 160, 0.5); }
+.st-t { border-radius: 14px; padding: 10px; margin-bottom: 10px; background: #fff; border: 1.5px solid rgba(148, 163, 184, 0.5); }
 .st-th { display: flex; justify-content: space-between; font-size: 14px; }
 .st-l { font-size: 12.5px; opacity: 0.85; margin-top: 3px; }
 .st-t ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.4; }
-.st-ai { margin-top: 8px; border: 1.5px solid #4d6f5d; border-radius: 999px; padding: 6px 12px; font-weight: 800; cursor: pointer; background: #2f4a3c; color: #fff; }
+.st-ai { margin-top: 8px; border: 1.5px solid #455978; border-radius: 999px; padding: 6px 12px; font-weight: 800; cursor: pointer; background: #273852; color: #fff; }
 .st-ai:disabled { opacity: 0.5; }
-.st-aitx { font-size: 13px; line-height: 1.45; margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: #e6f1ea; color: #1f3329; white-space: pre-wrap; }
+.st-aitx { font-size: 13px; line-height: 1.45; margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: #e7ebf0; color: #1a2638; white-space: pre-wrap; }
 .st-n { font-size: 12px; opacity: 0.75; line-height: 1.4; }
 .st-n button { text-decoration: underline; border: 0; background: transparent; color: inherit; cursor: pointer; font-weight: 700; }
 </style>

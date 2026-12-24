@@ -45,10 +45,10 @@ useHead({ title: computed(() => `${current.value.title[idx.value]} - Dekrozo`) }
 .co { max-width: 640px; margin: 20px auto 0; line-height: 1.65; }
 .co h1 { font-size: 34px; margin: 18px 0 12px; font-weight: 800; }
 .co-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-.co-tabs button { border: 0; font: inherit; font-weight: 700; font-size: 13px; padding: 8px 14px; border-radius: 999px; cursor: pointer; background: rgba(134, 187, 160, 0.22); color: inherit; }
-.co-tabs button.on { background: #86bba0; color: #16281f; }
-.co-card { margin-top: 18px; padding: 18px 20px; border-radius: 18px; background: rgba(134, 187, 160, 0.18); }
+.co-tabs button { border: 0; font: inherit; font-weight: 700; font-size: 13px; padding: 8px 14px; border-radius: 999px; cursor: pointer; background: rgba(148, 163, 184, 0.22); color: inherit; }
+.co-tabs button.on { background: #7393c0; color: #121c2c; }
+.co-card { margin-top: 18px; padding: 18px 20px; border-radius: 18px; background: rgba(148, 163, 184, 0.18); }
 .co-k { font-size: 12px; opacity: .6; text-transform: uppercase; letter-spacing: 1px; }
 .co-card a { font-size: 22px; font-weight: 800; color: inherit; }
-.co-cta { margin-top: 18px; border: 0; background: #2f4a3c; color: #fff; font: inherit; font-weight: 700; padding: 12px 22px; border-radius: 999px; cursor: pointer; }
+.co-cta { margin-top: 18px; border: 0; background: #273852; color: #fff; font: inherit; font-weight: 700; padding: 12px 22px; border-radius: 999px; cursor: pointer; }
 </style>

@@ -37,18 +37,18 @@ const items = computed(() => paths.value
 <style scoped>
 .dk-recent-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .dk-recent-row button {
-  border: 1.5px solid rgba(134, 187, 160, 0.6);
+  border: 1.5px solid rgba(148, 163, 184, 0.6);
   border-radius: 14px;
   padding: 9px 16px;
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  color: #2f4a3c;
-  background: linear-gradient(180deg, #ffffff, #e3efe7);
-  box-shadow: 0 1px 0 #fff inset, 0 3px 0 #a9cdb8, 0 8px 12px rgba(47, 74, 60, 0.1);
+  color: #273852;
+  background: #fff;
+  box-shadow: 0 1px 0 #fff inset, 0 8px 12px rgba(15, 23, 42, 0.1);
   transition: transform 0.12s ease;
 }
 .dk-recent-row button:hover { transform: translateY(-2px); }
-.dark .dk-recent-row button { color: #d9eee2; background: linear-gradient(180deg, #3b4f44, #2a3a32); box-shadow: 0 3px 0 #1c2822; }
+.dark .dk-recent-row button { color: #dae2ed; background: linear-gradient(180deg, #364254, #26303e); box-shadow: none; }
 </style>

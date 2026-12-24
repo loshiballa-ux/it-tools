@@ -221,7 +221,7 @@ onMounted(async () => {
 <style scoped src="../../utils/dk-lab.css"></style>
 
 <style scoped>
-.hero { display: flex; gap: 12px; align-items: center; border-radius: 22px; padding: 16px; margin-bottom: 14px; color: #fff; background: radial-gradient(120% 140% at 0% 0%, #4d7a63 0%, #2f4a3c 55%, #1d2f26 100%); }
+.hero { display: flex; gap: 12px; align-items: center; border-radius: 22px; padding: 16px; margin-bottom: 14px; color: #fff; background: radial-gradient(120% 140% at 0% 0%, #415d86 0%, #273852 55%, #182334 100%); }
 .hero span { font-size: 34px; }
 .hero h2 { margin: 0; font-size: 20px; }
 .hero p { margin: 2px 0 0; font-size: 13px; opacity: 0.85; line-height: 1.4; }

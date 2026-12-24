@@ -116,15 +116,15 @@ onBeforeUnmount(() => {
         <svg class="gl-scene" viewBox="0 -24 320 194" aria-hidden="true">
           <defs>
             <linearGradient id="gl-grass" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#3f9d63" />
-              <stop offset="1" stop-color="#1f6b40" />
+              <stop offset="0" stop-color="#1fa27a" />
+              <stop offset="1" stop-color="#0b6249" />
             </linearGradient>
             <pattern id="gl-net" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
               <path d="M0 0H9M0 0V9" stroke="rgba(255,255,255,.75)" stroke-width="1" fill="none" />
             </pattern>
             <radialGradient id="gl-ball" cx="35%" cy="30%" r="75%">
               <stop offset="0" stop-color="#fff" />
-              <stop offset="1" stop-color="#c9d3cd" />
+              <stop offset="1" stop-color="#cacdd2" />
             </radialGradient>
           </defs>
           <rect x="0" y="146" width="320" height="24" fill="url(#gl-grass)" />
@@ -137,23 +137,23 @@ onBeforeUnmount(() => {
           <circle class="gl-flash" cx="262" cy="118" r="10" fill="#fff" />
           <!-- the player: standing leg, body, then the kicking leg -->
           <g class="gl-body">
-            <path d="M50 50V78" stroke="#f3f6f4" stroke-width="16" stroke-linecap="round" />
-            <path d="M50 76V136" stroke="#1f7a45" stroke-width="11" stroke-linecap="round" />
-            <ellipse cx="56" cy="142" rx="15" ry="6" fill="#14201a" />
+            <path d="M50 50V78" stroke="#f3f4f6" stroke-width="16" stroke-linecap="round" />
+            <path d="M50 76V136" stroke="#0c7a5a" stroke-width="11" stroke-linecap="round" />
+            <ellipse cx="56" cy="142" rx="15" ry="6" fill="#121822" />
             <rect x="44" y="12" width="32" height="44" rx="13" fill="#ffd54a" />
             <path d="M52 24L60 40L68 24" fill="none" stroke="#e0a800" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
             <circle cx="60" cy="-2" r="12" fill="#f1c9a5" />
             <path d="M48 -4C50 -14 70 -14 72 -4C66 -8 54 -8 48 -4Z" fill="#3b2a20" />
           </g>
           <g class="gl-leg">
-            <path d="M0 0V44" stroke="#f3f6f4" stroke-width="16" stroke-linecap="round" />
-            <path d="M0 40V82" stroke="#1f7a45" stroke-width="11" stroke-linecap="round" />
-            <path d="M-6 80H20C28 80 30 92 22 94H-8Z" fill="#14201a" />
+            <path d="M0 0V44" stroke="#f3f4f6" stroke-width="16" stroke-linecap="round" />
+            <path d="M0 40V82" stroke="#0c7a5a" stroke-width="11" stroke-linecap="round" />
+            <path d="M-6 80H20C28 80 30 92 22 94H-8Z" fill="#121822" />
             <path d="M-3 86H19" stroke="#fff" stroke-width="2" stroke-linecap="round" />
           </g>
           <g class="gl-ball">
-            <circle r="9" fill="url(#gl-ball)" stroke="#33423a" stroke-width="1" />
-            <path d="M0-4L4-1L2.5 3.5H-2.5L-4-1Z" fill="#33423a" />
+            <circle r="9" fill="url(#gl-ball)" stroke="#2f3846" stroke-width="1" />
+            <path d="M0-4L4-1L2.5 3.5H-2.5L-4-1Z" fill="#2f3846" />
           </g>
         </svg>
         <i v-for="n in 14" :key="n" class="gl-p" :style="{ '--x': `${Math.round(Math.cos(n * 0.449) * (150 + (n % 4) * 36))}px`, '--y': `${Math.round(Math.sin(n * 0.449) * (110 + (n % 3) * 30))}px`, '--c': ['#ffd54a', '#fff', '#8dffb8', '#ff7a59'][n % 4], 'animationDelay': `${1.0 + (n % 3) * 0.03}s` }" />

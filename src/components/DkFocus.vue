@@ -86,31 +86,31 @@ const cards = computed(() => [
 .fc-head h2 { font-size: 26px; font-weight: 800; margin: 0; }
 .fc-head p { margin: 4px 0 16px; opacity: 0.7; }
 .fc button { font-family: inherit; }
-.fc-live { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; cursor: pointer; border: 0; border-radius: 22px; padding: 18px 20px; margin-bottom: 16px; color: #fff; background: linear-gradient(135deg, #2f4a3c, #4f8f72); box-shadow: 0 2px 0 rgba(255, 255, 255, 0.25) inset, 0 7px 0 #1f3329, 0 20px 30px rgba(31, 51, 41, 0.3); transition: transform 0.15s ease; }
+.fc-live { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; cursor: pointer; border: 0; border-radius: 22px; padding: 18px 20px; margin-bottom: 16px; color: #fff; background: linear-gradient(135deg, #273852, #12916b); box-shadow: 0 2px 0 rgba(255, 255, 255, 0.25) inset, 0 20px 30px rgba(15, 23, 42, 0.3); transition: transform 0.15s ease; }
 .fc-live:hover { transform: translateY(-3px); }
-.fc-live:active { transform: translateY(4px); box-shadow: 0 2px 0 #1f3329; }
+.fc-live:active { transform: translateY(4px); box-shadow: none; }
 .fc-live-ic { font-size: 34px; }
 .fc-live-tx { flex: 1; display: flex; flex-direction: column; }
 .fc-live-tx b { font-size: 20px; }
 .fc-live-tx small { opacity: 0.85; font-size: 13px; }
 .fc-live-go { font-size: 26px; }
 .fc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
-.fc-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; cursor: pointer; border: 1.5px solid rgba(134, 187, 160, 0.55); border-radius: 20px; padding: 16px; color: #25322b; background: linear-gradient(160deg, #fff, #eef6f0); box-shadow: 0 2px 0 #fff inset, 0 6px 0 rgba(134, 187, 160, 0.45), 0 16px 24px rgba(47, 74, 60, 0.12); transition: transform 0.2s ease; }
-.dark .fc-card { color: #e7f3ec; background: linear-gradient(160deg, #2e3d35, #232e28); box-shadow: 0 6px 0 #17201b; }
+.fc-card { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; cursor: pointer; border: 1.5px solid rgba(148, 163, 184, 0.55); border-radius: 20px; padding: 16px; color: #222a35; background: #fff; box-shadow: 0 2px 0 #fff inset, 0 16px 24px rgba(15, 23, 42, 0.12); transition: transform 0.2s ease; }
+.dark .fc-card { color: #e8ecf2; background: linear-gradient(160deg, #2a3341, #212730); box-shadow: none; }
 .fc-card:hover { transform: perspective(800px) rotateX(4deg) translateY(-6px); }
 .fc-card:active { transform: translateY(3px); }
 .fc-ic { font-size: 28px; margin-bottom: 4px; }
 .fc-card b { font-size: 16px; }
 .fc-card small { opacity: 0.7; font-size: 13px; }
-.fc-acc { margin-top: 18px; display: grid; gap: 14px; border-radius: 22px; padding: 20px; background: #86bba0; color: #16281f; box-shadow: 0 2px 0 rgba(255, 255, 255, 0.4) inset, 0 6px 0 #5f9a7f, 0 18px 26px rgba(47, 74, 60, 0.2); }
+.fc-acc { margin-top: 18px; display: grid; gap: 14px; border-radius: 22px; padding: 20px; background: #7393c0; color: #121c2c; box-shadow: 0 2px 0 rgba(255, 255, 255, 0.4) inset, 0 18px 26px rgba(15, 23, 42, 0.2); }
 .fc-acc h3 { margin: 0 0 4px; font-size: 20px; font-weight: 800; }
 .fc-muted { margin: 0; font-size: 14px; opacity: 0.85; }
 .fc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .fc-stats > div { background: rgba(255, 255, 255, 0.5); border-radius: 14px; padding: 10px 12px; }
 .fc-stats small { display: block; font-size: 12px; opacity: 0.75; }
 .fc-stats b { font-size: 20px; }
-.up { color: #1d6b43; }
+.up { color: #0b6249; }
 .down { color: #b0344a; }
-.fc-btn { justify-self: start; border: 0; border-radius: 14px; padding: 11px 20px; font-weight: 700; font-size: 14px; cursor: pointer; color: #fff; background: linear-gradient(180deg, #4d6f5d, #2f4a3c); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 4px 0 #1f3329, 0 10px 16px rgba(31, 51, 41, 0.3); }
+.fc-btn { justify-self: start; border: 0; border-radius: 14px; padding: 11px 20px; font-weight: 700; font-size: 14px; cursor: pointer; color: #fff; background: linear-gradient(180deg, #455978, #273852); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 10px 16px rgba(15, 23, 42, 0.3); }
 .fc-btn:active { transform: translateY(3px); box-shadow: none; }
 </style>

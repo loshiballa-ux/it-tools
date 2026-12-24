@@ -471,7 +471,7 @@ export const SQ2EN: Record<string, string> = {
   'Opaciteti: {}%': 'Opacity: {}%',
   'Këndet: {}px': 'Corners: {}px',
   'Brenda (inset)': 'Inside (inset)',
-  'Shkruaj një ngjyrë hex të vlefshme (p.sh. #4f8f72).': 'Enter a valid hex color (e.g. #4f8f72).',
+  'Shkruaj një ngjyrë hex të vlefshme (p.sh. #12916b).': 'Enter a valid hex color (e.g. #12916b).',
   'Plotësuese': 'Complementary',
   'Analoge': 'Analogous',
   'Triadike': 'Triadic',

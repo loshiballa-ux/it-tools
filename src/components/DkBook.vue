@@ -176,30 +176,30 @@ function toggle(id: string) {
 <style scoped>
 .bk { margin-top: 12px; }
 .bk-h { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.75; margin-bottom: 6px; }
-.bk-h span { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 99px; background: #2fa866; color: #fff; font-size: 11px; }
-.bk-m { margin-bottom: 6px; border: 1.5px solid rgba(134, 187, 160, 0.6); border-radius: 12px; overflow: hidden; background: rgba(255, 255, 255, 0.55); }
+.bk-h span { display: inline-block; margin-left: 6px; padding: 0 7px; border-radius: 99px; background: #1fa27a; color: #fff; font-size: 11px; }
+.bk-m { margin-bottom: 6px; border: 1.5px solid rgba(148, 163, 184, 0.6); border-radius: 12px; overflow: hidden; background: rgba(255, 255, 255, 0.55); }
 .dark .bk-m { background: rgba(0, 0, 0, 0.2); }
 .bk-t { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 12px; border: 0; background: transparent; color: inherit; font-weight: 700; font-size: 14px; text-align: left; cursor: pointer; }
 .bk-t i { font-style: normal; font-size: 11px; opacity: 0.6; }
 .bk-g { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 0 10px 10px; }
 .bk-g.three { grid-template-columns: repeat(3, 1fr); }
 .bk-g.cs { grid-template-columns: repeat(4, 1fr); }
-.bk-c { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; border: 1.5px solid rgba(134, 187, 160, 0.7); border-radius: 12px; padding: 6px 4px; cursor: pointer; color: #2f4a3c; background: linear-gradient(180deg, #fff, #e6f1ea); box-shadow: 0 3px 0 #a9cdb8; }
+.bk-c { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; border: 1.5px solid rgba(148, 163, 184, 0.7); border-radius: 12px; padding: 6px 4px; cursor: pointer; color: #273852; background: #fff; box-shadow: none; }
 .bk-c small { font-size: 11px; font-weight: 700; opacity: 0.75; max-width: 100%; text-align: center; line-height: 1.15; }
 .bk-c b { font-size: 16px; }
-.bk-c.rl { border-color: #1f7a45; }
-.bk-c.rl b::after { content: ' ●'; font-size: 8px; color: #2fa866; vertical-align: middle; }
+.bk-c.rl { border-color: #0c7a5a; }
+.bk-c.rl b::after { content: ' ●'; font-size: 8px; color: #1fa27a; vertical-align: middle; }
 .bk-c.on b::after { color: #fff; }
-.bk-dot { color: #2fa866; }
-.bk-c.on { background: linear-gradient(180deg, #2fa866, #1f7a45); color: #fff; border-color: #14502d; box-shadow: 0 3px 0 #14502d; }
-.dark .bk-c:not(.on) { color: #d9eee2; background: linear-gradient(180deg, #3b4f44, #2a3a32); box-shadow: 0 3px 0 #1c2822; }
+.bk-dot { color: #1fa27a; }
+.bk-c.on { background: linear-gradient(180deg, #1fa27a, #0c7a5a); color: #fff; border-color: #0b4d3b; box-shadow: none; }
+.dark .bk-c:not(.on) { color: #dae2ed; background: linear-gradient(180deg, #364254, #26303e); box-shadow: none; }
 .bk-n { font-size: 11px; opacity: 0.7; margin: 6px 2px 0; line-height: 1.35; }
 .bk-r { margin-left: 6px; text-decoration: underline; border: 0; background: transparent; color: inherit; cursor: pointer; font-weight: 700; }
 .bk-bb { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
-.bk-bb button { align-self: flex-start; border: 1.5px solid #4d6f5d; border-radius: 999px; padding: 6px 14px; font-weight: 800; cursor: pointer; background: #fff; color: #2f4a3c; }
-.bk-bb button.on { background: #2f4a3c; color: #fff; }
+.bk-bb button { align-self: flex-start; border: 1.5px solid #455978; border-radius: 999px; padding: 6px 14px; font-weight: 800; cursor: pointer; background: #fff; color: #273852; }
+.bk-bb button.on { background: #273852; color: #fff; }
 .bk-bb small, .bk-bp small { font-size: 11px; opacity: 0.7; display: block; margin-top: 4px; }
-.bk-bp { font-size: 13px; padding: 8px 10px; margin-bottom: 8px; border-radius: 10px; background: #e6f1ea; color: #1f3329; }
-.bk-add { display: block; margin-top: 6px; border: 0; border-radius: 999px; padding: 7px 14px; font-weight: 900; cursor: pointer; background: #1f7a45; color: #fff; }
+.bk-bp { font-size: 13px; padding: 8px 10px; margin-bottom: 8px; border-radius: 10px; background: #e7ebf0; color: #1a2638; }
+.bk-add { display: block; margin-top: 6px; border: 0; border-radius: 999px; padding: 7px 14px; font-weight: 900; cursor: pointer; background: #0c7a5a; color: #fff; }
 .bk-c:disabled { opacity: 0.35; cursor: not-allowed; }
 </style>

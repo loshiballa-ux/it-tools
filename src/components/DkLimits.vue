@@ -100,14 +100,14 @@ onBeforeUnmount(() => clearInterval(timer));
 
 <style scoped>
 .lm label { display: block; font-weight: 700; font-size: 13px; margin: 10px 0 4px; }
-.lm input[type='text'], .lm input:not([type]) { display: block; width: 100%; margin-top: 4px; border: 1.5px solid rgba(134, 187, 160, 0.8); border-radius: 12px; padding: 9px 12px; font-size: 16px; background: #fff; color: #1f2d26; box-sizing: border-box; }
+.lm input[type='text'], .lm input:not([type]) { display: block; width: 100%; margin-top: 4px; border: 1.5px solid rgba(148, 163, 184, 0.8); border-radius: 12px; padding: 9px 12px; font-size: 16px; background: #fff; color: #1c2430; box-sizing: border-box; }
 .lm-ck { display: flex !important; gap: 8px; align-items: center; font-weight: 600 !important; }
-.lm-b, .lm-o { border: 1.5px solid #4d6f5d; border-radius: 999px; padding: 8px 16px; font-weight: 800; cursor: pointer; background: linear-gradient(180deg, #4d6f5d, #2f4a3c); color: #fff; box-shadow: 0 3px 0 #1f3329; margin-top: 10px; }
+.lm-b, .lm-o { border: 1.5px solid #455978; border-radius: 999px; padding: 8px 16px; font-weight: 800; cursor: pointer; background: linear-gradient(180deg, #455978, #273852); color: #fff; box-shadow: none; margin-top: 10px; }
 .lm-row { display: flex; gap: 8px; }
-.lm-o { background: #fff; color: #2f4a3c; margin-top: 0; }
+.lm-o { background: #fff; color: #273852; margin-top: 0; }
 h4 { margin: 16px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.75; }
 .lm-n { font-size: 12px; opacity: 0.75; line-height: 1.4; }
 .lm-pause, .lm-rc { border-radius: 12px; padding: 9px 12px; background: #fff0cf; color: #5c3d00; font-size: 13px; margin: 10px 0; }
-.lm-m { font-size: 13px; color: #1f7a45; font-weight: 700; }
+.lm-m { font-size: 13px; color: #0c7a5a; font-weight: 700; }
 .lm-m.err { color: #c0392b; }
 </style>

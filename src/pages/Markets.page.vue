@@ -222,8 +222,8 @@ onBeforeUnmount(() => clearInterval(timer));
         <div v-if="chart" class="pm-chart">
           <small>{{ outName(sel.outcomes[0]?.name || '') }} · 7 {{ T('ditët e fundit', 'days') }}: {{ pct(chart.first) }} → <b>{{ pct(chart.last) }}</b></small>
           <svg viewBox="0 0 300 112" preserveAspectRatio="none" role="img" :aria-label="T('Historiku i çmimit', 'Price history')">
-            <path :d="chart.area" fill="rgba(47, 143, 106, 0.15)" />
-            <path :d="chart.d" fill="none" stroke="#2f8f6a" stroke-width="2.5" vector-effect="non-scaling-stroke" />
+            <path :d="chart.area" fill="rgba(18, 145, 107, 0.15)" />
+            <path :d="chart.d" fill="none" stroke="#0f8664" stroke-width="2.5" vector-effect="non-scaling-stroke" />
           </svg>
           <div class="pm-ax">
             <span>{{ pct(chart.hi) }}</span><span>{{ pct(chart.lo) }}</span>
@@ -267,39 +267,39 @@ onBeforeUnmount(() => clearInterval(timer));
 
 <style scoped>
 .pm { max-width: 1000px; margin: 0 auto; padding-bottom: 40px; }
-.pm-hero { position: relative; overflow: hidden; border-radius: 24px; padding: 20px 18px; margin-bottom: 12px; color: #fff; background: radial-gradient(120% 140% at 0% 0%, #5b4d8a 0%, #2f4a3c 60%, #1d2f26 100%); }
+.pm-hero { position: relative; overflow: hidden; border-radius: 24px; padding: 20px 18px; margin-bottom: 12px; color: #fff; background: radial-gradient(120% 140% at 0% 0%, #5b4d8a 0%, #273852 60%, #182334 100%); }
 .pm-orb { position: absolute; right: -6px; top: -10px; font-size: 90px; opacity: 0.25; }
 .pm-hero h1 { margin: 0 0 6px; font-size: 26px; }
 .pm-hero p { margin: 0 0 8px; font-size: 14px; line-height: 1.5; opacity: 0.9; max-width: 640px; }
 .pm-hero small { font-size: 11.5px; opacity: 0.8; }
-.pm-bar input { width: 100%; box-sizing: border-box; border: 1.5px solid rgba(134, 187, 160, 0.8); border-radius: 14px; padding: 11px 14px; font-size: 16px; background: #fff; color: #1f2d26; margin-bottom: 8px; }
+.pm-bar input { width: 100%; box-sizing: border-box; border: 1.5px solid rgba(148, 163, 184, 0.8); border-radius: 14px; padding: 11px 14px; font-size: 16px; background: #fff; color: #1c2430; margin-bottom: 8px; }
 .pm-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 4px; scrollbar-width: none; align-items: center; }
-.pm-chips button { flex: none; border: 1.5px solid rgba(134, 187, 160, 0.7); background: #fff; color: #2f4a3c; border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: 13px; cursor: pointer; }
-.pm-chips button.on { background: #2f4a3c; border-color: #2f4a3c; color: #fff; }
+.pm-chips button { flex: none; border: 1.5px solid rgba(148, 163, 184, 0.7); background: #fff; color: #273852; border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: 13px; cursor: pointer; }
+.pm-chips button.on { background: #273852; border-color: #273852; color: #fff; }
 .pm-chips button span { opacity: 0.6; margin-left: 2px; }
-.pm-sep { width: 1px; height: 22px; background: rgba(134, 187, 160, 0.6); flex: none; }
-.dark .pm-chips button:not(.on), .dark .pm-c, .dark .pm-sheet { background: #24322b; color: #e3f1e9; }
+.pm-sep { width: 1px; height: 22px; background: rgba(148, 163, 184, 0.6); flex: none; }
+.dark .pm-chips button:not(.on), .dark .pm-c, .dark .pm-sheet { background: #212935; color: #e4e9f0; }
 .pm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; margin-top: 6px; }
-.pm-c { border-radius: 18px; padding: 14px; background: #fff; border: 1.5px solid rgba(134, 187, 160, 0.5); color: #1f2d26; cursor: pointer; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 4px 14px rgba(47, 74, 60, 0.06); }
+.pm-c { border-radius: 18px; padding: 14px; background: #fff; border: 1.5px solid rgba(148, 163, 184, 0.5); color: #1c2430; cursor: pointer; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06); }
 .pm-ch { display: flex; gap: 10px; align-items: center; }
-.pm-ch img, .pm-ic { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; flex: none; background: rgba(134, 187, 160, 0.2); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.pm-ch img, .pm-ic { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; flex: none; background: rgba(148, 163, 184, 0.2); display: flex; align-items: center; justify-content: center; font-size: 20px; }
 .pm-ch b { font-size: 14.5px; line-height: 1.3; }
 .pm-ol { display: flex; justify-content: space-between; font-size: 13px; gap: 8px; }
 .pm-ol span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pm-bar2 { height: 7px; border-radius: 99px; background: rgba(134, 187, 160, 0.2); overflow: hidden; margin-top: 3px; }
-.pm-bar2 i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #7fd6a5, #2f8f6a); }
+.pm-bar2 { height: 7px; border-radius: 99px; background: rgba(148, 163, 184, 0.2); overflow: hidden; margin-top: 3px; }
+.pm-bar2 i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #7fd6a5, #0f8664); }
 .pm-bar2 i.no { background: linear-gradient(90deg, #f0b2b2, #d64545); }
 .pm-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 11.5px; opacity: 0.85; align-items: center; margin-top: auto; }
 .pm-src { font-weight: 900; font-size: 10.5px; border-radius: 99px; padding: 2px 8px; color: #fff; background: #5b4d8a; text-transform: uppercase; letter-spacing: 0.04em; }
-.pm-src.kalshi { background: #1f7a5a; }
-.up { color: #1f9d55; font-weight: 800; }
+.pm-src.kalshi { background: #0c7a5a; }
+.up { color: #12916b; font-weight: 800; }
 .dn { color: #d64545; font-weight: 800; }
-.pm-more { display: block; margin: 12px auto; border: 1.5px solid #2f4a3c; background: #fff; color: #2f4a3c; border-radius: 999px; padding: 9px 18px; font-weight: 800; cursor: pointer; }
+.pm-more { display: block; margin: 12px auto; border: 1.5px solid #273852; background: #fff; color: #273852; border-radius: 999px; padding: 9px 18px; font-weight: 800; cursor: pointer; }
 .pm-n { font-size: 12px; opacity: 0.75; line-height: 1.45; }
 .pm-n button { text-decoration: underline; border: 0; background: transparent; color: inherit; font-weight: 700; cursor: pointer; }
-.pm-modal { position: fixed; inset: 0; z-index: 210; background: rgba(15, 25, 20, 0.55); display: flex; align-items: flex-end; justify-content: center; }
-.pm-sheet { position: relative; width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto; background: #fff; color: #1f2d26; border-radius: 24px 24px 0 0; padding: 18px 16px 30px; box-sizing: border-box; }
-.pm-x { position: absolute; right: 12px; top: 12px; border: 0; background: rgba(134, 187, 160, 0.25); width: 34px; height: 34px; border-radius: 50%; font-size: 16px; cursor: pointer; color: inherit; }
+.pm-modal { position: fixed; inset: 0; z-index: 210; background: rgba(10, 15, 25, 0.55); display: flex; align-items: flex-end; justify-content: center; }
+.pm-sheet { position: relative; width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto; background: #fff; color: #1c2430; border-radius: 24px 24px 0 0; padding: 18px 16px 30px; box-sizing: border-box; }
+.pm-x { position: absolute; right: 12px; top: 12px; border: 0; background: rgba(148, 163, 184, 0.25); width: 34px; height: 34px; border-radius: 50%; font-size: 16px; cursor: pointer; color: inherit; }
 .pm-sheet h2 { margin: 8px 40px 10px 0; font-size: 19px; line-height: 1.3; }
 .pm-chart small { font-size: 12px; opacity: 0.8; }
 .pm-chart svg { width: 100%; height: 130px; display: block; margin-top: 4px; }
@@ -308,9 +308,9 @@ onBeforeUnmount(() => clearInterval(timer));
 .pm-t th, .pm-t td { padding: 7px 4px; text-align: right; border-bottom: 1px dashed rgba(0, 0, 0, 0.12); }
 .pm-t th:first-child, .pm-t td:first-child { text-align: left; }
 .pm-kv { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
-.pm-kv div { border-radius: 12px; padding: 8px 10px; background: rgba(134, 187, 160, 0.16); }
+.pm-kv div { border-radius: 12px; padding: 8px 10px; background: rgba(148, 163, 184, 0.16); }
 .pm-kv small { display: block; font-size: 11px; opacity: 0.7; }
 .pm-d summary { cursor: pointer; font-weight: 800; font-size: 13px; }
 .pm-d p { font-size: 12.5px; line-height: 1.5; white-space: pre-wrap; opacity: 0.85; }
-.pm-learn { margin: 12px 0 8px; padding: 10px 12px; border-radius: 14px; background: #eef6f1; color: #1f3329; font-size: 13px; line-height: 1.45; }
+.pm-learn { margin: 12px 0 8px; padding: 10px 12px; border-radius: 14px; background: #eef1f6; color: #1a2638; font-size: 13px; line-height: 1.45; }
 </style>

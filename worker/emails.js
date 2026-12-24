@@ -93,26 +93,26 @@ function layout({ lang, preheader, title, bodyHtml }) {
 <meta name="color-scheme" content="light">
 <title>${escapeHtml(title)}</title>
 </head>
-<body style="margin:0;padding:0;background:#f6f8f4;">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f6f8f4;">${escapeHtml(preheader)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f8f4;">
+<body style="margin:0;padding:0;background:#f4f6f8;">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f4f6f8;">${escapeHtml(preheader)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f8;">
 <tr><td align="center" style="padding:28px 12px;">
-  <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:20px;overflow:hidden;box-shadow:0 8px 30px rgba(47,74,60,0.12);">
-    <tr><td align="center" bgcolor="#86bba0" style="background:#86bba0;padding:34px 24px;">
-      <div style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:800;letter-spacing:6px;color:#16281f;">DEKROZO</div>
-      <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#2f4a3c;margin-top:6px;">${c.tagline}</div>
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:20px;overflow:hidden;box-shadow:0 8px 30px rgba(15, 23, 42,0.12);">
+    <tr><td align="center" bgcolor="#6fc4a4" style="background:#6fc4a4;padding:34px 24px;">
+      <div style="font-family:Arial,Helvetica,sans-serif;font-size:30px;font-weight:800;letter-spacing:6px;color:#121c2c;">DEKROZO</div>
+      <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#273852;margin-top:6px;">${c.tagline}</div>
     </td></tr>
-    <tr><td style="padding:34px 36px 10px 36px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#3a4a41;">
+    <tr><td style="padding:34px 36px 10px 36px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#36404e;">
       ${bodyHtml}
     </td></tr>
     <tr><td style="padding:10px 36px 30px 36px;">
-      <hr style="border:none;border-top:1px solid #d8e3d6;margin:0 0 16px 0;">
-      <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.6;color:#8a9a90;">
-        <strong style="color:#64746a;">${c.authBrand}</strong>
+      <hr style="border:none;border-top:1px solid #d7dce2;margin:0 0 16px 0;">
+      <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:11px;line-height:1.6;color:#8b9199;">
+        <strong style="color:#656b73;">${c.authBrand}</strong>
         ${c.authBody}
         ${c.authLinks} ${SITE}. ${c.authIgnore}
       </p>
-      <p style="margin:10px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#8a9a90;">© ${year} Dekrozo · dekrozo.com</p>
+      <p style="margin:10px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#8b9199;">© ${year} Dekrozo · dekrozo.com</p>
     </td></tr>
   </table>
 </td></tr>
@@ -132,16 +132,16 @@ export function verificationEmail({ firstName, lastName, code, purpose = 'signup
   const fullName = `${firstName} ${lastName}`;
   const digits = String(code)
     .split('')
-    .map(d => `<td align="center" width="46" style="width:46px;height:58px;background:#e7efe6;border:2px solid #86bba0;border-radius:12px;font-family:'Courier New',monospace;font-size:32px;font-weight:700;color:#25322b;">${escapeHtml(d)}</td>`)
+    .map(d => `<td align="center" width="46" style="width:46px;height:58px;background:#e6eaef;border:2px solid #6fc4a4;border-radius:12px;font-family:'Courier New',monospace;font-size:32px;font-weight:700;color:#222a35;">${escapeHtml(d)}</td>`)
     .join('<td width="8" style="width:8px;"></td>');
 
   const title = login ? c.loginTitle : c.signupTitle;
   const bodyHtml = `
-      <h1 style="margin:0 0 14px 0;font-size:24px;line-height:1.3;color:#25322b;">${title}</h1>
+      <h1 style="margin:0 0 14px 0;font-size:24px;line-height:1.3;color:#222a35;">${title}</h1>
       <p style="margin:0 0 14px 0;">${c.hello} <strong>${escapeHtml(fullName)}</strong>,</p>
       <p style="margin:0 0 22px 0;">${login ? c.loginIntro : c.signupIntro}</p>
       <table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:0 auto 22px auto;"><tr>${digits}</tr></table>
-      <p style="margin:0 0 8px 0;text-align:center;font-size:14px;color:#64746a;">${c.validFor}</p>`;
+      <p style="margin:0 0 8px 0;text-align:center;font-size:14px;color:#656b73;">${c.validFor}</p>`;
 
   const text = [
     `${c.hello} ${fullName},`,
@@ -166,22 +166,22 @@ export function welcomeEmail({ firstName, lastName, email, lang = 'sq' }) {
   const fullName = `${firstName} ${lastName}`;
   const item = (color, emoji, title, text) => `
       <tr>
-        <td width="48" valign="top" style="padding:0 0 14px 0;"><div style="width:40px;height:40px;line-height:40px;text-align:center;border-radius:12px;background:${color};font-size:13px;font-weight:700;letter-spacing:1px;color:#25322b;font-family:Arial,Helvetica,sans-serif;">${emoji}</div></td>
-        <td valign="top" style="padding:0 0 14px 6px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#3a4a41;"><strong style="color:#25322b;">${title}</strong><br>${text}</td>
+        <td width="48" valign="top" style="padding:0 0 14px 0;"><div style="width:40px;height:40px;line-height:40px;text-align:center;border-radius:12px;background:${color};font-size:13px;font-weight:700;letter-spacing:1px;color:#222a35;font-family:Arial,Helvetica,sans-serif;">${emoji}</div></td>
+        <td valign="top" style="padding:0 0 14px 6px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#36404e;"><strong style="color:#222a35;">${title}</strong><br>${text}</td>
       </tr>`;
 
   const bodyHtml = `
-      <h1 style="margin:0 0 14px 0;font-size:26px;line-height:1.3;color:#25322b;">${escapeHtml(c.welcome(firstName))}</h1>
+      <h1 style="margin:0 0 14px 0;font-size:26px;line-height:1.3;color:#222a35;">${escapeHtml(c.welcome(firstName))}</h1>
       <p style="margin:0 0 14px 0;">${c.hello} <strong>${escapeHtml(fullName)}</strong>,</p>
       <p style="margin:0 0 22px 0;">${c.created} <strong>${escapeHtml(email)}</strong>. ${c.glad}</p>
       <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 10px 0;">
-        ${item('#e7efe6', '01', c.i1[0], c.i1[1])}
+        ${item('#e6eaef', '01', c.i1[0], c.i1[1])}
         ${item('#f2e2c6', '02', c.i2[0], c.i2[1])}
-        ${item('#cfe3d4', '03', c.i3[0], c.i3[1])}
+        ${item('#d0d8e2', '03', c.i3[0], c.i3[1])}
       </table>
       <table role="presentation" cellpadding="0" cellspacing="0" align="center" style="margin:10px auto 24px auto;"><tr>
-        <td align="center" bgcolor="#86bba0" style="border-radius:999px;background:#86bba0;">
-          <a href="${SITE}" style="display:inline-block;padding:14px 34px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;color:#16281f;text-decoration:none;border-radius:999px;">${c.open}</a>
+        <td align="center" bgcolor="#6fc4a4" style="border-radius:999px;background:#6fc4a4;">
+          <a href="${SITE}" style="display:inline-block;padding:14px 34px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;color:#121c2c;text-decoration:none;border-radius:999px;">${c.open}</a>
         </td>
       </tr></table>`;
 
@@ -207,11 +207,11 @@ export function ticketsEmail({ firstName, done, lang = 'sq' }) {
   const en = lang === 'en';
   const eur = c => `€${(c / 100).toFixed(2)}`;
   const label = s => (s.status === 'won' ? (en ? 'WON' : 'FITUAR') : s.status === 'lost' ? (en ? 'LOST' : 'HUMBUR') : (en ? 'VOID, stake returned' : 'ANULUAR, u kthye stake'));
-  const rows = done.slice(0, 10).map(s => ({ label: label(s), line: `${s.legs} ${en ? (s.legs === 1 ? 'selection' : 'selections') : 'zgjedhje'} · ${en ? 'stake' : 'stake'} ${eur(s.stake)}${s.payout > 0 ? ` · ${en ? 'returned' : 'kthim'} ${eur(s.payout)}` : ''}`, color: s.status === 'won' ? '#1f7a45' : s.status === 'lost' ? '#c05a6a' : '#64746a' }));
+  const rows = done.slice(0, 10).map(s => ({ label: label(s), line: `${s.legs} ${en ? (s.legs === 1 ? 'selection' : 'selections') : 'zgjedhje'} · ${en ? 'stake' : 'stake'} ${eur(s.stake)}${s.payout > 0 ? ` · ${en ? 'returned' : 'kthim'} ${eur(s.payout)}` : ''}`, color: s.status === 'won' ? '#0c7a5a' : s.status === 'lost' ? '#c05a6a' : '#656b73' }));
   const subject = en ? `${done.length} of your virtual tickets just closed` : `${done.length} kupona të tu virtualë sapo u mbyllën`;
   const intro = en ? `Hi ${firstName}, these play-money tickets were settled:` : `Përshëndetje ${firstName}, këta kupona me para virtuale u mbyllën:`;
   const foot = en ? 'This is a simulation: no real money is involved. You can switch these emails off in Sports, My bets, My limits.' : 'Kjo është simulim: nuk përfshihen para reale. Mund t\'i çaktivizosh këto email te Ndeshje, Kuponët e mi, Kufijtë e mi.';
-  const html = `<!doctype html><html lang="${en ? 'en' : 'sq'}"><body style="margin:0;background:#f6f8f4;font-family:Segoe UI,Arial,sans-serif;color:#25322b"><table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px"><table width="520" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fff;border-radius:18px;padding:24px"><tr><td><div style="font-weight:800;letter-spacing:4px">DEKROZO</div><p style="margin:16px 0">${escapeHtml(intro)}</p>${rows.map(r => `<div style="padding:10px 12px;border-radius:12px;background:#f6f8f4;margin-bottom:8px"><b style="color:${r.color}">${escapeHtml(r.label)}</b><br><span style="color:#64746a;font-size:14px">${escapeHtml(r.line)}</span></div>`).join('')}<p style="color:#64746a;font-size:12px;margin-top:18px">${escapeHtml(foot)}</p><p style="color:#64746a;font-size:12px">${SITE}</p></td></tr></table></td></tr></table></body></html>`;
+  const html = `<!doctype html><html lang="${en ? 'en' : 'sq'}"><body style="margin:0;background:#f4f6f8;font-family:Segoe UI,Arial,sans-serif;color:#222a35"><table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px"><table width="520" cellpadding="0" cellspacing="0" style="max-width:520px;background:#fff;border-radius:18px;padding:24px"><tr><td><div style="font-weight:800;letter-spacing:4px">DEKROZO</div><p style="margin:16px 0">${escapeHtml(intro)}</p>${rows.map(r => `<div style="padding:10px 12px;border-radius:12px;background:#f4f6f8;margin-bottom:8px"><b style="color:${r.color}">${escapeHtml(r.label)}</b><br><span style="color:#656b73;font-size:14px">${escapeHtml(r.line)}</span></div>`).join('')}<p style="color:#656b73;font-size:12px;margin-top:18px">${escapeHtml(foot)}</p><p style="color:#656b73;font-size:12px">${SITE}</p></td></tr></table></td></tr></table></body></html>`;
   const text = `${intro}\n\n${rows.map(r => `- ${r.label}: ${r.line}`).join('\n')}\n\n${foot}\n${SITE}`;
   return { subject, html, text };
 }

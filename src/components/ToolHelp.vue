@@ -58,13 +58,13 @@ const L = computed(() => (idx.value === 1
 
 <style scoped>
 .dk-help { width: 100%; max-width: 600px; margin: 28px auto 0; display: grid; gap: 14px; }
-.dk-help-box { background: rgba(134, 187, 160, 0.14); border-radius: 18px; padding: 16px 18px; }
+.dk-help-box { background: rgba(148, 163, 184, 0.14); border-radius: 18px; padding: 16px 18px; }
 .dk-help-box h3 { margin: 0 0 8px; font-size: 15px; letter-spacing: .3px; }
 .dk-help-box p { margin: 0; line-height: 1.55; opacity: .85; font-size: 14px; }
-.dk-faq { border-top: 1px solid rgba(100, 116, 106, 0.25); }
+.dk-faq { border-top: 1px solid rgba(101, 107, 115, 0.25); }
 .dk-faq:first-of-type { border-top: 0; }
 .dk-faq-q { all: unset; box-sizing: border-box; width: 100%; display: flex; justify-content: space-between; gap: 10px; align-items: center; cursor: pointer; padding: 11px 0; font-weight: 700; font-size: 14px; }
 .dk-faq-a { padding: 0 0 12px; }
 .dk-rel { display: flex; flex-wrap: wrap; gap: 8px; }
-.dk-rel button { border: 0; background: #86bba0; color: #16281f; font: inherit; font-weight: 700; font-size: 13px; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+.dk-rel button { border: 0; background: #7393c0; color: #121c2c; font: inherit; font-weight: 700; font-size: 13px; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
 </style>

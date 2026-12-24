@@ -9,29 +9,25 @@ const T = (sq: string, en: string) => (locale.value === 'en' ? en : sq);
 
 interface Meta { kind: string; color: string; sq: string; en: string; dsq: string; den: string }
 const META: Record<string, Meta> = {
-  'Finance': { kind: 'finance', color: '#2f8f6a', sq: 'Financë & baste', en: 'Finance & betting', dsq: 'Laboratori i basteve me AI: skaner value bets, analizues ndeshjesh, arbitrazh, stake i zgjuar dhe trajner kapitali.', den: 'The AI betting lab: value bet scanner, match analyzer, arbitrage, smart stakes and bankroll coach.' },
-  'Images and videos': { kind: 'images', color: '#c0782f', sq: 'Imazhe & media', en: 'Images & media', dsq: 'Konverto, ngjesh dhe kthe imazhe në PDF direkt në shfletues.', den: 'Convert, compress and turn images into PDF right in your browser.' },
-  'Development': { kind: 'dev', color: '#4a6fd1', sq: 'Zhvillim', en: 'Development', dsq: 'Regex, JSON, git, cron dhe gjithçka për kodin.', den: 'Regex, JSON, git, cron and everything for code.' },
-  'Converter': { kind: 'converter', color: '#8a5fd1', sq: 'Konvertues', en: 'Converters', dsq: 'Nga një format në tjetrin, shpejt dhe pa gabime.', den: 'From one format to another, fast and without mistakes.' },
-  'Data': { kind: 'data', color: '#0f9aa8', sq: 'Të dhëna', en: 'Data', dsq: 'CSV, JSON, tabela dhe formatim i të dhënave.', den: 'CSV, JSON, tables and data formatting.' },
-  'Text': { kind: 'text', color: '#c2527a', sq: 'Tekst', en: 'Text', dsq: 'Krahaso, pastro dhe transformo tekste.', den: 'Compare, clean and transform text.' },
-  'Math': { kind: 'math', color: '#d1892f', sq: 'Matematikë', en: 'Math', dsq: 'Llogaritje, përqindje dhe njësi në një vend.', den: 'Calculations, percentages and units in one place.' },
-  'Web': { kind: 'web', color: '#2f7fd1', sq: 'Web', en: 'Web', dsq: 'Vegla për faqe, URL, HTTP dhe dizajn.', den: 'Tools for pages, URLs, HTTP and design.' },
-  'Network': { kind: 'network', color: '#4f8f72', sq: 'Rrjet', en: 'Network', dsq: 'IP, subnet dhe llogaritje rrjeti.', den: 'IP, subnet and network calculations.' },
-  'Crypto': { kind: 'crypto', color: '#6b6bd1', sq: 'Siguri & kripto', en: 'Security & crypto', dsq: 'Hash, fjalëkalime, token dhe enkriptim.', den: 'Hashes, passwords, tokens and encryption.' },
+  'Finance': { kind: 'finance', color: '#12916b', sq: 'Financë & baste', en: 'Finance & betting', dsq: 'Laboratori i basteve me AI: skaner value bets, analizues ndeshjesh, arbitrazh, stake i zgjuar dhe trajner kapitali.', den: 'The AI betting lab: value bet scanner, match analyzer, arbitrage, smart stakes and bankroll coach.' },
+  'Images and videos': { kind: 'images', color: '#b4643c', sq: 'Imazhe & media', en: 'Images & media', dsq: 'Konverto, ngjesh dhe kthe imazhe në PDF direkt në shfletues.', den: 'Convert, compress and turn images into PDF right in your browser.' },
+  'Development': { kind: 'dev', color: '#3d6fb6', sq: 'Zhvillim', en: 'Development', dsq: 'Regex, JSON, git, cron dhe gjithçka për kodin.', den: 'Regex, JSON, git, cron and everything for code.' },
+  'Converter': { kind: 'converter', color: '#6a62c4', sq: 'Konvertues', en: 'Converters', dsq: 'Nga një format në tjetrin, shpejt dhe pa gabime.', den: 'From one format to another, fast and without mistakes.' },
+  'Data': { kind: 'data', color: '#2a8aa0', sq: 'Të dhëna', en: 'Data', dsq: 'CSV, JSON, tabela dhe formatim i të dhënave.', den: 'CSV, JSON, tables and data formatting.' },
+  'Text': { kind: 'text', color: '#b0527a', sq: 'Tekst', en: 'Text', dsq: 'Krahaso, pastro dhe transformo tekste.', den: 'Compare, clean and transform text.' },
+  'Math': { kind: 'math', color: '#b7791f', sq: 'Matematikë', en: 'Math', dsq: 'Llogaritje, përqindje dhe njësi në një vend.', den: 'Calculations, percentages and units in one place.' },
+  'Web': { kind: 'web', color: '#2f6fcb', sq: 'Web', en: 'Web', dsq: 'Vegla për faqe, URL, HTTP dhe dizajn.', den: 'Tools for pages, URLs, HTTP and design.' },
+  'Network': { kind: 'network', color: '#5a7184', sq: 'Rrjet', en: 'Network', dsq: 'IP, subnet dhe llogaritje rrjeti.', den: 'IP, subnet and network calculations.' },
+  'Design': { kind: 'images', color: '#8f5fb8', sq: 'Dizajn', en: 'Design', dsq: 'Gradientë, palete ngjyrash, hije dhe ngjeshje imazhesh.', den: 'Gradients, color palettes, shadows and image compression.' },
+  'Productivity': { kind: 'text', color: '#2a8aa0', sq: 'Produktivitet', en: 'Productivity', dsq: 'Timer Pomodoro dhe rrota e emrave për punë e lojë.', den: 'A Pomodoro timer and a wheel of names for work and play.' },
+  'Crypto': { kind: 'crypto', color: '#4f5bd5', sq: 'Siguri & kripto', en: 'Security & crypto', dsq: 'Hash, fjalëkalime, token dhe enkriptim.', den: 'Hashes, passwords, tokens and encryption.' },
 };
-const ORDER = ['Finance', 'Images and videos', 'Development', 'Converter', 'Data', 'Text', 'Math', 'Web', 'Network', 'Crypto'];
 
 const open = reactive<Record<string, boolean>>({});
 const sections = computed(() => {
-  const names = toolStore.toolsByCategory.map(c => c.name);
-  const sorted = [...names].sort((a, b) => {
-    const ia = !ORDER.includes(a) ? 99 : ORDER.indexOf(a);
-    const ib = !ORDER.includes(b) ? 99 : ORDER.indexOf(b);
-    return ia - ib;
-  });
-  return sorted.map((name) => {
-    const m = META[name] || { kind: 'dev', color: '#4f8f72', sq: name, en: name, dsq: '', den: '' };
+  // Same order as the sidebar: most used first (see toolsByCategory)
+  return toolStore.toolsByCategory.map(c => c.name).map((name) => {
+    const m = META[name] || { kind: 'dev', color: '#5a7184', sq: name, en: name, dsq: '', den: '' };
     const tools = toolStore.tools.filter(t => t.category === name);
     return { name, m, tools, art: artFor(m.kind) };
   }).filter(s => s.tools.length > 0);
@@ -96,12 +92,12 @@ function jump(name: string) {
   background: rgba(255, 255, 255, 0.78);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(134, 187, 160, 0.35);
-  box-shadow: 0 8px 22px rgba(47, 74, 60, 0.1);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.1);
   scrollbar-width: none;
 }
 .secs-nav::-webkit-scrollbar { display: none; }
-:global(.dark) .secs-nav { background: rgba(30, 40, 35, 0.8); }
+:global(.dark) .secs-nav { background: rgba(18, 28, 44, 0.8); }
 .secs-nav button {
   flex: none;
   display: inline-flex;
@@ -162,11 +158,11 @@ function jump(name: string) {
   color: inherit;
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid color-mix(in srgb, var(--c) 20%, transparent);
-  box-shadow: 0 1px 0 #fff inset, 0 4px 0 color-mix(in srgb, var(--c) 22%, transparent), 0 10px 18px rgba(47, 74, 60, 0.08);
+  box-shadow: 0 1px 0 #fff inset, 0 10px 18px rgba(15, 23, 42, 0.08);
   transition: transform 0.18s, box-shadow 0.18s;
 }
-:global(.dark) .tile { background: rgba(38, 50, 44, 0.92); }
-.tile:hover { transform: translateY(-4px); box-shadow: 0 1px 0 #fff inset, 0 8px 0 color-mix(in srgb, var(--c) 28%, transparent), 0 18px 26px rgba(47, 74, 60, 0.16); }
+:global(.dark) .tile { background: rgba(36, 42, 52, 0.92); }
+.tile:hover { transform: translateY(-4px); box-shadow: 0 1px 0 #fff inset, 0 18px 26px rgba(15, 23, 42, 0.16); }
 .tile-ic {
   flex: none;
   width: 46px;

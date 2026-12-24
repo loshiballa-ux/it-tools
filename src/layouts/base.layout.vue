@@ -1,11 +1,10 @@
 <script lang="ts" setup>
-import { NIcon, useThemeVars } from 'naive-ui';
+import { NIcon } from 'naive-ui';
 
 import { RouterLink } from 'vue-router';
 import { Home2, Menu2 } from '@vicons/tabler';
 
 import { storeToRefs } from 'pinia';
-import HeroGradient from '../assets/hero-gradient.svg?component';
 import MenuLayout from '../components/MenuLayout.vue';
 import NavbarButtons from '../components/NavbarButtons.vue';
 import DkAccount from '@/components/DkAccount.vue';
@@ -18,7 +17,6 @@ import type { ToolCategory } from '@/tools/tools.types';
 import { useToolStore } from '@/tools/tools.store';
 import CollapsibleToolMenu from '@/components/CollapsibleToolMenu.vue';
 
-const themeVars = useThemeVars();
 const styleStore = useStyleStore();
 const version = config.app.version;
 
@@ -37,7 +35,6 @@ const tools = computed<ToolCategory[]>(() => [
   <MenuLayout class="menu-layout" :class="{ isSmallScreen: styleStore.isSmallScreen }">
     <template #sider>
       <RouterLink to="/" class="hero-wrapper">
-        <HeroGradient class="gradient" />
         <div class="text-wrapper">
           <div class="title">
             DEKROZO
@@ -62,6 +59,8 @@ const tools = computed<ToolCategory[]>(() => [
         <DkGoal />
 
         <CollapsibleToolMenu :tools-by-category="tools" />
+
+        <DkNav part="about" />
 
         <div class="footer">
           <div>
@@ -129,7 +128,7 @@ const tools = computed<ToolCategory[]>(() => [
 }
 
 .support-button {
-  background: #2f4a3c;
+  background: #273852;
   color: #fff !important;
   transition: padding ease 0.2s !important;
 
@@ -148,7 +147,7 @@ const tools = computed<ToolCategory[]>(() => [
 }
 
 .sider-content {
-  padding-top: 160px;
+  padding-top: 128px;
   padding-bottom: 200px;
 }
 
@@ -157,37 +156,40 @@ const tools = computed<ToolCategory[]>(() => [
   display: block;
   left: 0;
   width: 100%;
+  height: 118px;
   z-index: 10;
   overflow: hidden;
-
-  .gradient {
-    filter: saturate(0.6);
-    margin-top: -65px;
-  }
+  text-decoration: none;
+  background: linear-gradient(150deg, #132136 0%, #17304a 60%, #0f4a3c 130%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 
   .text-wrapper {
     position: absolute;
     left: 0;
     width: 100%;
     text-align: center;
-    top: 16px;
+    top: 22px;
     color: #fff;
 
     .title {
-      font-size: 25px;
-      font-weight: 600;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
     }
 
     .divider {
-      width: 50px;
-      height: 2px;
+      width: 36px;
+      height: 3px;
       border-radius: 4px;
-      background-color: v-bind('themeVars.primaryColor');
-      margin: 0 auto 5px;
+      background-color: #34c597;
+      margin: 8px auto 8px;
     }
 
     .subtitle {
-      font-size: 16px;
+      font-size: 13px;
+      line-height: 1.4;
+      padding: 0 14px;
+      color: rgba(226, 232, 240, 0.8);
     }
   }
 }

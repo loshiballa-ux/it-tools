@@ -98,12 +98,12 @@ const chart = computed(() => {
         </p>
         <svg viewBox="0 0 100 50" preserveAspectRatio="none" style="width: 100%; height: 220px">
           <g v-for="bar in chart" :key="bar.year">
-            <rect :x="bar.x" :y="50 - bar.total / 2" :width="bar.w" :height="bar.total / 2" fill="#86bba0" />
-            <rect :x="bar.x" :y="50 - bar.contribution / 2" :width="bar.w" :height="bar.contribution / 2" fill="#2f4a3c" />
+            <rect :x="bar.x" :y="50 - bar.total / 2" :width="bar.w" :height="bar.total / 2" fill="#6fc4a4" />
+            <rect :x="bar.x" :y="50 - bar.contribution / 2" :width="bar.w" :height="bar.contribution / 2" fill="#273852" />
           </g>
         </svg>
         <p class="dk-muted">
-          <span style="color: #2f4a3c">■</span> të hedhura &nbsp; <span style="color: #86bba0">■</span> interes
+          <span style="color: #273852">■</span> të hedhura &nbsp; <span style="color: #6fc4a4">■</span> interes
         </p>
       </div>
     </template>

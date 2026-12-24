@@ -78,11 +78,11 @@ const row = (c: Chip[]) => c.length;
 .od { margin-top: 8px; }
 .od-h { font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; opacity: 0.65; margin: 8px 0 4px; }
 .od-row { display: flex; gap: 8px; }
-.od-c { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; border: 1.5px solid rgba(134, 187, 160, 0.7); border-radius: 12px; padding: 6px 4px; cursor: pointer; color: #2f4a3c; background: linear-gradient(180deg, #fff, #e6f1ea); box-shadow: 0 3px 0 #a9cdb8; }
+.od-c { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; border: 1.5px solid rgba(148, 163, 184, 0.7); border-radius: 12px; padding: 6px 4px; cursor: pointer; color: #273852; background: #fff; box-shadow: none; }
 .od-c small { font-size: 11px; font-weight: 700; opacity: 0.75; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .od-c b { font-size: 16px; }
-.od-c.on { background: linear-gradient(180deg, #2fa866, #1f7a45); color: #fff; border-color: #14502d; box-shadow: 0 3px 0 #14502d; }
+.od-c.on { background: linear-gradient(180deg, #1fa27a, #0c7a5a); color: #fff; border-color: #0b4d3b; box-shadow: none; }
 .od-c.ro { cursor: default; box-shadow: none; background: rgba(255, 255, 255, 0.7); }
-.dark .od-c:not(.on) { color: #d9eee2; background: linear-gradient(180deg, #3b4f44, #2a3a32); box-shadow: 0 3px 0 #1c2822; }
+.dark .od-c:not(.on) { color: #dae2ed; background: linear-gradient(180deg, #364254, #26303e); box-shadow: none; }
 .od-more { display: block; margin: 8px auto 0; border: 0; background: transparent; font-size: 12px; font-weight: 700; text-decoration: underline; cursor: pointer; color: inherit; opacity: 0.75; }
 </style>

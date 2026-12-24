@@ -1,9 +1,38 @@
-/* Dekrozo 3D / glass layer (Sage palette). Loaded globally from main.ts. */
+/* Dekrozo UI layer: calm slate neutrals + one emerald accent. Loaded globally from main.ts.
+   Flat surfaces, 1px borders and soft shadows: easier on the eyes than glossy 3D. */
 :root {
-  --dk-sage: #86bba0;
-  --dk-sage-d: #4f8f72;
-  --dk-deep: #2f4a3c;
+  --dk-accent: #12916b;
+  --dk-accent-h: #0c7a5a;
+  --dk-accent-soft: #e8edf4;
+  --dk-ink: #0f1b2d;
+  --dk-text: #1f2937;
+  --dk-muted: #64748b;
+  --dk-line: #e5e9f0;
+  --dk-line-2: #d5dde7;
+  --dk-surface: #ffffff;
+  --dk-bg: #f4f6f9;
+  --dk-gold: #c9a24b;
+  --dk-shadow-1: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --dk-shadow-2: 0 6px 18px rgba(15, 23, 42, 0.07);
+  /* legacy names still used by a few components */
+  --dk-sage: #7393c0;
+  --dk-sage-d: #12916b;
+  --dk-deep: #1b2a3f;
   --dk-cream: #f2e2c6;
+}
+.dark {
+  --dk-accent: #34b58a;
+  --dk-accent-h: #4cc79d;
+  --dk-accent-soft: rgba(52, 181, 138, 0.14);
+  --dk-ink: #e5e9f0;
+  --dk-text: #d6dde7;
+  --dk-muted: #94a3b8;
+  --dk-line: #253042;
+  --dk-line-2: #2e3a4e;
+  --dk-surface: #18202c;
+  --dk-bg: #10151d;
+  --dk-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --dk-shadow-2: 0 8px 22px rgba(0, 0, 0, 0.35);
 }
 
 /* ---------- top bar ---------- */
@@ -12,110 +41,78 @@
   top: 0;
   z-index: 30;
   margin: -8px -2px 20px;
-  padding: 9px 10px;
-  border-radius: 22px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(231, 242, 235, 0.82));
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 1px 0 #fff inset, 0 -3px 0 rgba(134, 187, 160, 0.25) inset, 0 12px 28px rgba(47, 74, 60, 0.16), 0 2px 5px rgba(47, 74, 60, 0.1);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  backdrop-filter: blur(14px) saturate(1.4);
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--dk-line);
+  box-shadow: var(--dk-shadow-1), 0 4px 14px rgba(15, 23, 42, 0.05);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  backdrop-filter: blur(12px) saturate(1.2);
 }
 .dark .dk-topbar {
-  background: linear-gradient(180deg, rgba(44, 58, 51, 0.94), rgba(30, 40, 35, 0.88));
-  border-color: rgba(134, 187, 160, 0.25);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 12px 28px rgba(0, 0, 0, 0.45);
+  background: rgba(24, 32, 44, 0.92);
 }
 .dk-topbar .c-button.circle {
-  width: 42px !important;
-  height: 42px !important;
-  border-radius: 14px !important;
-  color: var(--dk-deep) !important;
-  background: linear-gradient(180deg, #ffffff 0%, #dcebe1 100%) !important;
-  box-shadow: 0 1px 0 #fff inset, 0 3px 0 #a9cdb8, 0 8px 14px rgba(47, 74, 60, 0.18) !important;
-  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
-}
-.dark .dk-topbar .c-button.circle {
-  color: #cfe8d9 !important;
-  background: linear-gradient(180deg, #3b4f44 0%, #2a3a32 100%) !important;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1) inset, 0 3px 0 #1c2822, 0 8px 14px rgba(0, 0, 0, 0.4) !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 10px !important;
+  color: var(--dk-text) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease !important;
 }
 .dk-topbar .c-button.circle:hover {
-  transform: translateY(-2px) !important;
-}
-.dk-topbar .c-button.circle:active {
-  transform: translateY(2px) !important;
-  box-shadow: 0 1px 0 #fff inset, 0 1px 0 #a9cdb8 !important;
+  background: rgba(100, 116, 139, 0.12) !important;
 }
 .dk-topbar .command-palette-btn,
 .dk-topbar > div[flex-1] .c-button {
-  height: 42px !important;
-  border-radius: 14px !important;
-  background: rgba(255, 255, 255, 0.75) !important;
-  box-shadow: 0 2px 6px rgba(47, 74, 60, 0.14) inset, 0 1px 0 #fff !important;
-  border: 1px solid rgba(134, 187, 160, 0.4) !important;
-}
-.dark .dk-topbar > div[flex-1] .c-button {
-  background: rgba(0, 0, 0, 0.25) !important;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35) inset !important;
+  height: 40px !important;
+  border-radius: 10px !important;
+  background: var(--dk-bg) !important;
+  box-shadow: none !important;
+  border: 1px solid var(--dk-line) !important;
 }
 .dk-topbar .support-button {
-  height: 42px !important;
-  padding: 0 20px !important;
-  border-radius: 999px !important;
-  font-weight: 700 !important;
-  letter-spacing: 0.2px;
+  height: 40px !important;
+  padding: 0 18px !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
   white-space: nowrap;
-  background: linear-gradient(180deg, #4d6f5d 0%, #2f4a3c 100%) !important;
+  background: var(--dk-accent) !important;
   color: #fff !important;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 4px 0 #1f3329, 0 12px 18px rgba(47, 74, 60, 0.35) !important;
-  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+  box-shadow: none !important;
 }
 .dk-topbar .support-button:hover {
-  transform: translateY(-2px);
-  padding-left: 20px !important;
-  padding-right: 20px !important;
-}
-.dk-topbar .support-button:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 1px 0 #1f3329 !important;
+  background: var(--dk-accent-h) !important;
+  padding-left: 18px !important;
+  padding-right: 18px !important;
 }
 
-/* ---------- home: spacing + 3D hero ---------- */
+/* ---------- home ---------- */
 html body .grid-wrapper .hero {
   padding: 48px 24px 40px;
-  background: radial-gradient(120% 90% at 20% 0%, #a9d3bb 0%, #86bba0 55%, #6aa387 100%);
-  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.45) inset, 0 -6px 0 rgba(47, 74, 60, 0.18) inset, 0 8px 0 #5f9a7f, 0 26px 40px rgba(47, 74, 60, 0.28);
+  background: linear-gradient(150deg, #132136, #17304a 65%, #0f4a3c);
+  box-shadow: var(--dk-shadow-2);
   margin-bottom: 34px;
-}
-html body .grid-wrapper .hero-title {
-  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.35), 0 8px 16px rgba(47, 74, 60, 0.2);
 }
 html body .grid-wrapper .hero-buttons {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   margin-top: 6px;
 }
 html body .grid-wrapper .hero .btn {
-  border-radius: 16px;
-  padding: 14px 26px;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 5px 0 rgba(47, 74, 60, 0.35), 0 12px 18px rgba(47, 74, 60, 0.25);
-}
-html body .grid-wrapper .hero .btn:hover {
-  transform: translateY(-3px);
-}
-html body .grid-wrapper .hero .btn:active {
-  transform: translateY(4px);
-  box-shadow: 0 1px 0 rgba(47, 74, 60, 0.35);
+  border-radius: 10px;
+  padding: 13px 24px;
+  box-shadow: none;
 }
 html body .grid-wrapper .hero .btn-primary {
-  background: linear-gradient(180deg, #4d6f5d, #2f4a3c);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 5px 0 #1f3329, 0 12px 18px rgba(31, 51, 41, 0.35);
+  background: var(--dk-accent);
 }
 html body .grid-wrapper .hero .btn-pink {
-  background: linear-gradient(180deg, #ffffff, #dcebe1);
+  background: #fff;
 }
 html body .grid-wrapper .hero .btn-ghost {
   flex: 0 0 100%;
@@ -123,97 +120,63 @@ html body .grid-wrapper .hero .btn-ghost {
   margin: 6px auto 0;
   padding: 8px 18px;
   font-size: 13px;
-  background: rgba(255, 255, 255, 0.28);
-  box-shadow: none;
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
 }
 html body .grid-wrapper .chips {
   margin: 0 0 22px;
-  gap: 10px;
+  gap: 8px;
 }
 html body .grid-wrapper .chip {
-  background: linear-gradient(180deg, #ffffff, #e8f1ea);
-  color: var(--dk-deep);
-  border: 1px solid rgba(134, 187, 160, 0.6);
-  box-shadow: 0 1px 0 #fff inset, 0 3px 0 #b6d5c4, 0 8px 12px rgba(47, 74, 60, 0.1);
-  padding: 8px 16px;
+  background: var(--dk-surface);
+  color: var(--dk-text);
+  border: 1px solid var(--dk-line-2);
+  box-shadow: none;
+  padding: 7px 14px;
   text-decoration: none;
 }
-.dark .grid-wrapper .chip {
-  background: linear-gradient(180deg, #3b4f44, #2a3a32);
-  color: #d9eee2;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 3px 0 #1c2822;
-}
-html body .grid-wrapper .chip:active {
-  transform: translateY(2px);
-  box-shadow: none;
-}
 html body .grid-wrapper .chip-active {
-  background: linear-gradient(180deg, #9ccbb2, #86bba0) !important;
-  color: #16281f !important;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 3px 0 #5f9a7f;
+  background: var(--dk-accent) !important;
+  border-color: var(--dk-accent) !important;
+  color: #fff !important;
 }
 html body .grid-wrapper .stats {
   margin: 0 0 30px;
-  gap: 16px;
+  gap: 14px;
 }
 html body .grid-wrapper .stat {
-  border-radius: 20px;
-  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.6) inset, 0 -4px 0 rgba(47, 74, 60, 0.1) inset, 0 6px 0 rgba(47, 74, 60, 0.18), 0 16px 24px rgba(47, 74, 60, 0.14);
-  transition: transform 0.2s ease;
-}
-html body .grid-wrapper .stat:hover {
-  transform: perspective(700px) rotateX(5deg) translateY(-4px);
+  border-radius: 14px;
+  box-shadow: var(--dk-shadow-1);
 }
 html body .grid-wrapper .feature {
-  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.5) inset, 0 6px 0 rgba(47, 74, 60, 0.16), 0 16px 24px rgba(47, 74, 60, 0.12);
+  box-shadow: var(--dk-shadow-1);
 }
 
-/* ---------- 3D tool cards ---------- */
+/* ---------- tool cards ---------- */
 .grid-wrapper .tool-card.c-card,
 .grid-wrapper a > .c-card.tool-card {
   position: relative;
-  background: linear-gradient(160deg, #ffffff 0%, #eef6f0 100%);
-  border: 1.5px solid rgba(134, 187, 160, 0.5) !important;
-  border-radius: 20px;
-  box-shadow: 0 2px 0 #fff inset, 0 6px 0 rgba(134, 187, 160, 0.45), 0 18px 28px rgba(47, 74, 60, 0.13);
-  transform: perspective(900px) rotateX(0) rotateY(0);
-  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+  background: var(--dk-surface);
+  border: 1px solid var(--dk-line) !important;
+  border-radius: 14px;
+  box-shadow: var(--dk-shadow-1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
   overflow: hidden;
 }
-.dark .grid-wrapper .tool-card.c-card {
-  background: linear-gradient(160deg, #2e3d35 0%, #232e28 100%);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 6px 0 #17201b, 0 18px 28px rgba(0, 0, 0, 0.4);
-}
-.grid-wrapper .tool-card.c-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 60%);
-  transform: translateX(-120%);
-  transition: transform 0.7s ease;
-  pointer-events: none;
-}
 .grid-wrapper .tool-card.c-card:hover {
-  transform: perspective(900px) rotateX(4deg) rotateY(-3deg) translateY(-8px) !important;
-  box-shadow: 0 2px 0 #fff inset, 0 10px 0 rgba(134, 187, 160, 0.5), 0 30px 40px rgba(47, 74, 60, 0.22) !important;
-}
-.grid-wrapper .tool-card.c-card:hover::after {
-  transform: translateX(120%);
+  transform: translateY(-2px) !important;
+  border-color: rgba(18, 145, 107, 0.45) !important;
+  box-shadow: var(--dk-shadow-2) !important;
 }
 .grid-wrapper .tool-card .icon-box {
-  background: linear-gradient(145deg, #b4dac4, #86bba0) !important;
-  color: #16281f;
-  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.6) inset, 0 4px 0 #5f9a7f, 0 10px 14px rgba(47, 74, 60, 0.25);
-  transition: transform 0.25s ease;
-}
-.grid-wrapper .tool-card:hover .icon-box {
-  transform: translateZ(0) translateY(-3px) rotate(-6deg) scale(1.06);
+  background: var(--dk-accent-soft) !important;
+  color: var(--dk-accent-h);
+  box-shadow: none;
 }
 .grid-wrapper .tool-card .badge {
-  background: linear-gradient(180deg, #f8efe0, #f2e2c6) !important;
-  color: #5a4a2a;
-  box-shadow: 0 2px 0 #dcc89f;
+  background: #f6eedb !important;
+  color: #6b5320;
+  box-shadow: none;
 }
 
 /* ---------- inside the tool pages ---------- */
@@ -224,80 +187,56 @@ html body .grid-wrapper .feature {
   font-weight: 800 !important;
   opacity: 1 !important;
   letter-spacing: -0.5px;
-  background: linear-gradient(180deg, #2f4a3c, #4f8f72);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  text-shadow: none;
-  filter: drop-shadow(0 3px 0 rgba(134, 187, 160, 0.35));
-}
-.dark .tool-layout .tool-header .n-h1 {
-  background: linear-gradient(180deg, #e3f4ea, #86bba0);
-  -webkit-background-clip: text;
-  background-clip: text;
+  color: var(--dk-ink) !important;
 }
 .tool-layout .tool-header .separator {
-  height: 4px !important;
-  border-radius: 4px;
+  height: 3px !important;
+  width: 56px !important;
+  border-radius: 3px;
   opacity: 1 !important;
-  background: linear-gradient(90deg, #86bba0, #f2e2c6) !important;
-  box-shadow: 0 2px 0 rgba(47, 74, 60, 0.2);
+  background: var(--dk-accent) !important;
 }
 .tool-content .c-card,
 .dk-help .c-card {
-  background: linear-gradient(160deg, #ffffff 0%, #f0f7f2 100%);
-  border: 1.5px solid rgba(134, 187, 160, 0.45) !important;
-  border-radius: 20px !important;
+  background: var(--dk-surface);
+  border: 1px solid var(--dk-line) !important;
+  border-radius: 14px !important;
   padding: 22px 24px !important;
-  box-shadow: 0 2px 0 #fff inset, 0 6px 0 rgba(134, 187, 160, 0.4), 0 18px 28px rgba(47, 74, 60, 0.12);
-}
-.dark .tool-content .c-card {
-  background: linear-gradient(160deg, #2e3d35, #232e28);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 6px 0 #17201b, 0 18px 28px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--dk-shadow-1);
 }
 .tool-content .c-input-text .input-wrapper {
-  border-radius: 14px !important;
-  border: 1.5px solid rgba(134, 187, 160, 0.55) !important;
-  background: rgba(255, 255, 255, 0.9) !important;
-  box-shadow: 0 3px 6px rgba(47, 74, 60, 0.12) inset, 0 1px 0 #fff !important;
+  border-radius: 10px !important;
+  border: 1px solid var(--dk-line-2) !important;
+  background: var(--dk-surface) !important;
+  box-shadow: none !important;
 }
 .dark .tool-content .c-input-text .input-wrapper {
-  background: rgba(0, 0, 0, 0.25) !important;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4) inset !important;
+  background: rgba(0, 0, 0, 0.18) !important;
 }
 .tool-content .c-input-text .input-wrapper:focus-within {
-  border-color: #4f8f72 !important;
-  box-shadow: 0 3px 6px rgba(47, 74, 60, 0.12) inset, 0 0 0 4px rgba(134, 187, 160, 0.35) !important;
+  border-color: var(--dk-accent) !important;
+  box-shadow: 0 0 0 3px rgba(18, 145, 107, 0.18) !important;
 }
 .tool-content .c-button:not(.circle) {
-  border-radius: 12px !important;
+  border-radius: 10px !important;
   font-weight: 600 !important;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45) inset, 0 3px 0 rgba(47, 74, 60, 0.28), 0 8px 12px rgba(47, 74, 60, 0.14) !important;
-  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.3s !important;
-}
-.tool-content .c-button:not(.circle):hover {
-  transform: translateY(-2px);
-}
-.tool-content .c-button:not(.circle):active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 rgba(47, 74, 60, 0.28) !important;
+  box-shadow: none !important;
+  transition: background-color 0.2s !important;
 }
 .tool-content .n-button {
-  border-radius: 12px !important;
-  box-shadow: 0 3px 0 rgba(47, 74, 60, 0.25);
+  border-radius: 10px !important;
 }
 
 @media (max-width: 640px) {
   .dk-topbar {
     margin: -10px -6px 16px;
-    padding: 8px;
-    border-radius: 20px;
+    padding: 6px 8px;
+    border-radius: 12px;
     gap: 6px !important;
   }
   .dk-topbar .c-button.circle {
     width: 38px !important;
     height: 38px !important;
-    border-radius: 12px !important;
   }
   .dk-topbar .support-button {
     padding: 0 14px !important;
@@ -310,18 +249,13 @@ html body .grid-wrapper .feature {
 }
 @media (prefers-reduced-motion: reduce) {
   .grid-wrapper .tool-card.c-card:hover { transform: none !important; }
-  .grid-wrapper .tool-card.c-card::after { display: none; }
 }
 .dk-help .dk-help-box,
 .dk-help .dk-faq {
-  border-radius: 18px;
+  border-radius: 14px;
 }
 .dk-help .dk-help-box {
-  background: linear-gradient(160deg, #ffffff 0%, #f0f7f2 100%);
-  border: 1.5px solid rgba(134, 187, 160, 0.45);
-  box-shadow: 0 2px 0 #fff inset, 0 6px 0 rgba(134, 187, 160, 0.4), 0 18px 28px rgba(47, 74, 60, 0.12);
-}
-.dark .dk-help .dk-help-box {
-  background: linear-gradient(160deg, #2e3d35, #232e28);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 6px 0 #17201b;
+  background: var(--dk-surface);
+  border: 1px solid var(--dk-line);
+  box-shadow: var(--dk-shadow-1);
 }

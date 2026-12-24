@@ -67,19 +67,15 @@ import { tool as yamlViewer } from './yaml-viewer';
 export const toolsByCategory: ToolCategory[] = [
   {
     name: 'Finance',
-    components: [valueBetCalculator, matchAnalyzer, arbitrageCalculator, kellyCriterion, bankrollManager, betJournal, oddsConverter, riskRewardCalculator, compoundInterest, currencyConverter],
+    components: [valueBetCalculator, matchAnalyzer, kellyCriterion, bankrollManager, betJournal, oddsConverter, arbitrageCalculator, riskRewardCalculator, compoundInterest, currencyConverter],
   },
   {
-    name: 'Design',
-    components: [cssGradientGenerator, colorPaletteGenerator, boxShadowGenerator, imageCompressor],
+    name: 'Math',
+    components: [mathEvaluator, percentageCalculator, temperatureConverter],
   },
   {
-    name: 'Productivity',
-    components: [wheelOfNames, pomodoroTimer],
-  },
-  {
-    name: 'Crypto',
-    components: [tokenGenerator, hashText, bcrypt, uuidGenerator, ulidGenerator, hmacGenerator, passwordStrengthAnalyser],
+    name: 'Images and videos',
+    components: [qrCodeGenerator, wifiQrCodeGenerator, imageConverter, imageToPdf],
   },
   {
     name: 'Converter',
@@ -99,6 +95,22 @@ export const toolsByCategory: ToolCategory[] = [
     ],
   },
   {
+    name: 'Text',
+    components: [
+      loremIpsumGenerator,
+      textStatistics,
+      textDiff,
+    ],
+  },
+  {
+    name: 'Productivity',
+    components: [wheelOfNames, pomodoroTimer],
+  },
+  {
+    name: 'Design',
+    components: [cssGradientGenerator, colorPaletteGenerator, boxShadowGenerator, imageCompressor],
+  },
+  {
     name: 'Web',
     components: [
       urlEncoder,
@@ -111,8 +123,8 @@ export const toolsByCategory: ToolCategory[] = [
     ],
   },
   {
-    name: 'Images and videos',
-    components: [qrCodeGenerator, wifiQrCodeGenerator, imageConverter, imageToPdf],
+    name: 'Crypto',
+    components: [tokenGenerator, hashText, bcrypt, uuidGenerator, ulidGenerator, hmacGenerator, passwordStrengthAnalyser],
   },
   {
     name: 'Development',
@@ -132,18 +144,6 @@ export const toolsByCategory: ToolCategory[] = [
   {
     name: 'Network',
     components: [ipv4SubnetCalculator],
-  },
-  {
-    name: 'Math',
-    components: [mathEvaluator, percentageCalculator, temperatureConverter],
-  },
-  {
-    name: 'Text',
-    components: [
-      loremIpsumGenerator,
-      textStatistics,
-      textDiff,
-    ],
   },
 ];
 

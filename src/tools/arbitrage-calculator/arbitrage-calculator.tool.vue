@@ -134,12 +134,12 @@ const calc = computed(() => {
 <style scoped src="../../utils/dk-lab.css"></style>
 
 <style scoped>
-.ar { padding: 10px; border-radius: 14px; margin-top: 8px; cursor: pointer; background: rgba(134, 187, 160, 0.12); border: 1.5px solid transparent; }
-.ar.sel { border-color: #2f8f6a; }
+.ar { padding: 10px; border-radius: 14px; margin-top: 8px; cursor: pointer; background: rgba(148, 163, 184, 0.12); border: 1.5px solid transparent; }
+.ar.sel { border-color: #0f8664; }
 .ar-l { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; font-size: 13px; }
 .ar-l small { opacity: 0.65; }
 .ar-in { margin-bottom: 6px; flex-wrap: nowrap; }
 .ar-res { margin: 12px 0 8px; padding: 10px; border-radius: 12px; font-weight: 900; }
-.ar-res.ok { background: #1f9d55; color: #fff; }
+.ar-res.ok { background: #12916b; color: #fff; }
 .ar-res.no { background: #fff0cf; color: #5c3d00; }
 </style>

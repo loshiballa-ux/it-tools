@@ -90,20 +90,20 @@ const year = new Date().getFullYear();
 </template>
 
 <style scoped>
-.dkf { margin: 40px 0 0; border-radius: 26px 26px 0 0; padding: 30px 22px 110px; background: #17221c; color: #c9d8cf; }
+.dkf { margin: 40px 0 0; border-radius: 26px 26px 0 0; padding: 30px 22px 110px; background: #151b24; color: #cacfd7; }
 .dkf-in { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 24px; }
 .dkf-col h4 { margin: 0 0 12px; color: #fff; font-size: 17px; font-weight: 900; }
 .dkf-links { display: grid; gap: 10px; }
 .dkf-col:nth-child(3) .dkf-links { grid-template-columns: 1fr 1fr; column-gap: 16px; }
 .dkf-col:nth-child(3) { grid-column: span 2; }
-.dkf-links a { color: #b3c6bb; text-decoration: none; font-size: 14.5px; }
+.dkf-links a { color: #b4bbc5; text-decoration: none; font-size: 14.5px; }
 .dkf-links a:hover { color: #86e0ad; }
 .dkf-badges { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
-.dkf-badges a, .dkf-badges span { border: 1.5px solid rgba(201, 216, 207, 0.35); border-radius: 10px; padding: 7px 12px; color: #c9d8cf; font-weight: 800; font-size: 12.5px; text-decoration: none; }
+.dkf-badges a, .dkf-badges span { border: 1.5px solid rgba(202, 207, 215, 0.35); border-radius: 10px; padding: 7px 12px; color: #cacfd7; font-weight: 800; font-size: 12.5px; text-decoration: none; }
 .dkf-18 { border-radius: 50% !important; width: 40px; height: 40px; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; font-size: 14px !important; }
-.dkf-pm { background: #2f8f6a; border-color: #2f8f6a !important; color: #fff !important; }
-.dkf-legal { grid-column: 1 / -1; margin: 0; font-size: 12px; line-height: 1.6; color: #8fa498; }
-.dkf-legal a { color: #b3c6bb; }
+.dkf-pm { background: #0f8664; border-color: #0f8664 !important; color: #fff !important; }
+.dkf-legal { grid-column: 1 / -1; margin: 0; font-size: 12px; line-height: 1.6; color: #9098a3; }
+.dkf-legal a { color: #b4bbc5; }
 @media (max-width: 760px) {
   .dkf { margin: 30px 0 0; padding: 26px 18px 110px; }
   .dkf-in { grid-template-columns: 1fr 1fr; }
