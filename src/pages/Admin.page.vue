@@ -188,7 +188,7 @@ onBeforeUnmount(() => clearInterval(timer));
 <template>
   <div class="ad">
     <div v-if="denied" class="ad-deny">
-      <h2>⛔ {{ T('Nuk ke akses', 'No access') }}</h2>
+      <h2>{{ T('Nuk ke akses', 'No access') }}</h2>
       <p>{{ T('Kjo faqe është vetëm për administratorët e Dekrozo.', 'This page is for Dekrozo administrators only.') }}</p>
       <p v-if="myEmail">
         {{ T('Je kyçur si', 'You are signed in as') }} <b>{{ myEmail }}</b>. {{ T('Ky email duhet të jetë te variabli ADMIN_EMAILS në Cloudflare (lloji Secret).', 'This email must be in the ADMIN_EMAILS variable in Cloudflare (type Secret).') }}
@@ -199,7 +199,7 @@ onBeforeUnmount(() => clearInterval(timer));
     </div>
     <template v-else>
       <div class="ad-top">
-        <h1>🛠 Dekrozo Admin</h1>
+        <h1>Dekrozo Admin</h1>
         <small><i class="ad-live" /> LIVE · {{ T('përditësuar', 'updated') }} {{ ago(updated) }}</small>
       </div>
       <div v-if="ov" class="ad-cards">
@@ -216,19 +216,19 @@ onBeforeUnmount(() => clearInterval(timer));
 
       <div class="ad-tabs">
         <button type="button" :class="{ on: tab === 'users' }" @click="tab = 'users'">
-          👥 {{ T('Klientët', 'Customers') }}
+          {{ T('Klientët', 'Customers') }}
         </button>
         <button type="button" :class="{ on: tab === 'tickets' }" @click="tab = 'tickets'">
-          🎟 {{ T('Kuponët', 'Tickets') }}
+          {{ T('Kuponët', 'Tickets') }}
         </button>
         <button type="button" :class="{ on: tab === 'feed' }" @click="tab = 'feed'">
-          ⚡ {{ T('Aktiviteti live', 'Live activity') }}
+          {{ T('Aktiviteti live', 'Live activity') }}
         </button>
         <button type="button" :class="{ on: tab === 'traffic' }" @click="tab = 'traffic'; loadTraffic()">
-          📈 {{ T('Trafiku', 'Traffic') }}
+          {{ T('Trafiku', 'Traffic') }}
         </button>
         <button type="button" :class="{ on: tab === 'audit' }" @click="tab = 'audit'">
-          📜 {{ T('Auditi', 'Audit') }}
+          {{ T('Auditi', 'Audit') }}
         </button>
       </div>
 
@@ -288,7 +288,7 @@ onBeforeUnmount(() => clearInterval(timer));
                 {{ T('Konfirmo BAN përgjithmonë', 'Confirm permanent BAN') }}?
               </template>
               <template v-else>
-                🚫 {{ T('Ban përgjithmonë', 'Ban for good') }}
+                {{ T('Ban përgjithmonë', 'Ban for good') }}
               </template>
             </button>
             <button v-if="sel.status.status !== 'active'" type="button" class="okb" @click="act('unban')">
@@ -296,7 +296,7 @@ onBeforeUnmount(() => clearInterval(timer));
                 {{ T('Konfirmo', 'Confirm') }}?
               </template>
               <template v-else>
-                ✅ {{ T('Hiq pezullimin / ban-in', 'Lift suspension / ban') }}
+                {{ T('Hiq pezullimin / ban-in', 'Lift suspension / ban') }}
               </template>
             </button>
           </div>

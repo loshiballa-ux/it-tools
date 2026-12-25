@@ -25,7 +25,7 @@ function clear() {
 <template>
   <div v-if="example" class="dk-example" data-no-translate>
     <button type="button" class="dk-ex-btn dk-ex-main" @click="fill">
-      ✨ {{ en ? 'Try an example' : 'Provo një shembull' }}
+      {{ en ? 'Try an example' : 'Provo një shembull' }}
     </button>
     <button type="button" class="dk-ex-btn" @click="clear">
       {{ en ? 'Clear' : 'Pastro' }}

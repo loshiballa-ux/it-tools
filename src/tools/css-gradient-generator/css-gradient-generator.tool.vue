@@ -75,7 +75,7 @@ function randomize() {
           + Shto ngjyrë
         </button>
         <button type="button" class="dk-btn" @click="randomize">
-          🎲 Të rastësishme
+          Të rastësishme
         </button>
       </div>
     </div>
