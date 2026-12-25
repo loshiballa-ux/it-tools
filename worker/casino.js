@@ -2,6 +2,7 @@
 // Every result is drawn on the server with crypto randomness; the house edge of each game is shown openly.
 // The self-set limits (max stake, 24h loss, breaks) apply here too.
 import { ensure as ensureBets, limitError } from './bets.js';
+import { playVideo, vslotRtp } from './vslot.js';
 
 const MIN = 10; // €0.10
 const MAX = 100000; // €1,000 per round
@@ -117,6 +118,7 @@ export function bjResult(p, d, doubled) { // -> multiple of the ORIGINAL stake r
 export const GAMES = {
   roulette: { rtp: 36 / 37, edge: 1 / 37 },
   slots: { rtp: SLOT_RTP, edge: 1 - SLOT_RTP },
+  video: { rtp: vslotRtp().rtp, edge: 1 - vslotRtp().rtp },
   dice: { rtp: 0.99, edge: 0.01 },
   blackjack: { rtp: 0.994, edge: 0.006 },
 };
@@ -236,6 +238,21 @@ export async function handleCasino(request, env, ctx, session, json, pathname, l
     }
     big(stake, payout, 'slots');
     return done({ result: { reels, mult, stake, payout } });
+  }
+  if (pathname === '/api/casino/video') {
+    const stake = Number(b?.stake);
+    const bad = await check(stake);
+    if (bad) {
+      return json(...bad);
+    }
+    const play = playVideo(rint);
+    const payout = Math.round(stake * play.mult);
+    // only what the page needs to replay the round is stored
+    if (!(await open(env, email, 'video', stake, 'done', { grids: play.spins.map(x => x.grid), mult: play.mult }, payout))) {
+      return json({ error: 'insufficient' }, 402);
+    }
+    big(stake, payout, 'video');
+    return done({ result: { stake, payout, mult: play.mult, spins: play.spins.map(x => ({ grid: x.grid, wins: x.wins, scat: x.scat, scatPay: x.scatPay, free: x.free, x: x.x, win: Math.round(stake * x.mult * x.x) })) } });
   }
   if (pathname === '/api/casino/dice') {
     const stake = Number(b?.stake);

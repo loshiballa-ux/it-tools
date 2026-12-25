@@ -13,7 +13,7 @@ let timer: ReturnType<typeof setInterval> | null = null;
 let endsAt = 0;
 const originalTitle = document.title;
 
-const labels: Record<Mode, string> = { focus: '🎯 Fokus', short: '☕ Pushim i shkurtër', long: '🌴 Pushim i gjatë' };
+const labels: Record<Mode, string> = { focus: 'Fokus', short: 'Pushim i shkurtër', long: 'Pushim i gjatë' };
 const display = computed(() => {
   const m = Math.floor(remaining.value / 60);
   const s = remaining.value % 60;
@@ -112,7 +112,7 @@ onBeforeUnmount(stop);
         </button>
       </div>
       <p class="dk-muted" style="margin-top: 14px">
-        Sesione fokusi të përfunduara: <b>{{ done }}</b> {{ '🍅'.repeat(Math.min(done, 12)) }}
+        Sesione fokusi të përfunduara: <b>{{ done }}</b> {{ '●'.repeat(Math.min(done, 12)) }}
       </p>
     </div>
 

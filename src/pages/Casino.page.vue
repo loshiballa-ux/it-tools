@@ -4,10 +4,11 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useHead } from '@vueuse/head';
 import { useMediaQuery } from '@vueuse/core';
 import { useRouter } from 'vue-router';
+import VideoSlot from '../components/casino/VideoSlot.vue';
 
 interface Sum { balance: number; all: { rounds: number; wagered: number; returned: number; net: number }; day: { rounds: number; wagered: number; returned: number; net: number }; recent: { game: string; stake: number; payout: number; at: number }[]; bj: Hand | null; games: Record<string, { rtp: number; edge: number }> }
 interface Hand { id: string; stake: number; player: string[]; dealer: string[]; pt: number; dt: number; doubled: boolean; canDouble: boolean; done: boolean; res: string | null; payout: number }
-type Game = 'roulette' | 'slots' | 'dice' | 'blackjack';
+type Game = 'video' | 'roulette' | 'slots' | 'dice' | 'blackjack';
 
 useHead({ title: 'Kazinoja virtuale · Dekrozo' });
 const { locale } = useI18n();
@@ -16,7 +17,7 @@ const T = (sq: string, en: string) => (locale.value === 'en' ? en : sq);
 const eur = (c: number) => `€${(c / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 const sum = ref<Sum | null>(null);
-const game = ref<Game>('roulette');
+const game = ref<Game>('video');
 const chip = ref(100);
 const sStake = ref(100);
 const dStake = ref(100);
@@ -296,8 +297,8 @@ async function bj(act: 'deal' | 'hit' | 'stand' | 'double') {
 const RES: Record<string, [string, string]> = { blackjack: ['Blackjack · paguan 3:2', 'Blackjack · pays 3:2'], win: ['Fitove dorën', 'You win the hand'], push: ['Barazim · shuma kthehet', 'Push · stake returned'], lose: ['Fitoi dealer-i', 'Dealer wins'], bust: ['Kalove 21', 'Bust'] };
 
 const net = (n: number) => `${n >= 0 ? '+' : '−'}${eur(Math.abs(n))}`;
-const GNAME: Record<string, [string, string]> = { roulette: ['Ruleta evropiane', 'European Roulette'], slots: ['Slot klasik', 'Classic Slot'], dice: ['Zari', 'Dice'], blackjack: ['Blackjack', 'Blackjack'] };
-const GAMES: Game[] = ['roulette', 'blackjack', 'slots', 'dice'];
+const GNAME: Record<string, [string, string]> = { video: ['Golden Crown', 'Golden Crown'], roulette: ['Ruleta evropiane', 'European Roulette'], slots: ['Slot klasik', 'Classic Slot'], dice: ['Zari', 'Dice'], blackjack: ['Blackjack', 'Blackjack'] };
+const GAMES: Game[] = ['video', 'roulette', 'blackjack', 'slots', 'dice'];
 const timeOf = (at: number) => new Date(at).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
 onMounted(async () => {
   const d = await call('/api/casino');
@@ -355,7 +356,8 @@ onBeforeUnmount(() => clearInterval(tick));
     <!-- game selector -->
     <nav class="cz-games" :aria-label="T('Lojërat', 'Games')">
       <button v-for="g in GAMES" :key="g" type="button" :class="{ on: game === g }" @click="game = g; err = ''">
-        <svg v-if="g === 'roulette'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><circle cx="12" cy="12" r="5.5" /><circle cx="12" cy="12" r="1.6" fill="currentColor" /><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M18.7 5.3l-2.8 2.8M8.1 15.9l-2.8 2.8" /></svg>
+        <svg v-if="g === 'video'" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2" /><path d="M6 6v13M10 6v13M14 6v13M18 6v13M2 12.5h20" /><path d="M8 2.5l2 2 2-2.5 2 2.5 2-2" /></svg>
+        <svg v-else-if="g === 'roulette'" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><circle cx="12" cy="12" r="5.5" /><circle cx="12" cy="12" r="1.6" fill="currentColor" /><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M18.7 5.3l-2.8 2.8M8.1 15.9l-2.8 2.8" /></svg>
         <svg v-else-if="g === 'blackjack'" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="11" height="15" rx="1.8" transform="rotate(-10 8.5 12.5)" /><rect x="10" y="4" width="11" height="15" rx="1.8" transform="rotate(8 15.5 11.5)" /><path d="M15.6 9.2c-1.2 1.4-2.6 2.2-2.6 3.4 0 .9.8 1.5 1.6 1.2l-.4 1.4h2.8l-.4-1.4c.8.3 1.6-.3 1.6-1.2 0-1.2-1.4-2-2.6-3.4z" fill="currentColor" stroke="none" /></svg>
         <svg v-else-if="g === 'slots'" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2" /><path d="M8.8 5v14M15.2 5v14M2.5 12h19" /></svg>
         <svg v-else viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5" /><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" /><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" /><circle cx="12" cy="12" r="1.4" fill="currentColor" /><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor" /><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor" /></svg>
@@ -365,7 +367,7 @@ onBeforeUnmount(() => clearInterval(tick));
     </nav>
 
     <!-- chip rack -->
-    <div class="cz-rack">
+    <div v-if="game !== 'video'" class="cz-rack">
       <small>{{ game === 'roulette' ? T('Zgjidh fishën', 'Select chip') : T('Shuma për raund', 'Stake per round') }}</small>
       <div class="cz-chips">
         <button v-for="c in CHIPS" :key="c" type="button" class="chip" :class="[CHIP_CLASS[c], { on: chip === c }]" :aria-label="eur(c)" :aria-pressed="chip === c" @click="pickChip(c)">
@@ -377,8 +379,11 @@ onBeforeUnmount(() => clearInterval(tick));
       {{ err }}
     </p>
 
+    <!-- VIDEO SLOT -->
+    <VideoSlot v-if="game === 'video'" :call="call" :balance="sum ? sum.balance : null" :rtp="sum?.games.video?.rtp ?? null" @busy="busy = $event" />
+
     <!-- ROULETTE -->
-    <section v-if="game === 'roulette'" class="cz-table felt">
+    <section v-else-if="game === 'roulette'" class="cz-table felt">
       <div class="rt-top">
         <div class="rw-wrap">
           <div class="rw" :style="{ transform: `rotate(${rot}deg)` }">

@@ -131,8 +131,14 @@ function navTo(v: typeof tab.value) {
 // bring the chosen section into view (the hub above it is tall on phones)
 function showContent() {
   setTimeout(() => {
+    // the page scrolls inside the layout's box, not the window
     const el = document.querySelector('.sp-tabs');
-    if (el) {
+    const box = document.querySelector<HTMLElement>('.n-layout.content > .n-layout-scroll-container');
+    if (el && box) {
+      const top = el.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 12;
+      box.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+    else if (el) {
       window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 70), behavior: 'smooth' });
     }
   }, 50);

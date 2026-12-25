@@ -19,8 +19,38 @@ const toolsRedirectRoutes = tools
     ({ path, redirectFrom }) => redirectFrom?.map(redirectSource => ({ path: redirectSource, redirect: path })) ?? [],
   );
 
+// The page content scrolls inside the layout's own box (not the window), so the router's default scroll handling
+// does nothing: a new page used to open at the scroll position of the previous one, often at its very bottom.
+// Here: a new page opens at the top; Back/Forward return to where that page was left.
+const contentBox = () => document.querySelector<HTMLElement>('.n-layout.content > .n-layout-scroll-container');
+const scrollPos = new Map<number, number>();
+const historyPos = () => (typeof window.history.state?.position === 'number' ? window.history.state.position as number : -1);
+// the history entry being shown; on Back the browser switches history.state before the router runs, so it is tracked here
+let shownPos = historyPos();
+
 const router = createRouter({
   history: createWebHistory(config.app.baseUrl),
+  scrollBehavior(to, from, savedPosition) {
+    if (to.hash && to.path === from.path) {
+      return { el: to.hash, behavior: 'smooth' };
+    }
+    // same page, only the query changed (tabs inside a page): stay where you are
+    if (to.path === from.path && !savedPosition) {
+      return false;
+    }
+    const top = savedPosition ? (scrollPos.get(historyPos()) ?? 0) : 0;
+    const apply = () => {
+      contentBox()?.scrollTo({ top });
+      window.scrollTo({ top });
+    };
+    apply();
+    // pages load their content after the route changes: try again once it is there, so Back lands in the right place
+    if (top > 0) {
+      setTimeout(apply, 350);
+      setTimeout(apply, 900);
+    }
+    return false;
+  },
   routes: [
     {
       path: '/',
@@ -82,6 +112,10 @@ const router = createRouter({
 // A visitor (no account) only browses the public pages in the app; any other page is a full load,
 // so the server answers it (with the sign-in page)
 router.beforeEach((to) => {
+  const box = contentBox();
+  if (box) {
+    scrollPos.set(shownPos, box.scrollTop);
+  }
   if (visitor.value && !isPublicPath(to.path)) {
     window.location.href = to.fullPath;
     return false;
@@ -93,6 +127,7 @@ router.beforeEach((to) => {
 // No cookie and nothing personal; skipped when the browser asks not to be tracked.
 let firstHit = true;
 router.afterEach((to) => {
+  shownPos = historyPos();
   if (!import.meta.env.PROD || navigator.doNotTrack === '1' || typeof navigator.sendBeacon !== 'function') {
     return;
   }

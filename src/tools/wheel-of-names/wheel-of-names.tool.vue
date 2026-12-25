@@ -109,11 +109,11 @@ watch(names, () => {
       <canvas ref="canvas" width="520" height="520" style="max-width: 100%; height: auto" />
       <div class="dk-row" style="justify-content: center; margin-top: 12px">
         <button type="button" class="dk-btn" :disabled="spinning || names.length < 2" @click="spin">
-          🎡 {{ spinning ? 'Po rrotullohet...' : 'Rrotullo' }}
+          {{ spinning ? 'Po rrotullohet...' : 'Rrotullo' }}
         </button>
       </div>
       <div v-if="winner" class="dk-stat dk-s2" style="margin: 16px auto 0; max-width: 360px">
-        <small>🎉 Fituesi</small><b>{{ winner }}</b>
+        <small>Fituesi</small><b>{{ winner }}</b>
       </div>
     </div>
 
